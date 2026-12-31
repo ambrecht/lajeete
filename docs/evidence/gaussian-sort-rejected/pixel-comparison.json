@@ -1,0 +1,280 @@
+[
+  {
+    "quality": "reference",
+    "time": 0,
+    "bufferWidth": 432,
+    "sortCount": 8,
+    "sortReused": "true",
+    "byteExact": true,
+    "canvasScreenshotDimensions": [
+      433,
+      325
+    ],
+    "changedPixels": 0,
+    "changedPercent": 0.0,
+    "maxChannelDifference": 0,
+    "meanAbsoluteChannelDifference": 0.0,
+    "diffBBox": null
+  },
+  {
+    "quality": "reference",
+    "time": 1.75,
+    "bufferWidth": 432,
+    "sortCount": 8,
+    "sortReused": "true",
+    "byteExact": false,
+    "canvasScreenshotDimensions": [
+      433,
+      325
+    ],
+    "changedPixels": 11903,
+    "changedPercent": 8.458340735476995,
+    "maxChannelDifference": 3,
+    "meanAbsoluteChannelDifference": 0.08651625510747912,
+    "diffBBox": [
+      12,
+      1,
+      432,
+      324
+    ]
+  },
+  {
+    "quality": "reference",
+    "time": 2.4,
+    "bufferWidth": 432,
+    "sortCount": 8,
+    "sortReused": "true",
+    "byteExact": false,
+    "canvasScreenshotDimensions": [
+      433,
+      325
+    ],
+    "changedPixels": 17929,
+    "changedPercent": 12.740451234677563,
+    "maxChannelDifference": 4,
+    "meanAbsoluteChannelDifference": 0.13819150826079232,
+    "diffBBox": [
+      2,
+      1,
+      432,
+      324
+    ]
+  },
+  {
+    "quality": "reference",
+    "time": 3.5,
+    "bufferWidth": 432,
+    "sortCount": 8,
+    "sortReused": "true",
+    "byteExact": true,
+    "canvasScreenshotDimensions": [
+      433,
+      325
+    ],
+    "changedPixels": 0,
+    "changedPercent": 0.0,
+    "maxChannelDifference": 0,
+    "meanAbsoluteChannelDifference": 0.0,
+    "diffBBox": null
+  },
+  {
+    "quality": "reference",
+    "time": 5.25,
+    "bufferWidth": 432,
+    "sortCount": 8,
+    "sortReused": "true",
+    "byteExact": false,
+    "canvasScreenshotDimensions": [
+      433,
+      325
+    ],
+    "changedPixels": 10293,
+    "changedPercent": 7.314265411263102,
+    "maxChannelDifference": 4,
+    "meanAbsoluteChannelDifference": 0.0770083496180494,
+    "diffBBox": [
+      1,
+      1,
+      432,
+      324
+    ]
+  },
+  {
+    "quality": "reference",
+    "time": 7,
+    "bufferWidth": 432,
+    "sortCount": 8,
+    "sortReused": "true",
+    "byteExact": true,
+    "canvasScreenshotDimensions": [
+      433,
+      325
+    ],
+    "changedPixels": 0,
+    "changedPercent": 0.0,
+    "maxChannelDifference": 0,
+    "meanAbsoluteChannelDifference": 0.0,
+    "diffBBox": null
+  },
+  {
+    "quality": "reference",
+    "time": 1.75,
+    "bufferWidth": 432,
+    "sortCount": 8,
+    "sortReused": "true",
+    "byteExact": false,
+    "canvasScreenshotDimensions": [
+      433,
+      325
+    ],
+    "changedPixels": 11903,
+    "changedPercent": 8.458340735476995,
+    "maxChannelDifference": 3,
+    "meanAbsoluteChannelDifference": 0.08651625510747912,
+    "diffBBox": [
+      12,
+      1,
+      432,
+      324
+    ]
+  },
+  {
+    "quality": "economy",
+    "time": 0,
+    "bufferWidth": 216,
+    "sortCount": 18,
+    "sortReused": "true",
+    "byteExact": true,
+    "canvasScreenshotDimensions": [
+      433,
+      325
+    ],
+    "changedPixels": 0,
+    "changedPercent": 0.0,
+    "maxChannelDifference": 0,
+    "meanAbsoluteChannelDifference": 0.0,
+    "diffBBox": null
+  },
+  {
+    "quality": "economy",
+    "time": 1.75,
+    "bufferWidth": 216,
+    "sortCount": 18,
+    "sortReused": "true",
+    "byteExact": false,
+    "canvasScreenshotDimensions": [
+      433,
+      325
+    ],
+    "changedPixels": 11823,
+    "changedPercent": 8.401492272162018,
+    "maxChannelDifference": 3,
+    "meanAbsoluteChannelDifference": 0.08616095221176052,
+    "diffBBox": [
+      10,
+      1,
+      432,
+      324
+    ]
+  },
+  {
+    "quality": "economy",
+    "time": 2.4,
+    "bufferWidth": 216,
+    "sortCount": 18,
+    "sortReused": "true",
+    "byteExact": false,
+    "canvasScreenshotDimensions": [
+      433,
+      325
+    ],
+    "changedPixels": 17018,
+    "changedPercent": 12.093089358678274,
+    "maxChannelDifference": 5,
+    "meanAbsoluteChannelDifference": 0.1301758749333807,
+    "diffBBox": [
+      1,
+      1,
+      432,
+      324
+    ]
+  },
+  {
+    "quality": "economy",
+    "time": 3.5,
+    "bufferWidth": 216,
+    "sortCount": 18,
+    "sortReused": "true",
+    "byteExact": true,
+    "canvasScreenshotDimensions": [
+      433,
+      325
+    ],
+    "changedPixels": 0,
+    "changedPercent": 0.0,
+    "maxChannelDifference": 0,
+    "meanAbsoluteChannelDifference": 0.0,
+    "diffBBox": null
+  },
+  {
+    "quality": "economy",
+    "time": 5.25,
+    "bufferWidth": 216,
+    "sortCount": 18,
+    "sortReused": "true",
+    "byteExact": false,
+    "canvasScreenshotDimensions": [
+      433,
+      325
+    ],
+    "changedPixels": 9887,
+    "changedPercent": 7.025759459939598,
+    "maxChannelDifference": 3,
+    "meanAbsoluteChannelDifference": 0.07248889678450879,
+    "diffBBox": [
+      1,
+      1,
+      432,
+      324
+    ]
+  },
+  {
+    "quality": "economy",
+    "time": 7,
+    "bufferWidth": 216,
+    "sortCount": 18,
+    "sortReused": "true",
+    "byteExact": true,
+    "canvasScreenshotDimensions": [
+      433,
+      325
+    ],
+    "changedPixels": 0,
+    "changedPercent": 0.0,
+    "maxChannelDifference": 0,
+    "meanAbsoluteChannelDifference": 0.0,
+    "diffBBox": null
+  },
+  {
+    "quality": "economy",
+    "time": 1.75,
+    "bufferWidth": 216,
+    "sortCount": 18,
+    "sortReused": "true",
+    "byteExact": false,
+    "canvasScreenshotDimensions": [
+      433,
+      325
+    ],
+    "changedPixels": 11823,
+    "changedPercent": 8.401492272162018,
+    "maxChannelDifference": 3,
+    "meanAbsoluteChannelDifference": 0.08616095221176052,
+    "diffBBox": [
+      10,
+      1,
+      432,
+      324
+    ]
+  }
+]

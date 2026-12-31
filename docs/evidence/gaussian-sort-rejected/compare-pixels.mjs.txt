@@ -1,0 +1,15 @@
+import {chromium,expect} from "@playwright/test";import {spawn} from "node:child_process";import {writeFile} from "node:fs/promises";
+const server=spawn("pnpm",["start","--port","3095","--hostname","127.0.0.1"],{stdio:"ignore"});let browser;const rows=[];try{
+ for(let i=0;i<80;i++){try{if((await fetch("http://127.0.0.1:3095/camera-lab/gaussian")).ok)break}catch{}await new Promise(r=>setTimeout(r,150));}
+ browser=await chromium.launch({executablePath:"/tmp/chromium",args:["--no-sandbox","--use-gl=angle","--use-angle=swiftshader","--enable-unsafe-swiftshader"]});const page=await browser.newPage({viewport:{width:1440,height:900},deviceScaleFactor:1,reducedMotion:'no-preference'});await page.goto('http://127.0.0.1:3095/camera-lab/gaussian');const pane=page.getByTestId('gaussian-renderer');await page.getByRole('button',{name:'Activate Gaussian renderer'}).click();await expect(pane).toHaveAttribute('data-render-state','ready',{timeout:25000});
+ const seek=async t=>{await page.getByRole('slider',{name:'Gaussian camera timeline'}).evaluate((el,v)=>{const setter=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set;setter.call(el,String(v));el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}));},t);await expect(pane).toHaveAttribute('data-rendered-time',t.toFixed(3),{timeout:20000});};
+ for(const quality of ['reference','economy']){
+  await page.getByRole('combobox',{name:'Gaussian preview quality'}).selectOption(quality);await expect(pane).toHaveAttribute('data-buffer-width',quality==='reference'?'432':'216',{timeout:20000});
+  const captures={};for(const policy of ['resort','invariant']){
+   await page.getByRole('combobox',{name:'Gaussian sorting policy'}).selectOption(policy);await expect(pane).toHaveAttribute('data-sort-policy',policy,{timeout:20000});
+   const startCount=Number(await pane.getAttribute('data-sort-count'));console.log('start',quality,policy,startCount);
+   for(const t of [0,1.75,2.4,3.5,5.25,7,1.75]){await seek(t);const png=await pane.locator('canvas').screenshot({path:`artifacts/spark-perf/pixels/${quality}-${policy}-${t.toFixed(2)}.png`});const id=t.toFixed(2);if(policy==='resort')captures[id]=png;else{const a=captures[id],equal=png.equals(a);rows.push({quality,time:t,bufferWidth:Number(await pane.getAttribute('data-buffer-width')),sortCount:Number(await pane.getAttribute('data-sort-count')),sortReused:await pane.getAttribute('data-sort-reused'),byteExact:equal});console.log('compare',quality,t,equal,await pane.getAttribute('data-sort-count'));}}
+  }
+ }
+ await writeFile('artifacts/spark-perf/pixel-comparison.json',JSON.stringify(rows,null,2));
+}finally{await browser?.close();server.kill();}

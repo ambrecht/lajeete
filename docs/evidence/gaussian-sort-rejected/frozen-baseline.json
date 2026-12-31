@@ -1,0 +1,122 @@
+{
+  "commit": "560cbeddd113281635b9000406c0648d37706e3c",
+  "browser": "158.0.8127.0",
+  "softwareRenderer": "ANGLE SwiftShader",
+  "viewport": "1440x900",
+  "deviceScaleFactor": 1,
+  "rows": [
+    {
+      "quality": "reference",
+      "policy": "baseline",
+      "readyMs": 1108.2861189999999,
+      "buffer": [
+        432,
+        324
+      ],
+      "rafIntervalMs": {
+        "n": 370,
+        "median": 16.699999999999818,
+        "p95": 16.800000000000182,
+        "max": 266.60000000000036
+      },
+      "requestedMinusRenderedSeconds": {
+        "n": 371,
+        "median": 0.8970000000000002,
+        "p95": 1.295,
+        "max": 1.5390000000000001
+      },
+      "initialDrawCount": 1,
+      "drawCountAtWindowEnd": 12,
+      "initialSortCount": null,
+      "sortCountAtWindowEnd": null,
+      "finalRequested": 7,
+      "renderedAtWindowEnd": 6.71,
+      "convergedRenderedTime": 7
+    },
+    {
+      "quality": "reference",
+      "policy": "baseline",
+      "readyMs": 1092.342047,
+      "buffer": [
+        432,
+        324
+      ],
+      "rafIntervalMs": {
+        "n": 426,
+        "median": 16.699999999999818,
+        "p95": 16.799999999999727,
+        "max": 183.29999999999927
+      },
+      "requestedMinusRenderedSeconds": {
+        "n": 427,
+        "median": 0.8289999999999997,
+        "p95": 1.1640000000000006,
+        "max": 1.265
+      },
+      "initialDrawCount": 1,
+      "drawCountAtWindowEnd": 14,
+      "initialSortCount": null,
+      "sortCountAtWindowEnd": null,
+      "finalRequested": 7,
+      "renderedAtWindowEnd": 6.42,
+      "convergedRenderedTime": 7
+    },
+    {
+      "quality": "economy",
+      "policy": "baseline",
+      "readyMs": 980.7832449999987,
+      "buffer": [
+        216,
+        162
+      ],
+      "rafIntervalMs": {
+        "n": 424,
+        "median": 16.699999999999818,
+        "p95": 16.799999999999272,
+        "max": 100
+      },
+      "requestedMinusRenderedSeconds": {
+        "n": 425,
+        "median": 0.7989999999999999,
+        "p95": 1.1480000000000001,
+        "max": 1.2820000000000003
+      },
+      "initialDrawCount": 1,
+      "drawCountAtWindowEnd": 14,
+      "initialSortCount": null,
+      "sortCountAtWindowEnd": null,
+      "finalRequested": 7,
+      "renderedAtWindowEnd": 6.274,
+      "convergedRenderedTime": 7
+    },
+    {
+      "quality": "economy",
+      "policy": "baseline",
+      "readyMs": 928.0489519999974,
+      "buffer": [
+        216,
+        162
+      ],
+      "rafIntervalMs": {
+        "n": 351,
+        "median": 16.699999999999818,
+        "p95": 16.799999999999955,
+        "max": 566.7000000000003
+      },
+      "requestedMinusRenderedSeconds": {
+        "n": 352,
+        "median": 0.9009999999999998,
+        "p95": 1.3689999999999998,
+        "max": 1.6330000000000002
+      },
+      "initialDrawCount": 1,
+      "drawCountAtWindowEnd": 13,
+      "initialSortCount": null,
+      "sortCountAtWindowEnd": null,
+      "finalRequested": 7,
+      "renderedAtWindowEnd": 6.397,
+      "convergedRenderedTime": 7
+    }
+  ],
+  "notes": "Sequential software browser playback samples, actual draw submissions, UI callback cadence and diagnostic lag, not physical GPU presented FPS."
+}
