@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "kind": "AUTHORED_SYNTHETIC_DEPTH_NOT_INFERENCE",
+  "source": "../images/03-ballroom.jpg",
+  "sourceSha256": "f0917d8de611a8e8b6156b63bfcee6286efd92829582680592d4c492003b3693",
+  "sourceDimensions": [
+    960,
+    720
+  ],
+  "grid": [
+    240,
+    180
+  ],
+  "sample": "u=x/239,v=y/179 including boundaries",
+  "raw": "ballroom-authored-depth.u16",
+  "rawBytes": 86400,
+  "rawSha256": "469dea815247ce5cc8328d73fc700bb36cc9ed8e65630753b2b9f66f8a0dab21",
+  "preview": "ballroom-depth-preview.png",
+  "previewSha256": "e7153634779c2f1275cecf0f5afaea046e69432154403c04845cc2ccb45b73af",
+  "encoding": "positive illustrative millimetres, uint16 little endian",
+  "rangeMm": [
+    2400,
+    7200
+  ],
+  "planeCounts": {
+    "pillar": 6356,
+    "ceiling": 7462,
+    "right": 11837,
+    "back": 6003,
+    "floor": 11542
+  },
+  "calibration": {
+    "cameraZ": 5,
+    "sourceFocalLengthMm": 50,
+    "previewFocalLengthMm": 54,
+    "sensorWidthMm": 36,
+    "sensorHeightMm": 27,
+    "maxTruckMeters": 0.12
+  },
+  "geometry": "Exact manual inverse-depth equations from GENESIS 3.4 D generator. Pillar q=1/2.4 if u<.143+.005v else maximum q of back=1/7.2, right=back+.074*(u-.51), floor=back+.588*(v-.67), ceiling=back+.13*(.28-v). d=1/q. No AI or recovered hidden detail."
+}

@@ -5,80 +5,14 @@ import {multiplaneProgram,matchedReferenceScale,spatialAssets} from "../engine/s
 import {authoredDepthRecipe as recipe} from "../domain/depth-recipe";
 import {sampleWorldCamera} from "../engine/camera";
 import {Transport} from "../engine/transport";
-import {shouldRenderSpatialFrame,type SpatialQuality} from "../engine/spatial-budget";
-import type {SceneRenderer,RendererDiagnostics,DisposalDiagnostics} from "../renderers/contracts";
-import type {DepthDiagnostics,DepthProjectionRenderer} from "../renderers/depth-projection";
+import type {SpatialQuality} from "../engine/spatial-budget";
+import type {DepthDiagnostics} from "../renderers/depth-projection";
 import styles from "./depth-lab.module.css";
+import {useSpatialPane as usePane} from "./useSpatialPane";
 
-type Status="inactive"|"loading"|"ready"|"fallback";
 type PaneKind="multiplane"|"depth";
 const now=()=>performance.now()/1000;
 const staticAlt="Original generated chair photograph";
-function usePane(kind:PaneKind,enabled:boolean,generation:number,time:number,reduced:boolean,fill:boolean,playing:boolean,quality:SpatialQuality){
-  const [status,setStatus]=useState<Status>("inactive"),[reason,setReason]=useState("");
-  const [diagnostics,setDiagnostics]=useState<RendererDiagnostics|null>(null),[disposal,setDisposal]=useState<DisposalDiagnostics|null>(null);
-  const [renderVisible,setRenderVisible]=useState(true);
-  const surface=useRef<HTMLDivElement>(null),canvas=useRef<HTMLCanvasElement>(null),renderer=useRef<SceneRenderer|null>(null);
-  const latest=useRef({time,reduced,fill,playing,quality});latest.current={time,reduced,fill,playing,quality};
-  const drawRef=useRef<()=>void>(()=>{}),resizeRef=useRef<()=>void>(()=>{});
-  useEffect(()=>{
-    if(!enabled){setStatus("inactive");setReason("");setDiagnostics(null);return;}
-    const element=canvas.current,box=surface.current;
-    if(!element||!box)return;
-    let cancelled=false,released=false,visible=true,documentVisible=!document.hidden;
-    let instance:SceneRenderer|null=null,sizeObserver:ResizeObserver|null=null,visibilityObserver:IntersectionObserver|null=null;
-    setStatus("loading");setReason("");setDiagnostics(null);setDisposal(null);setRenderVisible(documentVisible);
-    const release=()=>{
-      sizeObserver?.disconnect();visibilityObserver?.disconnect();document.removeEventListener("visibilitychange",updateDocumentVisibility);
-      if(instance&&!released){
-        released=true;const counts=instance.dispose();if(renderer.current===instance)renderer.current=null;
-        setDisposal(counts);
-      }
-    };
-    const fail=(message:string)=>{if(!cancelled){release();setStatus("fallback");setReason(message);setDiagnostics(null);}};
-    const draw=(force=false)=>{
-      if(cancelled||released||!instance||renderer.current!==instance)return;
-      const state=latest.current;
-      if(!force&&!shouldRenderSpatialFrame(state.playing,visible,documentVisible))return;
-      try{
-        if(kind==="depth")(instance as DepthProjectionRenderer).setFill(state.fill);
-        setDiagnostics(instance.renderAt(state.time,state.reduced));
-      }catch(e){fail(e instanceof Error?e.message:"Renderer failed.");}
-    };
-    const resize=(force=false)=>{
-      if(cancelled||released||!instance||renderer.current!==instance)return;
-      const rect=box.getBoundingClientRect();
-      try{instance.resize(rect.width,rect.height,window.devicePixelRatio,latest.current.quality);draw(force);}
-      catch(e){fail(e instanceof Error?e.message:"Renderer resize failed.");}
-    };
-    const updateDocumentVisibility=()=>{documentVisible=!document.hidden;setRenderVisible(visible&&documentVisible);if(documentVisible)draw();};
-    drawRef.current=()=>draw();resizeRef.current=()=>resize();
-    void (async()=>{
-      try{
-        if(kind==="depth"){
-          const {DepthProjectionRenderer}=await import("../renderers/depth-projection");
-          if(cancelled)return;instance=new DepthProjectionRenderer(element,fail);
-        }else{
-          const {MultiplaneRenderer}=await import("../renderers/multiplane");
-          if(cancelled)return;instance=new MultiplaneRenderer(element,fail);
-        }
-        await instance.load();if(cancelled||released){release();return;}
-        renderer.current=instance;resize(true);if(released)return;
-        setStatus("ready");sizeObserver=new ResizeObserver(()=>resize());sizeObserver.observe(box);
-        visibilityObserver=new IntersectionObserver(entries=>{
-          if(cancelled||released)return;const next=entries[entries.length-1]?.isIntersecting??true;
-          if(next!==visible){visible=next;setRenderVisible(visible&&documentVisible);if(visible)draw();}
-        });visibilityObserver.observe(box);document.addEventListener("visibilitychange",updateDocumentVisibility);
-      }catch(e){if(!cancelled)fail(e instanceof Error?e.message:"Renderer unavailable.");else release();}
-    })();
-    return()=>{cancelled=true;release();drawRef.current=()=>{};resizeRef.current=()=>{};};
-  },[kind,enabled,generation]);
-  // One transport time, no per-pane clock. During playback only intersecting
-  // panes draw. Paused scrubbing renders exact current pose in both.
-  useEffect(()=>{if(status==="ready")drawRef.current();},[time,reduced,fill,playing,status]);
-  useEffect(()=>{if(status==="ready")resizeRef.current();},[quality,status]);
-  return {surface,canvas,status,reason,diagnostics,disposal,renderVisible};
-}
 function Still({alt=staticAlt}:{alt?:string}){
   const [failed,setFailed]=useState(false),img=useRef<HTMLImageElement>(null);
   useEffect(()=>{const el=img.current;if(el?.complete&&el.naturalWidth===0)setFailed(true);},[]);
