@@ -1,0 +1,27 @@
+# Architecture — GENESIS 1
+
+Next App Router provides three statically generated routes. React client components render a validated immutable demonstration. No backend, account, database, network API or third-party renderer is required. Local bundled media are served from `public/demo`; server availability is still required, so this is not yet a PWA/offline deployment.
+
+| Layer | Location | Responsibility |
+|---|---|---|
+| Project Core | src/domain/project.ts | Zod strict v1 schema, validation, scene/asset references |
+| Demo data | src/domain/demo.ts, demo-shots.json | Original story, project configuration, single source captions |
+| Timeline | src/engine/timeline.ts | Pure deterministic clip schedule and overlap projection |
+| Transport | src/engine/transport.ts | Elapsed monotonic time, play/pause/seek/end/rate/sync |
+| Renderer | src/components/PhotoStage.tsx | Photographs, black/title frames, simultaneous overlap layers, safe missing-media view |
+| Camera | sceneScale in timeline.ts | Minimal optional deterministic 2D zoom; not spatial movement |
+| Audio coordinator | src/components/Cinema.tsx | User-initiated HTMLAudioElement; audio currentTime authority, monotonic silent fallback |
+| Views | app, src/components | landing, cinema, partial reader |
+| Production guide track | tools/make-guide-audio.py | Deterministic generated nonmusical sound effects and offline guide speech |
+
+## Boundaries
+
+DOM, Audio and React are outside the timeline. Keep model serialization stable. Future SceneRenderer adapters should consume pure presentation frames and declare capabilities (spatial movements vs crop). Next migration should extract shared audio coordinator only when independently tested interfaces are possible; avoid speculative manager layers. Studio persistence, editing, import, clip validation beyond bundled demo restrictions, GPU and external providers are backlog, not hidden implementations.
+
+## Clock and rendering
+
+The UI samples audio currentTime at requestAnimationFrame; if unavailable it samples a monotonic performance.now clock. No chained timeouts control timing. Render passes update two absolute layers at most. A continuous opaque outgoing base with incoming opacity is a true alpha dissolve, not two transparent layers against black. Preload adjacent photo only; browser caching remains browser-dependent. Reduced motion disables image zoom. Controls fade after inactivity with logical geometry unchanged and pointer/focus reveal.
+
+## Security
+
+Schema restricts assets to bundled /demo paths including extensions; prevents external/traversal paths and duplicate IDs. No untrusted project import exposed. No secrets or external network needed by runtime. Imported archive size validation, decompression safety and licence checks must precede public Studio import.

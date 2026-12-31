@@ -1,0 +1,5 @@
+# Licence and rights notes
+
+The owner approved publication of this project source and original demo assets in github.com/ambrecht/lajeete; no general open-source licence grant is inferred. Runtime dependencies are third-party packages under their respective published licences; inspect lockfile and package licences before redistribution. No reference film footage, still, soundtrack, recognizable score, script or recreation is included. Original story and generated synthetic images/guide audio are new materials. Generated files may have provider terms; verify actual rights for public distribution. Audio is offline synthetic Flite guide voice plus authored non-musical procedural noise/foley; no third-party musical composition used. FFmpeg and Flite are local tools, not bundled binary redistributions; review licences before redistributing tool binaries.
+
+Research/provider licences: see TECHNOLOGY_RADAR (in particular Apple SHARP weights exclude product development, select only appropriately licensed exact Depth Anything checkpoint, and avoid World Labs Marble discontinued service).

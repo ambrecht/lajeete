@@ -1,0 +1,12 @@
+# Project schema v1
+
+The canonical strict Zod schema in src/domain/project.ts defines the current format. `parseProject` rejects unknown version, unknown properties, invalid IDs, duplicate identifiers, wrong asset type/reference, non-finite/out-of-bounds durations and invalid transition duration. Project IDs and scene IDs are stable; assets use local bundled URL only in this milestone.
+
+- `schemaVersion: 1`, id, title, aspectRatio (`4:3|16:9|3:2|1:1`), nominal fps (`24|25|30`).
+- Assets: id/type photograph|audio, local src, label, provenance enum and optional alt.
+- Scenes: id/type photograph|black|title, title, duration, outgoing transition, caption. Photograph requires assetId and optional fromScale/toScale (1–1.3). Title requires text.
+- An optional project-wide guide track uses validated audio assetId + volume 0–1.
+- Durations and timeline positions are finite **seconds**, not frame counts. FPS metadata is nominal; continuous visual interpolation is intentional at this stage.
+- Dissolve overlaps adjacent intervals; no triple overlaps. Cut duration exactly zero. Last scene cannot dissolve into absent scene.
+- The API is read-only bundled v1; migration/import of user files is intentionally unavailable. Extend through schema versions and explicit conversion, not mutation.
+- Future 3D coordinates: right-handed Y-up, -Z camera view, declared physical unit/meter scale. Not used yet.

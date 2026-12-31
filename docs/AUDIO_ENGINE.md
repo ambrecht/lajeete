@@ -1,0 +1,5 @@
+# Audio engine status
+
+GENESIS 1 uses one original, pre-mixed 82-second stereo guide track. No music, protected source audio, external API or paid speech generation. Captions are original text from demo-shots.json. A deterministic script renders offline Flite slt guide narration plus procedural environmental noise and sparse footstep-like transients. The guide voice is provisional, not marketed as natural human speech. Audio track and cue JSON are bundled.
+
+`ffmpeg` and Python 3 are needed only to regenerate; ordinary playback requires no external software. The verified encoded MP3 lasts ~82.077s (codec padding), 985278 bytes; decoded max -4.8 dB, mean -20.8 dB; source timeline ends at 82s. On user play, HTMLAudioElement starts and supplies currentTime. No autoplay. Audio loading pauses visual advancement; rejection/failure yields visible silent fallback and captions. Seeking updates audio and deterministic timeline; mute retains audio clock. No measured audio-device output synchronization under 50ms claim; future independent tracks, WebAudio offset calibration, fades/automation, VTT export/import and audio editing remain backlog.

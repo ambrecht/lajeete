@@ -1,0 +1,273 @@
+{
+  "schemaVersion": 1,
+  "project": "THE HOUSE OF MEMORY",
+  "disclosure": "All 12 stills are synthetic AI-generated original illustrations of fictional places/people. No footage, frames, or other protected content from La Jetée were supplied or intentionally reproduced. No stock or external photos were used. This is provenance documentation, not a definitive copyright/license opinion; external publication should retain the AI-generated disclosure and verify applicable terms.",
+  "generation": "Built-in OpenAI image generation, one independent image request per motif, no external references. Specific model version and random seed not reported by tool.",
+  "delivery": "960×720 grayscale JPEG web assets, 12 independent 4:3 stills.",
+  "images": [
+    {
+      "filename": "01-station.jpg",
+      "purpose": "Original fictional demonstration of photographic cinema",
+      "origin": "AI-generated, OpenAI built-in image generation; no supplied reference images, copyrighted film stills or third-party assets",
+      "generatedDate": "2026-12-31",
+      "sourceDimensions": [
+        1448,
+        1086
+      ],
+      "deliveredDimensions": [
+        960,
+        720
+      ],
+      "colorMode": "grayscale",
+      "format": "JPEG",
+      "bytes": 78535,
+      "sha256": "656adcf54ec8771f1f57d92e384c6d9a6f2cacfe40758d24846ee20066f70748",
+      "prompt": "Use case: photorealistic-natural. Asset type: original photographic film still for a fictional deserted Berlin photographic short film THE HOUSE OF MEMORY. A single landscape 4:3 image; physical 35mm silver gelatin monochrome photographic print with restrained organic grain, strong but natural fine detail, medium tonal contrast, disciplined architectural composition, historical feeling but no film reference or recreation. No text, logos, borders, captions, contact sheet or collage. Scene: a deserted Berlin elevated railway station at overcast dawn, viewed from the deserted trackside platform with receding canopy beams and damp concrete, faded industrial windows, one distant dark doorway, no people, no trains. Composition: wide scene, restrained and observational, architectural verticals, realistic materiality, diffuse natural light.",
+      "seed": null,
+      "modelVersion": null,
+      "assetNotes": "Original generated PNG was resampled to 4:3 grayscale JPEG for the web; raw PNG is not included in this repository. JPEG conversion may omit original generation metadata. Fictional location and character, not a documentary photograph."
+    },
+    {
+      "filename": "02-corridor.jpg",
+      "purpose": "Original fictional demonstration of photographic cinema",
+      "origin": "AI-generated, OpenAI built-in image generation; no supplied reference images, copyrighted film stills or third-party assets",
+      "generatedDate": "2026-12-31",
+      "sourceDimensions": [
+        1448,
+        1086
+      ],
+      "deliveredDimensions": [
+        960,
+        720
+      ],
+      "colorMode": "grayscale",
+      "format": "JPEG",
+      "bytes": 66211,
+      "sha256": "a09777f28a72c3221fcec0bbf5369ae7c486114657a1ef5fa47dde6bbfad9403",
+      "prompt": "Use case: photorealistic-natural. Asset type: original photographic film still for a fictional deserted Berlin photographic short film THE HOUSE OF MEMORY. A single landscape 4:3 image; physical 35mm silver gelatin monochrome photographic print with restrained organic grain, strong but natural fine detail, medium tonal contrast, disciplined architectural composition, historical feeling but no film reference or recreation. No text, logos, borders, captions, contact sheet or collage. A subterranean corridor under a Berlin Altbau: receding tiled walls with chipped white glazed tiles, conduit pipes high along ceiling, no graffiti text, faint reflected light from far end, camera at shoulder height facing one-point perspective, human absence.",
+      "seed": null,
+      "modelVersion": null,
+      "assetNotes": "Original generated PNG was resampled to 4:3 grayscale JPEG for the web; raw PNG is not included in this repository. JPEG conversion may omit original generation metadata. Fictional location and character, not a documentary photograph."
+    },
+    {
+      "filename": "03-ballroom.jpg",
+      "purpose": "Original fictional demonstration of photographic cinema",
+      "origin": "AI-generated, OpenAI built-in image generation; no supplied reference images, copyrighted film stills or third-party assets",
+      "generatedDate": "2026-12-31",
+      "sourceDimensions": [
+        1448,
+        1086
+      ],
+      "deliveredDimensions": [
+        960,
+        720
+      ],
+      "colorMode": "grayscale",
+      "format": "JPEG",
+      "bytes": 78473,
+      "sha256": "f0917d8de611a8e8b6156b63bfcee6286efd92829582680592d4c492003b3693",
+      "prompt": "Use case: photorealistic-natural. Asset type: original photographic film still for a fictional deserted Berlin photographic short film THE HOUSE OF MEMORY. A single landscape 4:3 image; physical 35mm silver gelatin monochrome photographic print with restrained organic grain, strong but natural fine detail, medium tonal contrast, disciplined architectural composition, historical feeling but no film reference or recreation. No text, logos, borders, captions, contact sheet or collage. A vast abandoned Berlin nineteenth-century ballroom. Plaster pilasters, worn parquet, high empty windows, some missing molding and flakes of paint. Frame a low quiet architectural diagonal from one corner. Dusty daylight, no furniture, no people.",
+      "seed": null,
+      "modelVersion": null,
+      "assetNotes": "Original generated PNG was resampled to 4:3 grayscale JPEG for the web; raw PNG is not included in this repository. JPEG conversion may omit original generation metadata. Fictional location and character, not a documentary photograph."
+    },
+    {
+      "filename": "04-room.jpg",
+      "purpose": "Original fictional demonstration of photographic cinema",
+      "origin": "AI-generated, OpenAI built-in image generation; no supplied reference images, copyrighted film stills or third-party assets",
+      "generatedDate": "2026-12-31",
+      "sourceDimensions": [
+        1448,
+        1086
+      ],
+      "deliveredDimensions": [
+        960,
+        720
+      ],
+      "colorMode": "grayscale",
+      "format": "JPEG",
+      "bytes": 50485,
+      "sha256": "40dd38b65fc9edfe191c37f1a0e5881f595d8738340370a336732de4677e3614",
+      "prompt": "Use case: photorealistic-natural. Asset type: original photographic film still for a fictional deserted Berlin photographic short film THE HOUSE OF MEMORY. A single landscape 4:3 image; physical 35mm silver gelatin monochrome photographic print with restrained organic grain, strong but natural fine detail, medium tonal contrast, disciplined architectural composition, historical feeling but no film reference or recreation. No text, logos, borders, captions, contact sheet or collage. An abandoned Berlin Altbau room with distressed pale plaster wall, damaged wood parquet, one tall sash window off-frame left spilling natural light, near far corner a small plain table, no decorative clutter. Subtle melancholy, wide image from doorway.",
+      "seed": null,
+      "modelVersion": null,
+      "assetNotes": "Original generated PNG was resampled to 4:3 grayscale JPEG for the web; raw PNG is not included in this repository. JPEG conversion may omit original generation metadata. Fictional location and character, not a documentary photograph."
+    },
+    {
+      "filename": "05-window.jpg",
+      "purpose": "Original fictional demonstration of photographic cinema",
+      "origin": "AI-generated, OpenAI built-in image generation; no supplied reference images, copyrighted film stills or third-party assets",
+      "generatedDate": "2026-12-31",
+      "sourceDimensions": [
+        1448,
+        1086
+      ],
+      "deliveredDimensions": [
+        960,
+        720
+      ],
+      "colorMode": "grayscale",
+      "format": "JPEG",
+      "bytes": 60428,
+      "sha256": "97850d2f3dc1f1f71ea019b95019c335699b96ddb074474dd63eb5e425958dc2",
+      "prompt": "Use case: photorealistic-natural. Asset type: original photographic film still for a fictional deserted Berlin photographic short film THE HOUSE OF MEMORY. A single landscape 4:3 image; physical 35mm silver gelatin monochrome photographic print with restrained organic grain, strong but natural fine detail, medium tonal contrast, disciplined architectural composition, historical feeling but no film reference or recreation. No text, logos, borders, captions, contact sheet or collage. A tall old Berlin apartment window seen from a quiet unoccupied room, layers of translucent dirty glass, sash frames and wood, pale sky beyond with vague silhouettes of bare courtyard branches, deep interior shadows, medium close shot, elegant spare geometry.",
+      "seed": null,
+      "modelVersion": null,
+      "assetNotes": "Original generated PNG was resampled to 4:3 grayscale JPEG for the web; raw PNG is not included in this repository. JPEG conversion may omit original generation metadata. Fictional location and character, not a documentary photograph."
+    },
+    {
+      "filename": "06-portrait.jpg",
+      "purpose": "Original fictional demonstration of photographic cinema",
+      "origin": "AI-generated, OpenAI built-in image generation; no supplied reference images, copyrighted film stills or third-party assets",
+      "generatedDate": "2026-12-31",
+      "sourceDimensions": [
+        1448,
+        1086
+      ],
+      "deliveredDimensions": [
+        960,
+        720
+      ],
+      "colorMode": "grayscale",
+      "format": "JPEG",
+      "bytes": 37798,
+      "sha256": "05da20d278e37443bad9c58fd3b0194969f18066cde707e33838ef894d94d0dd",
+      "prompt": "Use case: photorealistic-natural. Asset type: original photographic film still for a fictional deserted Berlin photographic short film THE HOUSE OF MEMORY. A single landscape 4:3 image; physical 35mm silver gelatin monochrome photographic print with restrained organic grain, strong but natural fine detail, medium tonal contrast, disciplined architectural composition, historical feeling but no film reference or recreation. No text, logos, borders, captions, contact sheet or collage. Portrait of an original fictional adult woman, about thirty-two, dark shoulder-length hair, composed expression, slightly turned away, wearing a simple dark wool coat with high neckline. Soft side window light, blank light plaster wall, candid medium close-up, psychologically quiet, no glamour. The face is entirely invented.",
+      "seed": null,
+      "modelVersion": null,
+      "assetNotes": "Original generated PNG was resampled to 4:3 grayscale JPEG for the web; raw PNG is not included in this repository. JPEG conversion may omit original generation metadata. Fictional location and character, not a documentary photograph."
+    },
+    {
+      "filename": "07-photo.jpg",
+      "purpose": "Original fictional demonstration of photographic cinema",
+      "origin": "AI-generated, OpenAI built-in image generation; no supplied reference images, copyrighted film stills or third-party assets",
+      "generatedDate": "2026-12-31",
+      "sourceDimensions": [
+        1448,
+        1086
+      ],
+      "deliveredDimensions": [
+        960,
+        720
+      ],
+      "colorMode": "grayscale",
+      "format": "JPEG",
+      "bytes": 65833,
+      "sha256": "b87a2e2efe4d9ff21e5cb1b5f5241a6e380fb4a15b91a0b0c3ac64efddbdf338",
+      "prompt": "Use case: photorealistic-natural. Asset type: original photographic film still for a fictional deserted Berlin photographic short film THE HOUSE OF MEMORY. A single landscape 4:3 image; physical 35mm silver gelatin monochrome photographic print with restrained organic grain, strong but natural fine detail, medium tonal contrast, disciplined architectural composition, historical feeling but no film reference or recreation. No text, logos, borders, captions, contact sheet or collage. A well-worn wooden table in an abandoned apartment, on it lies one small physical vintage photographic print showing a blurred silhouette of an invented woman in a park, alongside dust, one small patch of window light. Close observational shot, slight overhead angle, period-neutral objects, no inscriptions.",
+      "seed": null,
+      "modelVersion": null,
+      "assetNotes": "Original generated PNG was resampled to 4:3 grayscale JPEG for the web; raw PNG is not included in this repository. JPEG conversion may omit original generation metadata. Fictional location and character, not a documentary photograph."
+    },
+    {
+      "filename": "08-mirror.jpg",
+      "purpose": "Original fictional demonstration of photographic cinema",
+      "origin": "AI-generated, OpenAI built-in image generation; no supplied reference images, copyrighted film stills or third-party assets",
+      "generatedDate": "2026-12-31",
+      "sourceDimensions": [
+        1448,
+        1086
+      ],
+      "deliveredDimensions": [
+        960,
+        720
+      ],
+      "colorMode": "grayscale",
+      "format": "JPEG",
+      "bytes": 45293,
+      "sha256": "0f1363313e8fe1d20e55a9059b187f2aba65f42d1a30d4d6312551953de2d841",
+      "prompt": "Use case: photorealistic-natural. Asset type: original photographic film still for a fictional deserted Berlin photographic short film THE HOUSE OF MEMORY. A single landscape 4:3 image; physical 35mm silver gelatin monochrome photographic print with restrained organic grain, strong but natural fine detail, medium tonal contrast, disciplined architectural composition, historical feeling but no film reference or recreation. No text, logos, borders, captions, contact sheet or collage. A tall aged mirror in a deserted hallway, surface tarnished at edges, reflects only an open doorway and diffuse rectangular light. Thin dark wooden frame, wall plaster with subtle marks, no person or camera reflection. Off-center composition, believable optical reflection and glass.",
+      "seed": null,
+      "modelVersion": null,
+      "assetNotes": "Original generated PNG was resampled to 4:3 grayscale JPEG for the web; raw PNG is not included in this repository. JPEG conversion may omit original generation metadata. Fictional location and character, not a documentary photograph."
+    },
+    {
+      "filename": "09-chair.jpg",
+      "purpose": "Original fictional demonstration of photographic cinema",
+      "origin": "AI-generated, OpenAI built-in image generation; no supplied reference images, copyrighted film stills or third-party assets",
+      "generatedDate": "2026-12-31",
+      "sourceDimensions": [
+        1448,
+        1086
+      ],
+      "deliveredDimensions": [
+        960,
+        720
+      ],
+      "colorMode": "grayscale",
+      "format": "JPEG",
+      "bytes": 46440,
+      "sha256": "6ec21ba12f80c5d2adeee3f6e4162a28687d65ada1852c771d995f5b264a74ff",
+      "prompt": "Use case: photorealistic-natural. Asset type: original photographic film still for a fictional deserted Berlin photographic short film THE HOUSE OF MEMORY. A single landscape 4:3 image; physical 35mm silver gelatin monochrome photographic print with restrained organic grain, strong but natural fine detail, medium tonal contrast, disciplined architectural composition, historical feeling but no film reference or recreation. No text, logos, borders, captions, contact sheet or collage. One plain wooden chair alone beside a blank wall in a deserted Berlin room. Side-on view, shaft of natural light falls across floor, chair meticulously observed, sparse composition with large negative space and worn plaster, strong but realistic shadows.",
+      "seed": null,
+      "modelVersion": null,
+      "assetNotes": "Original generated PNG was resampled to 4:3 grayscale JPEG for the web; raw PNG is not included in this repository. JPEG conversion may omit original generation metadata. Fictional location and character, not a documentary photograph."
+    },
+    {
+      "filename": "10-door.jpg",
+      "purpose": "Original fictional demonstration of photographic cinema",
+      "origin": "AI-generated, OpenAI built-in image generation; no supplied reference images, copyrighted film stills or third-party assets",
+      "generatedDate": "2026-12-31",
+      "sourceDimensions": [
+        1448,
+        1086
+      ],
+      "deliveredDimensions": [
+        960,
+        720
+      ],
+      "colorMode": "grayscale",
+      "format": "JPEG",
+      "bytes": 47327,
+      "sha256": "c204be923e4417c015fb98bf706d4b2661c203b6527770a3745dbbaf30aca72e",
+      "prompt": "Use case: photorealistic-natural. Asset type: original photographic film still for a fictional deserted Berlin photographic short film THE HOUSE OF MEMORY. A single landscape 4:3 image; physical 35mm silver gelatin monochrome photographic print with restrained organic grain, strong but natural fine detail, medium tonal contrast, disciplined architectural composition, historical feeling but no film reference or recreation. No text, logos, borders, captions, contact sheet or collage. An open heavy shabby wood door at end of a narrow empty tenement corridor; beyond it a pale sunlit room, sliver of parquet and shadow, dark foreground, visually restrained metaphorical threshold, no person, architecture only.",
+      "seed": null,
+      "modelVersion": null,
+      "assetNotes": "Original generated PNG was resampled to 4:3 grayscale JPEG for the web; raw PNG is not included in this repository. JPEG conversion may omit original generation metadata. Fictional location and character, not a documentary photograph."
+    },
+    {
+      "filename": "11-stairwell.jpg",
+      "purpose": "Original fictional demonstration of photographic cinema",
+      "origin": "AI-generated, OpenAI built-in image generation; no supplied reference images, copyrighted film stills or third-party assets",
+      "generatedDate": "2026-12-31",
+      "sourceDimensions": [
+        1448,
+        1086
+      ],
+      "deliveredDimensions": [
+        960,
+        720
+      ],
+      "colorMode": "grayscale",
+      "format": "JPEG",
+      "bytes": 57541,
+      "sha256": "72061b3a100ae7a244692bc4f8a177de3008574782ac092a7c6c54572eeb99c5",
+      "prompt": "Use case: photorealistic-natural. Asset type: original photographic film still for a fictional deserted Berlin photographic short film THE HOUSE OF MEMORY. A single landscape 4:3 image; physical 35mm silver gelatin monochrome photographic print with restrained organic grain, strong but natural fine detail, medium tonal contrast, disciplined architectural composition, historical feeling but no film reference or recreation. No text, logos, borders, captions, contact sheet or collage. An empty Berlin apartment stairwell viewed from the middle landing, old iron balusters, worn dark stone steps and softly lit landing above, complex but geometrically believable architecture, muted tones, quiet tactile documentary photograph.",
+      "seed": null,
+      "modelVersion": null,
+      "assetNotes": "Original generated PNG was resampled to 4:3 grayscale JPEG for the web; raw PNG is not included in this repository. JPEG conversion may omit original generation metadata. Fictional location and character, not a documentary photograph."
+    },
+    {
+      "filename": "12-platform.jpg",
+      "purpose": "Original fictional demonstration of photographic cinema",
+      "origin": "AI-generated, OpenAI built-in image generation; no supplied reference images, copyrighted film stills or third-party assets",
+      "generatedDate": "2026-12-31",
+      "sourceDimensions": [
+        1448,
+        1086
+      ],
+      "deliveredDimensions": [
+        960,
+        720
+      ],
+      "colorMode": "grayscale",
+      "format": "JPEG",
+      "bytes": 69577,
+      "sha256": "938649a9016991834a9fb33a04a12bf55d2629f433366566db4cb611a33e1110",
+      "prompt": "Use case: photorealistic-natural. Asset type: original photographic film still for a fictional deserted Berlin photographic short film THE HOUSE OF MEMORY. A single landscape 4:3 image; physical 35mm silver gelatin monochrome photographic print with restrained organic grain, strong but natural fine detail, medium tonal contrast, disciplined architectural composition, historical feeling but no film reference or recreation. No text, logos, borders, captions, contact sheet or collage. A desolate suburban Berlin railway platform outdoors, low pale fog and empty parallel tracks curving away, one austere fence and distant trees, no people or trains, a different location and composition from frame 01. Wide, still, early winter sky and receding perspective.",
+      "seed": null,
+      "modelVersion": null,
+      "assetNotes": "Original generated PNG was resampled to 4:3 grayscale JPEG for the web; raw PNG is not included in this repository. JPEG conversion may omit original generation metadata. Fictional location and character, not a documentary photograph."
+    }
+  ]
+}

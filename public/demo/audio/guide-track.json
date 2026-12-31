@@ -1,0 +1,79 @@
+{
+  "durationSeconds": 82,
+  "kind": "original provisional synthetic speech (Flite slt) + deterministic non-musical noise/foley",
+  "seed": 31012026,
+  "cues": [
+    {
+      "scene": "station",
+      "voiceStartSeconds": 0.75,
+      "voiceDurationSeconds": 3.165,
+      "text": "The last train had left before the clocks stopped."
+    },
+    {
+      "scene": "corridor",
+      "voiceStartSeconds": 7.75,
+      "voiceDurationSeconds": 4.155,
+      "text": "I followed an underground passage towards a light I could not explain."
+    },
+    {
+      "scene": "ballroom",
+      "voiceStartSeconds": 13.75,
+      "voiceDurationSeconds": 4.0,
+      "text": "There was no music. Yet the floor still seemed to hold a rhythm."
+    },
+    {
+      "scene": "room",
+      "voiceStartSeconds": 20.75,
+      "voiceDurationSeconds": 2.675,
+      "text": "Dust had kept the shape of things that were gone."
+    },
+    {
+      "scene": "window",
+      "voiceStartSeconds": 26.75,
+      "voiceDurationSeconds": 3.495,
+      "text": "A window opened onto a city I scarcely recognised."
+    },
+    {
+      "scene": "portrait",
+      "voiceStartSeconds": 33.75,
+      "voiceDurationSeconds": 4.085,
+      "text": "In a face I had never seen, I recognised an old silence."
+    },
+    {
+      "scene": "photo",
+      "voiceStartSeconds": 40.75,
+      "voiceDurationSeconds": 4.385,
+      "text": "Someone had left a photograph exactly where the afternoon light would fall."
+    },
+    {
+      "scene": "mirror",
+      "voiceStartSeconds": 47.75,
+      "voiceDurationSeconds": 3.28,
+      "text": "The glass held the room, but not the years between us."
+    },
+    {
+      "scene": "chair",
+      "voiceStartSeconds": 53.75,
+      "voiceDurationSeconds": 3.21,
+      "text": "I sat beside an empty chair and waited for nothing."
+    },
+    {
+      "scene": "door",
+      "voiceStartSeconds": 60.75,
+      "voiceDurationSeconds": 2.94,
+      "text": "The open door seemed less an exit than a question."
+    },
+    {
+      "scene": "stairwell",
+      "voiceStartSeconds": 67.75,
+      "voiceDurationSeconds": 3.415,
+      "text": "The steps returned me to the street one memory at a time."
+    },
+    {
+      "scene": "platform",
+      "voiceStartSeconds": 73.75,
+      "voiceDurationSeconds": 3.705,
+      "text": "Outside, the city continued to remember without me."
+    }
+  ]
+}

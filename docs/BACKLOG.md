@@ -1,0 +1,9 @@
+# Next work packages
+
+- P0: resolve any remaining real playback, media availability, parsing or accessibility regression. Run optimized local browser evidence.
+- P0 GENESIS 2: independent typed camera schema/presets (not CSS-only spatial fakes); pure interpolation tests, same asset static vs Ken Burns controls in standalone Camera Lab.
+- P0: explicit media readiness, pending buffering UI for individual visuals, deterministic image prefetch/decode bound, reliable video/audio fallback, keyboard & native mobile checks.
+- P1: Three/WebGL2 renderer feature probe and GPU disposal; manual multiplane; cleared local depth model and sample assets; Spark imported PLY/SPZ validation + fallback.
+- P1: Studio/Archive local editor, migration, undo/redo, safe ZIP and IndexedDB.
+- P2: optional AI jobs, prompts/rights metadata, authored chapters and interactive literature.
+- External production requirements: no actual paid or restricted provider calls; real cross-browser and physical iOS/Android; measure frame timing, resource retention, actual AV output; rights review prior to public opening.
