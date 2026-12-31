@@ -5,3 +5,5 @@ The owner approved publication of this project source and original demo assets i
 Research/provider licences: see TECHNOLOGY_RADAR (in particular Apple SHARP weights exclude product development, select only appropriately licensed exact Depth Anything checkpoint, and avoid World Labs Marble discontinued service).
 
 Spatial prototype adds Three.js 0.188.0 (MIT); matching type declarations are development-only. Prepared chair layers derive solely from already-approved original generated still, local manual mask/synthetic interpolation; detailed provenance and exact hashes in public/demo/spatial/PROVENANCE.json; no external/reference film material. The standalone HTML embeds Three and Zod full MIT license notices (not distributed separate proprietary binaries). No external API or paid GPU service.
+
+GENESIS 3.2 authored raw depth, preview and mesh derive solely from prior owner-approved generated chair image and manual mask; all provenance hashes and explicit synthetic status at public/demo/depth/PROVENANCE.json. No AI model or imported external media, no new runtime dependency or hidden recovered scene claim.

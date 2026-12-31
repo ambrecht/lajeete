@@ -36,3 +36,6 @@ New `renderers/contracts.ts` declares lifecycle/capabilities and diagnostics. Ac
 
 ## GENESIS 3.1 mixed timeline adapter
 Additive validated `multiplane` scene with versioned bounded chair recipe and exact prepared-layer/fallback asset refs. `engine/scene-dispatch.ts` resolves scene descriptors at timeline-local time without React/GPU dependency. PhotoStage conditional adapter mounts an actual dynamically loaded scene-owned renderer only for enabled spatial layers; fallback preserves the same time and transition opacity. Separate silent 25s study `/cinema/spatial-study`; original film/project/media unchanged. See HYBRID_TIMELINE.
+
+## GENESIS 3.2 authored depth study
+`domain/depth-recipe.ts` declares a versioned positive bundled raw depth asset, `engine/depth-mesh.ts` pure decoder/pinhole back-projection/triangle omission, `renderers/depth-projection.ts` genuine Three WebGL2 adapter. The isolated laboratory shares prior camera calibration with two actual renderers and a matched still; opt-in load, independent fallback, release and reduced-motion controls. No depth timeline dispatch, neural inference, external runtime or protected media. See DEPTH_PROJECTION.
