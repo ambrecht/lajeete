@@ -26,7 +26,7 @@ describe("Studio authored spatial recipe",()=>{
   snapshot.project.assets.push(asset);snapshot.media.push({assetId:sha256,blob});snapshot.project.scenes.push(createStudioScene(asset,"scene-one"));
   const v1=studioProjectSchemaV1.parse({...snapshot.project,schemaVersion:1});expect(parseStudioProject(v1)).toEqual(snapshot.project);
   const old=encodeStoredZip([{name:"project.json",bytes:new TextEncoder().encode(JSON.stringify({format:"photographia-mortalis-studio-archive-v1",project:v1}))},{name:studioMediaPath(asset),bytes:new Uint8Array(await blob.arrayBuffer())}]);
-  const migrated=await importStudioZip(old);expect(migrated.project.schemaVersion).toBe(2);expect(migrated.project).toEqual(snapshot.project);
+  const migrated=await importStudioZip(old);expect(migrated.project.schemaVersion).toBe(3);expect(migrated.project).toEqual(snapshot.project);
   const scene=snapshot.project.scenes[0];scene.spatial=defaultStudioSpatial(scene.duration);expect(studioProjectSchemaV1.safeParse({...snapshot.project,schemaVersion:1}).success).toBe(false);
   const resized=resizeStudioScene(scene,6);expect(resized.camera.duration).toBe(6);expect(resized.spatial?.camera.duration).toBe(6);expect(studioProjectSchema.safeParse({...snapshot.project,scenes:[{...scene,duration:5}]}).success).toBe(false);
   const zip=await exportStudioZip(snapshot),restored=await importStudioZip(zip);expect(restored.project).toEqual(snapshot.project);expect(await sha256Blob(restored.media[0].blob)).toBe(sha256);expect(await sha256Blob(await exportStudioZip(restored))).toBe(await sha256Blob(zip));

@@ -146,6 +146,13 @@ for(const [width,height] of sizes){
     await page.getByRole("button",{name:"Activate spatial preview"}).click();await expect(page.getByTestId("studio-raster")).toHaveAttribute("data-spatial-state","ready",{timeout:20000});await expect(page.getByTestId("studio-raster")).toHaveAttribute("data-spatial-draw-calls","2");
     await page.screenshot({path:join(root,`studio-spatial-active-${width}x${height}-${browserName}.png`),fullPage:true});
     if(width===1440){await page.getByLabel("End world camera X").scrollIntoViewIfNeeded();await page.getByRole("complementary",{name:"Scene inspector"}).screenshot({path:join(root,`studio-spatial-inspector-${width}x${height}-${browserName}.png`)});}
+    await page.getByLabel("Import scene audio").setInputFiles({name:"Ballroom spoken excerpt.wav",mimeType:"audio/wav",buffer:readFileSync("tests/fixtures/scene-spoken-ballroom.wav")});await expect(page.getByRole("status").filter({hasText:"Audio imported locally"})).toBeVisible();
+    await page.getByTestId("studio-scene").first().click();await page.getByLabel("Scene sound",{exact:true}).selectOption({label:"Original synthetic guide.mp3"});await page.getByLabel("Scene sound source in").fill(".75");
+    await page.getByTestId("studio-scene").nth(1).click();await page.getByLabel("Scene sound",{exact:true}).selectOption({label:"Ballroom spoken excerpt.wav"});await page.getByLabel("Scene sound duration").fill("3");await page.getByLabel("Scene sound source in").fill(".4");
+    await expect(page.getByTestId("scene-sound-lane")).toHaveCount(2);await page.getByRole("button",{name:"Save project"}).click();await expect(page.getByRole("status").filter({hasText:"Saved locally: original media"})).toBeVisible({timeout:30000});
+    await page.screenshot({path:join(root,`studio-scene-sound-${width}x${height}-${browserName}.png`),fullPage:true});
+    if(width===1440){await page.getByLabel("Scene sound source in").scrollIntoViewIfNeeded();await page.getByRole("complementary",{name:"Scene inspector"}).screenshot({path:join(root,`studio-scene-sound-inspector-${width}x${height}-${browserName}.png`)});}
+
 
 
 

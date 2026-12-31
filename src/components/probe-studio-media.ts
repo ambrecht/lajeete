@@ -1,3 +1,4 @@
+import {verifyScheduledSound} from "../engine/studio-audio";
 import {studioLimits,type StudioSnapshot} from "../domain/studio";
 export function probeStudioMedia(blob:Blob,kind:"photo"|"audio"):Promise<{width:number;height:number}|{duration:number}>{
  return new Promise((resolve,reject)=>{
@@ -22,4 +23,5 @@ export async function verifyStudioDecodedMedia(snapshot:StudioSnapshot){
   if(a.kind==="photo"){if(!("width" in meta)||meta.width!==a.width||meta.height!==a.height)throw Error("Imported photo dimensions do not match exact original.");}
   else if(!("duration" in meta)||Math.abs(meta.duration-a.duration)>.1)throw Error("Imported audio duration does not match exact original.");
  }
+ await verifyScheduledSound(snapshot);
 }
