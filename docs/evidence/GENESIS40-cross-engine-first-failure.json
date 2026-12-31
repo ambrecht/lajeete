@@ -1,0 +1,23 @@
+{
+  "commit": "60b61ad7fa694b61164d46315364eb870c12833e",
+  "run": 53048427934,
+  "job": 164264629268,
+  "artifact": 18363687797,
+  "result": {"passed": 205, "failed": 5},
+  "firefox": {
+    "failingAssertion": "Canvas toDataURL PNG string after fresh-context ZIP replay; source/metadata/save checks before assertion passed.",
+    "expectedEncodedLength": 823620,
+    "receivedEncodedLength": 823620,
+    "decodedPngBytes": 617713,
+    "idatChunks": 76,
+    "allIdatChunksByteIdentical": true,
+    "otherChunkDifference": {"chunk": "deBG", "payloadBytes": 16, "changedBytesIncludingCrc": 16},
+    "comparisonCorrection": "Exact dimensions and SHA-256 of raw RGBA pixel bytes; visible screenshots still exact, original ZIP/media bytes exact."
+  },
+  "webkit": {
+    "failedFirstSaveContexts": 4,
+    "observedStatus": "Error preparing Blob/File data to be stored in object store Prior saved project retained.",
+    "source": "Actual four Playwright error-context.md files downloaded from authorized CI artifact.",
+    "compatibilityCorrection": "Same IndexedDB database/store/key and one atomic revision transaction, exact original bytes in ArrayBuffer + MIME envelope v2. Legacy valid Blob envelope v1 decoded without storage mutation, explicit next save writes v2. All validation/conversion before transaction; no bypass."
+  }
+}

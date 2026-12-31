@@ -44,3 +44,9 @@
 - Prepared original silent ballroom camera sequence 7s/168 frames, actual H264/VP9 native clip decode with fallback, no generative-video provider.
 - Single native currentTime shared with A live crop, explicit activation/play/pause/seek, decoder state and actual presented frame timestamp where supported.
 - Compatible bounded local MP4/WebM import with actual metadata validation before source replacement, no upload/persistence, object URL release; A/D/E same original, B/C honestly different chair reference.
+
+## GENESIS 4.0 — local-first Studio
+
+- Functioning 2D photographic author workspace: bounded photo/audio local import, scene CRUD/order, two-camera-keyframe preview/cuts/dissolve, explicit atomic IndexedDB save and integrity-validated portable stored ZIP restore.
+- Exact author workflow and original bytes; fixed CPU canonical and pixel-aligned display raster; no screenshot assertion relaxation.
+- Prior GENESIS 3.5.1 same-source ballroom comparison frozen. Local-first no upload/account; origin path not a privacy boundary. Spatial authoring and per-scene audio pending. See STUDIO_LOCAL and STATUS evidence.

@@ -131,3 +131,21 @@ explicit forced-WebGL2 fallback. Real B uses five authored draws (84,228
 faces), C one positive depth mesh draw (85,202 faces); repeated paused seeks
 are pixel-exact in each pane. This is author geometry, not inferred depth or
 recovered invisible surfaces. No physical device or GPU FPS claim.
+
+### GENESIS 4.0 Studio local authoring
+The verified `51a62ec7` pre-release Studio lineage is integrated at
+`/lajeete/studio/`. Next Link supplies the mounted route; Studio begins
+empty and requires explicit local media selection, with no bundled sample
+auto-import or browser fetch of author content. Verified author Blob URLs
+are intentionally not prefixed or transmitted. Mounted and anonymous live
+gates run the same six full Studio author tests as root mode, including
+two synthetic originals plus original synthetic GUIDE, scene editing,
+actual audio, exact raster and visible pixel repeats, atomic IndexedDB v2
+original-byte reload, deterministic ZIP export/import/replay in an independent
+context, invalid input/corrupt/decode failure, quota fault injection,
+cross-tab revision conflict, offline loaded authoring, keyboard/mobile and
+legacy v1 recovery/upgrade. HTTP checks permit only same-origin bodyless
+GET/HEAD within the Pages mount; there is no upload or persistence server.
+The original film/Cameras A–E and all previous hosted regression assertions
+remain intact. Author media and project ZIP remain on the device; no private
+media are included in hosting, no physical device acceptance claim.

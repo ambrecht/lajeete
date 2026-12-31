@@ -43,3 +43,7 @@ Read [STATUS](docs/STATUS.md) for precise achieved gates, [AGENTS.md](AGENTS.md)
 `pnpm offline:spatial` builds a single self-contained HTML in artifacts/offline; open locally without network or account. `pnpm verify:offline` exercises real WebGL2 and fallback from a disconnected file:// browser. See [SPATIAL_RENDERER](docs/SPATIAL_RENDERER.md). No model/provider calls or external runtime dependencies.
 
 See [SPATIAL_PERFORMANCE](docs/SPATIAL_PERFORMANCE.md) for reproducible, workload-specific measurements and explicit raster/geometry limits.
+
+### Studio — local author round-trip
+
+Open `/studio`: import JPEG/PNG/WebP originals and one project-wide MP3/WAV/Ogg track, edit scene order/duration/two-keyframe 2D camera and cuts/dissolves, preview, explicitly save in versioned IndexedDB, export/import complete portable ZIP with original bytes. No network upload, no login. Local browser storage is not a backup or per-path privacy boundary; export ZIP regularly. Spatial authoring and rendered movie export remain pending. See [Studio contract](docs/STUDIO_LOCAL.md).
