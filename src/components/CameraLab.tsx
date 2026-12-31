@@ -114,12 +114,10 @@ export default function CameraLab(){
       <div className={styles.export}><p>Camera program v1 · image-normalized center coordinates · seconds · crop edges constrained.</p><button onClick={download}>Download camera JSON ↓</button></div>
     </details>
     <section className={styles.future} aria-label="Other rendering experiments"><h2>Other rendering experiments</h2><div>
-      <Link href="/camera-lab/multiplane" className={styles.available}><span>Experimental / available</span><h3>B / Multiplane →</h3><p>Genuine WebGL2 two-plane parallax, manually prepared original frame, static fallback. Includes link to the mixed Cinema study.</p></Link>
-      <Link href="/camera-lab/depth-projection" className={styles.available}><span>Experimental / available</span><h3>C / Authored depth →</h3><p>Actual calibrated depth mesh from positive authored grid, not inferred hidden geometry.</p></Link>
+      <Link href="/camera-lab/multiplane" className={styles.available}><span>Experimental / available</span><h3>B / Multiplane →</h3><p>Genuine WebGL2 two-plane parallax, manually prepared original chair frame (different source), static fallback. Includes link to the mixed Cinema study.</p></Link>
+      <Link href="/camera-lab/depth-projection" className={styles.available}><span>Experimental / available</span><h3>C / Authored depth →</h3><p>Actual calibrated depth mesh from authored chair grid (different source), not inferred hidden geometry.</p></Link>
       <Link href="/camera-lab/gaussian" className={styles.available}><span>Experimental / available</span><h3>D / Gaussian splat →</h3><p>Actual Spark renderer on the original ballroom, manually authored Gaussian planes, not inference. Compatible local PLY import.</p></Link>
-      {[
-        ["E / Generative video","Planned","Imported video fallback; no generation provider enabled."]
-      ].map(([name,status,description])=><article key={name}><span>{status}</span><h3>{name}</h3><p>{description}</p></article>)}
+      <Link href="/camera-lab/video" className={styles.available}><span>Experimental / available</span><h3>E / Native video →</h3><p>Same ballroom prepared authored video, actual compatible local MP4/WebM import. No generative-video provider.</p></Link>
     </div></section>
   </main>;
 }

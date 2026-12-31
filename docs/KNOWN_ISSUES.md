@@ -9,3 +9,5 @@
 - Software spatial comparison cadence remains machine/workload dependent and may exceed the provisional 33 ms target; reference/economy raster budget does not guarantee hardware performance. No GPU presented FPS claim.
 
 - Spark D imported format intentionally strict bounded SH-DC-only uncompressed binary PLY; no broad SPZ/compressed PLY support. Softer result and visible black foreground gap; no unseen detail or metric room proof. Actual sorting asynchronously lags in playback; exact paused seek, actual context disposal; pre-disposal Spark counters remain 1 texture/1 geometry in local runner and are not represented as zero.
+
+- E native sample is an authored image-plane camera encoding, not generative video or spatial geometry; browser codec and frame timestamp support differ, genuine static fallback, no local file persistence yet. Current B/C chair source differs from A/D/E ballroom. Studio/portable ZIP, full author workflow and local media persistence remain priority.

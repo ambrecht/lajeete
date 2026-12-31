@@ -1,0 +1,215 @@
+From 3381a2661110e6953a78c8d55f9350d22f943a43 Mon Sep 17 00:00:00 2001
+From: Codex <codex@openai.com>
+Date: Thu, 31 Dec 2026 22:21:53 +0100
+Subject: [PATCH] wip(spark-perf): guarded invariant z-order prototype, full
+ resort default
+
+---
+ src/components/GaussianLab.tsx     |  9 ++++----
+ src/components/useGaussian.ts      | 11 ++++-----
+ src/engine/gaussian-sort-policy.ts | 17 ++++++++++++++
+ src/renderers/gaussian.ts          | 36 +++++++++++++++++++++---------
+ 4 files changed, 54 insertions(+), 19 deletions(-)
+ create mode 100644 src/engine/gaussian-sort-policy.ts
+
+diff --git a/src/components/GaussianLab.tsx b/src/components/GaussianLab.tsx
+index ef67d1f..764cde8 100644
+--- a/src/components/GaussianLab.tsx
++++ b/src/components/GaussianLab.tsx
+@@ -6,6 +6,7 @@ import {inspectGaussianPly,maximumGaussianPlyBytes} from "../engine/gaussian-ply
+ import {multiplaneProgram,matchedReferenceScale} from "../engine/spatial-demo";
+ import {sampleWorldCamera,imageTransform} from "../engine/camera";
+ import {Transport} from "../engine/transport";
++import type {GaussianSortPolicy} from "../engine/gaussian-sort-policy";
+ import type {SpatialQuality} from "../engine/spatial-budget";
+ import {useGaussian,type GaussianSource} from "./useGaussian";
+ import styles from "./depth-lab.module.css";
+@@ -20,9 +21,9 @@ function Photo({transform=`scale(${matchedReferenceScale})`}:{transform?:string}
+ export default function GaussianLab(){
+   const [transport]=useState(()=>new Transport(multiplaneProgram.duration));
+   const [source,setSource]=useState<GaussianSource>({kind:"authored"}),[enabled,setEnabled]=useState(false),[generation,setGeneration]=useState(0);
+-  const [time,setTime]=useState(0),[playing,setPlaying]=useState(false),[reduced,setReduced]=useState(false),[quality,setQuality]=useState<SpatialQuality>("reference");
++  const [time,setTime]=useState(0),[playing,setPlaying]=useState(false),[reduced,setReduced]=useState(false),[quality,setQuality]=useState<SpatialQuality>("reference"),[sortPolicy,setSortPolicy]=useState<GaussianSortPolicy>("resort");
+   const [importStatus,setImportStatus]=useState(""),importGeneration=useRef(0),fileInput=useRef<HTMLInputElement>(null);
+-  const pane=useGaussian(source,enabled,generation,time,reduced,playing,quality),d=pane.diagnostics,actual=enabled&&pane.status==="ready";
++  const pane=useGaussian(source,enabled,generation,time,reduced,playing,quality,sortPolicy),d=pane.diagnostics,actual=enabled&&pane.status==="ready";
+   useEffect(()=>{const q=matchMedia("(prefers-reduced-motion: reduce)");const update=()=>setReduced(q.matches);update();q.addEventListener("change",update);return()=>q.removeEventListener("change",update);},[]);
+   const pause=useCallback(()=>{transport.pause(now());setTime(transport.position(now()));setPlaying(false);},[transport]);
+   useEffect(()=>{if(!actual&&playing)pause();},[actual,playing,pause]);
+@@ -54,7 +55,7 @@ export default function GaussianLab(){
+       <figure><figcaption>03 / GAUSSIAN CAMERA D · {actual?"SPARK WEBGL2":pane.status==="fallback"?"STATIC FALLBACK":pane.status==="loading"?"LOADING":"NOT ACTIVE"}</figcaption>
+         <div ref={pane.surface} className={styles.frame} data-testid="gaussian-renderer" data-render-state={pane.status} data-source-kind={source.kind} data-rendered-time={actual?d?.time.toFixed(3):""} data-camera-x={actual?d?.cameraX.toFixed(3):""}
+           data-splat-count={actual?d?.decodedSplats:""} data-active-splats={actual?d?.activeSplats:""} data-draw-calls={actual?d?.drawCalls:""} data-triangles={actual?d?.triangles:""} data-textures={actual?d?.textures:""} data-geometries={actual?d?.geometries:""}
+-          data-buffer-width={actual?d?.bufferWidth:""} data-buffer-height={actual?d?.bufferHeight:""} data-render-count={actual?d?.renderCount:""} data-buffer-allocations={actual?d?.bufferAllocations:""} data-disposed-textures={pane.disposal?.textures??""} data-disposed-geometries={pane.disposal?.geometries??""} data-context-release-requested={pane.disposal?.contextReleaseRequested??""}>
++          data-buffer-width={actual?d?.bufferWidth:""} data-buffer-height={actual?d?.bufferHeight:""} data-sort-policy={actual?d?.sortPolicy:""} data-sort-count={actual?d?.sortCount:""} data-sort-reused={actual?d?.sortReused:""} data-render-count={actual?d?.renderCount:""} data-buffer-allocations={actual?d?.bufferAllocations:""} data-disposed-textures={pane.disposal?.textures??""} data-disposed-geometries={pane.disposal?.geometries??""} data-context-release-requested={pane.disposal?.contextReleaseRequested??""}>
+           {enabled&&<canvas key={generation} ref={pane.canvas} className={actual?styles.visibleCanvas:styles.hiddenCanvas} aria-label="Actual Spark Gaussian splat projection"/>}
+           {!actual&&<Photo/>}{pane.status==="loading"&&<span className={styles.badge}>Decoding and sorting local Gaussian PLY…</span>}{pane.status==="fallback"&&<span className={styles.badge} role="status">{pane.reason}</span>}
+         </div>{actual&&d&&<small className={styles.stats}>{d.decodedSplats.toLocaleString("en-US")} decoded · {d.activeSplats.toLocaleString("en-US")} active · {d.drawCalls} draw calls · rendered {d.time.toFixed(2)} s</small>}
+@@ -64,7 +65,7 @@ export default function GaussianLab(){
+       <div className={styles.playrow}>{enabled?<button onClick={release}>Release Gaussian renderer</button>:<button className={styles.primary} onClick={activate}>Activate Gaussian renderer</button>}
+         {pane.status==="fallback"&&enabled&&<button onClick={activate}>Retry Gaussian renderer</button>}
+         <button onClick={toggle} disabled={!actual} aria-label={playing?"Pause Gaussian camera":"Play Gaussian camera"}>{playing?"Ⅱ Pause":"▶ Play"}</button><button onClick={()=>seek(0)}>↺ Reset time</button>
+-        <label className={styles.quality}>Preview quality <select aria-label="Gaussian preview quality" value={quality} onChange={e=>setQuality(e.target.value as SpatialQuality)}><option value="reference">Reference</option><option value="economy">Economy · lower raster</option></select></label><span data-testid="gaussian-time">{time.toFixed(2)} / 7.00 s</span>
++        <label className={styles.quality}>Preview quality <select aria-label="Gaussian preview quality" value={quality} onChange={e=>setQuality(e.target.value as SpatialQuality)}><option value="reference">Reference</option><option value="economy">Economy · lower raster</option></select></label><label className={styles.quality}>Sort <select aria-label="Gaussian sorting policy" value={sortPolicy} onChange={e=>setSortPolicy(e.target.value as GaussianSortPolicy)}><option value="resort">Reference resort</option><option value="invariant">Bounded lateral reuse</option></select></label><span data-testid="gaussian-time">{time.toFixed(2)} / 7.00 s</span>
+       </div><input type="range" min="0" max={multiplaneProgram.duration} step=".01" value={time} onChange={e=>seek(Number(e.target.value))} aria-label="Gaussian camera timeline"/>
+       <div className={styles.readout}><span>Program x <strong>{programX.toFixed(3)} m</strong></span><span>Actual Gaussian x <strong>{actual?d?.cameraX.toFixed(3):"—"}</strong></span><span>Source <strong className={lab.sourceName} data-testid="gaussian-source">{source.kind==="authored"?"AUTHORED BALLROOM":`LOCAL FILE · ${source.name}`}</strong></span></div>
+       <p className={styles.qualityNote}>Actual asynchronous Spark sort is awaited before displaying a pose; rendered time may lag during playback and converges after pause/seek. Economy lowers raster, not splat count or camera path.</p>
+diff --git a/src/components/useGaussian.ts b/src/components/useGaussian.ts
+index dc8ce0e..e5fb5f9 100644
+--- a/src/components/useGaussian.ts
++++ b/src/components/useGaussian.ts
+@@ -2,14 +2,15 @@
+ import {useEffect,useRef,useState} from "react";
+ import {ballroomGaussianRecipe as recipe} from "../domain/gaussian-recipe";
+ import {shouldRenderSpatialFrame,type SpatialQuality} from "../engine/spatial-budget";
++import type {GaussianSortPolicy} from "../engine/gaussian-sort-policy";
+ import type {GaussianRenderer,GaussianDiagnostics,GaussianDisposal} from "../renderers/gaussian";
+ export type GaussianSource={kind:"authored"}|{kind:"local";bytes:Uint8Array;name:string;count:number};
+ type Status="inactive"|"loading"|"ready"|"fallback";
+-export function useGaussian(source:GaussianSource,enabled:boolean,generation:number,time:number,reduced:boolean,playing:boolean,quality:SpatialQuality){
++export function useGaussian(source:GaussianSource,enabled:boolean,generation:number,time:number,reduced:boolean,playing:boolean,quality:SpatialQuality,sortPolicy:GaussianSortPolicy){
+   const [status,setStatus]=useState<Status>("inactive"),[reason,setReason]=useState("");
+   const [diagnostics,setDiagnostics]=useState<GaussianDiagnostics|null>(null),[disposal,setDisposal]=useState<GaussianDisposal|null>(null);
+   const surface=useRef<HTMLDivElement>(null),canvas=useRef<HTMLCanvasElement>(null);
+-  const latest=useRef({time,reduced,playing,quality});latest.current={time,reduced,playing,quality};
++  const latest=useRef({time,reduced,playing,quality,sortPolicy});latest.current={time,reduced,playing,quality,sortPolicy};
+   const requestRef=useRef<()=>void>(()=>{});
+   useEffect(()=>{
+     if(!enabled){setStatus("inactive");setDiagnostics(null);setReason("");return;}
+@@ -31,7 +32,7 @@ export function useGaussian(source:GaussianSource,enabled:boolean,generation:num
+             // All resize/camera/sort requests serialized. A stale asynchronous
+             // result never claims the newer requested time; latest queues next.
+             instance.resize(rect.width,rect.height,window.devicePixelRatio,state.quality);
+-            const rendered=await instance.renderAt(state.time,state.reduced);
++            const rendered=await instance.renderAt(state.time,state.reduced,state.sortPolicy);
+             if(cancelled||released)return;setDiagnostics(rendered);setStatus("ready");
+           }
+         }catch(e){if(!cancelled&&!released)fail(e instanceof Error?e.message:"Gaussian rendering failed.");}finally{busy=false;}
+@@ -52,13 +53,13 @@ export function useGaussian(source:GaussianSource,enabled:boolean,generation:num
+           const size=response.headers.get("content-length");if(size&&!response.headers.get("content-encoding")&&Number(size)!==recipe.bytes)throw new Error("Authored ballroom PLY byte size mismatch.");
+           bytes=new Uint8Array(await response.arrayBuffer());if(bytes.byteLength!==recipe.bytes)throw new Error("Authored ballroom PLY metadata mismatch.");
+         }
+-        if(cancelled||released){release();return;}await instance.load(bytes,source.kind==="authored"?recipe.vertices:source.count);if(cancelled||released){release();return;}
++        if(cancelled||released){release();return;}await instance.load(bytes,source.kind==="authored"?recipe.vertices:source.count,source.kind==="authored");if(cancelled||released){release();return;}
+         loaded=true;request(true);sizeObserver=new ResizeObserver(()=>request());sizeObserver.observe(box);
+         visibilityObserver=new IntersectionObserver(entries=>{if(cancelled||released)return;const next=entries[entries.length-1]?.isIntersecting??true;if(next!==visible){visible=next;if(visible)request();}});visibilityObserver.observe(box);document.addEventListener("visibilitychange",updateVisibility);
+       }catch(e){if(!cancelled&&!released)fail(e instanceof Error?e.message:"Local Gaussian asset unavailable.");else release();}
+     })();
+     return()=>{cancelled=true;release();requestRef.current=()=>{};};
+   },[source,enabled,generation]);
+-  useEffect(()=>{requestRef.current();},[time,reduced,playing,quality]);
++  useEffect(()=>{requestRef.current();},[time,reduced,playing,quality,sortPolicy]);
+   return {surface,canvas,status,reason,diagnostics,disposal};
+ }
+diff --git a/src/engine/gaussian-sort-policy.ts b/src/engine/gaussian-sort-policy.ts
+new file mode 100644
+index 0000000..bf479dd
+--- /dev/null
++++ b/src/engine/gaussian-sort-policy.ts
+@@ -0,0 +1,17 @@
++import type {WorldPose} from "../domain/camera";
++import {neutralWorldPose as neutral} from "./spatial-demo";
++import {ballroomGaussianRecipe as recipe} from "../domain/gaussian-recipe";
++export type GaussianSortPolicy="resort"|"invariant";
++export interface GaussianSortConditions {authoredStatic:boolean;sortRadial:boolean;lodEnabled:boolean;directionalSh:boolean;}
++/** With d=(0,0,-1), a pure lateral translation C' = C + (x,0,0)
++ * leaves d·(P-C') = d·(P-C) for every fixed Gaussian center P.
++ * This guard is deliberately narrower than that mathematical condition:
++ * fixed orientation, yaw/pitch/roll, y/z, lens, sensor, authored static SH-DC
++ * only, no radial sort, no LoD, bounded x. A local imported file uses full sort.
++ * Packed accumulator quantization is a separate actual pixel acceptance gate. */
++export function allowsInvariantGaussianSort(pose:WorldPose,conditions:GaussianSortConditions):boolean{
++  if(!conditions.authoredStatic||conditions.sortRadial||conditions.lodEnabled||conditions.directionalSh)return false;
++  const [x,y,z]=pose.position,[qx,qy,qz,qw]=pose.orientation;
++  return Number.isFinite(x)&&Math.abs(x)<=recipe.maxTruckMeters&&y===neutral.position[1]&&z===neutral.position[2]&&qx===0&&qy===0&&qz===0&&(qw===1||qw===-1)&&
++    pose.focalLengthMm===neutral.focalLengthMm&&pose.sensorWidthMm===neutral.sensorWidthMm&&pose.focusDistanceM===neutral.focusDistanceM;
++}
+diff --git a/src/renderers/gaussian.ts b/src/renderers/gaussian.ts
+index 21b30c6..147d802 100644
+--- a/src/renderers/gaussian.ts
++++ b/src/renderers/gaussian.ts
+@@ -3,9 +3,11 @@ import {PackedSplats,SparkRenderer,SplatMesh,SplatFileType} from "@sparkjsdev/sp
+ import {ballroomGaussianRecipe as recipe} from "../domain/gaussian-recipe";
+ import {inspectGaussianPly} from "../engine/gaussian-ply";
+ import {horizontalFovRadians,sampleWorldCamera} from "../engine/camera";
++import type {WorldPose} from "../domain/camera";
++import {allowsInvariantGaussianSort,type GaussianSortPolicy} from "../engine/gaussian-sort-policy";
+ import {multiplaneProgram,neutralWorldPose} from "../engine/spatial-demo";
+ import {spatialBufferTarget,SpatialRenderBudget,type SpatialQuality} from "../engine/spatial-budget";
+-export interface GaussianDiagnostics {time:number;cameraX:number;decodedSplats:number;activeSplats:number;drawCalls:number;triangles:number;textures:number;geometries:number;bufferWidth:number;bufferHeight:number;renderCount:number;bufferAllocations:number;frameReused:boolean}
++export interface GaussianDiagnostics {time:number;cameraX:number;decodedSplats:number;activeSplats:number;drawCalls:number;triangles:number;textures:number;geometries:number;bufferWidth:number;bufferHeight:number;renderCount:number;bufferAllocations:number;frameReused:boolean;sortPolicy:GaussianSortPolicy;sortCount:number;sortReused:boolean}
+ export interface GaussianDisposal {textures:number;geometries:number;contextReleaseRequested:boolean}
+ const toVertical=(radians:number,aspect:number)=>2*Math.atan(Math.tan(radians/2)/aspect)*180/Math.PI;
+ /** Actual Spark 2.5 / Three r188 adapter; synchronous camera program, serialized
+@@ -19,6 +21,7 @@ export class GaussianRenderer {
+   private mesh:SplatMesh|null=null;
+   private loaded=false;private disposed=false;private failed=false;private busy=false;
+   private previous:GaussianDiagnostics|null=null;
++  private canonicalSorted=false;private authoredStatic=false;private sortCount=0;private rasterKey="";
+   private disposal:GaussianDisposal={textures:0,geometries:0,contextReleaseRequested:false};
+   private lost=(event:Event)=>{event.preventDefault();if(!this.disposed){this.failed=true;this.onFailure("WebGL context lost. Original photograph retained; reactivate to retry.");}};
+   constructor(private readonly canvas:HTMLCanvasElement,private readonly onFailure:(reason:string)=>void){
+@@ -34,7 +37,7 @@ export class GaussianRenderer {
+       canvas.addEventListener("webglcontextlost",this.lost);
+     }catch(error){renderer?.dispose();try{context.getExtension("WEBGL_lose_context")?.loseContext();}catch{}throw error;}
+   }
+-  async load(bytes:Uint8Array,expectedCount?:number){
++  async load(bytes:Uint8Array,expectedCount?:number,authoredStatic=false){
+     if(this.disposed||this.failed)throw new Error("Gaussian renderer unavailable");
+     if(this.loaded)return;
+     const info=inspectGaussianPly(bytes);if(expectedCount!==undefined&&info.count!==expectedCount)throw new Error("Authored ballroom PLY metadata mismatch.");
+@@ -46,33 +49,46 @@ export class GaussianRenderer {
+       if(packed.numSplats!==info.count)throw new Error("Spark decoded an unexpected number of splats.");
+       this.mesh=new SplatMesh({packedSplats:packed,editable:false,raycastable:false,enableLod:false,lod:false});handedOff=true;
+       await this.mesh.initialized;if(this.disposed||this.failed)throw new Error("Gaussian load cancelled");
+-      this.scene.add(this.mesh);this.loaded=true;
++      this.scene.add(this.mesh);this.authoredStatic=authoredStatic;this.loaded=true;
+     }catch(error){if(this.mesh){this.mesh.dispose();this.mesh=null;}else if(!handedOff)packed.dispose();throw error;}
+   }
+   resize(width:number,height:number,pixelRatio=1,quality:SpatialQuality="reference"){
+     if(this.disposed||this.failed)return;
+     const target=spatialBufferTarget(width,height,pixelRatio,quality);if(!target)return;
++    const key=`${target.width}x${target.height}:${target.aspect}`;if(key!==this.rasterKey){this.rasterKey=key;this.canonicalSorted=false;}
+     this.budget.resize(target,(w,h)=>this.renderer.setDrawingBufferSize(w,h,1));
+     this.camera.aspect=target.aspect;this.spark.renderSize.set(target.width,target.height);
+   }
+-  async renderAt(seconds:number,reducedMotion=false):Promise<GaussianDiagnostics>{
++  private applyCamera(pose:WorldPose){
++    this.camera.position.set(...pose.position);this.camera.quaternion.set(...pose.orientation);
++    this.camera.fov=toVertical(horizontalFovRadians(pose.focalLengthMm,pose.sensorWidthMm),this.camera.aspect);this.camera.updateProjectionMatrix();this.camera.updateMatrixWorld(true);
++  }
++  async renderAt(seconds:number,reducedMotion=false,requestedPolicy:GaussianSortPolicy="resort"):Promise<GaussianDiagnostics>{
+     if(!this.loaded||this.disposed||this.failed||!this.mesh)throw new Error("Gaussian renderer not ready");
+     if(this.busy)throw new Error("Gaussian render requests must be serialized");
+     if(this.renderer.getContext().isContextLost())throw new Error("WebGL context lost");
+     const time=Math.max(0,Math.min(multiplaneProgram.duration,Number.isFinite(seconds)?seconds:0));
+     const pose=reducedMotion?neutralWorldPose:sampleWorldCamera(multiplaneProgram,time);
+-    if(this.previous&&!this.budget.needsRender(pose))return {...this.previous,time,frameReused:true};
++    const policy=requestedPolicy==="invariant"&&allowsInvariantGaussianSort(pose,{authoredStatic:this.authoredStatic,sortRadial:false,lodEnabled:false,directionalSh:false})?"invariant":"resort";
++    if(this.previous&&this.previous.sortPolicy===policy&&!this.budget.needsRender(pose))return {...this.previous,time,frameReused:true};
+     this.busy=true;
+     try{
+-      this.camera.position.set(...pose.position);this.camera.quaternion.set(...pose.orientation);
+-      this.camera.fov=toVertical(horizontalFovRadians(pose.focalLengthMm,pose.sensorWidthMm),this.camera.aspect);this.camera.updateProjectionMatrix();this.camera.updateMatrixWorld(true);
+-      // Await Spark accumulation/readback/sort before displaying this exact pose.
+-      await this.spark.update({scene:this.scene,camera:this.camera});
++      const reuse=policy==="invariant"&&this.canonicalSorted;
++      if(!reuse){
++        // Public Spark explicit update. The canonical accumulation always starts
++        // at neutral pose, never whichever user seek happened to be first.
++        this.applyCamera(policy==="invariant"?neutralWorldPose:pose);
++        await this.spark.update({scene:this.scene,camera:this.camera});this.sortCount++;
++        this.canonicalSorted=policy==="invariant";
++      }
++      // Three's documented renderer.render updates the camera-view uniforms.
++      // No Spark private state or ordering arrays are mutated.
++      this.applyCamera(pose);
+       if(this.disposed||this.failed||this.renderer.getContext().isContextLost())throw new Error("Gaussian rendering cancelled or context lost");
+       this.renderer.render(this.scene,this.camera);
+       if(!this.mesh||this.spark.activeSplats<=0||this.renderer.info.render.calls<=0)throw new Error("Spark produced no visible splat draw.");
+       this.budget.painted(pose);
+-      return this.previous={time,cameraX:pose.position[0],decodedSplats:this.mesh.numSplats,activeSplats:this.spark.activeSplats,drawCalls:this.renderer.info.render.calls,triangles:this.renderer.info.render.triangles,textures:this.renderer.info.memory.textures,geometries:this.renderer.info.memory.geometries,bufferWidth:this.canvas.width,bufferHeight:this.canvas.height,renderCount:this.budget.renderCount,bufferAllocations:this.budget.bufferAllocations,frameReused:false};
++      return this.previous={time,cameraX:pose.position[0],decodedSplats:this.mesh.numSplats,activeSplats:this.spark.activeSplats,drawCalls:this.renderer.info.render.calls,triangles:this.renderer.info.render.triangles,textures:this.renderer.info.memory.textures,geometries:this.renderer.info.memory.geometries,bufferWidth:this.canvas.width,bufferHeight:this.canvas.height,renderCount:this.budget.renderCount,bufferAllocations:this.budget.bufferAllocations,frameReused:false,sortPolicy:policy,sortCount:this.sortCount,sortReused:reuse};
+     }finally{this.busy=false;}
+   }
+   dispose():GaussianDisposal{

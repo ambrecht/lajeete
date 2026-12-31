@@ -103,3 +103,17 @@ authored, not inferred; this is experimental, not demonstrated smooth: the
 measured software rendered lag p95 is 1.118 s, not physical GPU FPS. See
 [GAUSSIAN_SPLATS.md](GAUSSIAN_SPLATS.md). No paid provider, public upload,
 backend, additional authentication or changes to the earlier films.
+
+### GENESIS 3.5 native-video update
+The verified E source `28743b46` joins the Pages lineage. The opt-in route
+`/lajeete/camera-lab/video/` serves the exact original ballroom still,
+prepared H264 (MP4) and VP9 (WebM) 960×720 silent 7-second clips. The mounted
+asset adapter applies only to the canonical bundled files, never local blob
+object URLs. Both mounted and anonymous hosted verification run the same
+native-video browser tests as regular root mode, plus SHA-256 checks of the
+actual published media bytes and mounted media requests. This includes exact
+repeated paused seek, native playback clock, alternate WebM, missing-media
+fallback, corrupt file probe and local import/release without transmission,
+and 390px browser viewport. The clip is authored image-plane projection, not
+generative AI. Earlier B/C chair experiments are labeled separately from the
+ballroom A/D/E comparison. No external provider or upload is enabled.

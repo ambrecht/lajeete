@@ -1,0 +1,122 @@
+{
+  "commit": "11d5fa6b7d13c7c3fc57725549aa752def3caab7",
+  "browser": "158.0.8127.0",
+  "softwareRenderer": "ANGLE SwiftShader",
+  "viewport": "1440x900",
+  "deviceScaleFactor": 1,
+  "rows": [
+    {
+      "quality": "reference",
+      "policy": "resort",
+      "readyMs": 993.4242749999999,
+      "buffer": [
+        432,
+        324
+      ],
+      "rafIntervalMs": {
+        "n": 212,
+        "median": 16.699999999999818,
+        "p95": 16.80000000000109,
+        "max": 1349.9
+      },
+      "requestedMinusRenderedSeconds": {
+        "n": 213,
+        "median": 1.4829999999999997,
+        "p95": 2.504,
+        "max": 3.5839999999999996
+      },
+      "initialDrawCount": 1,
+      "drawCountAtWindowEnd": 6,
+      "initialSortCount": "1",
+      "sortCountAtWindowEnd": "6",
+      "finalRequested": 7,
+      "renderedAtWindowEnd": 5.993,
+      "convergedRenderedTime": 7
+    },
+    {
+      "quality": "reference",
+      "policy": "invariant",
+      "readyMs": 1174.5627429999986,
+      "buffer": [
+        432,
+        324
+      ],
+      "rafIntervalMs": {
+        "n": 43,
+        "median": 16.700000000000045,
+        "p95": 516.6999999999998,
+        "max": 1033.1999999999998
+      },
+      "requestedMinusRenderedSeconds": {
+        "n": 44,
+        "median": 0.0020000000000000018,
+        "p95": 0.0040000000000000036,
+        "max": 0.004999999999999893
+      },
+      "initialDrawCount": 1,
+      "drawCountAtWindowEnd": 44,
+      "initialSortCount": "1",
+      "sortCountAtWindowEnd": "1",
+      "finalRequested": 6.97,
+      "renderedAtWindowEnd": 6.973,
+      "convergedRenderedTime": 7
+    },
+    {
+      "quality": "economy",
+      "policy": "resort",
+      "readyMs": 1050.197371000002,
+      "buffer": [
+        216,
+        162
+      ],
+      "rafIntervalMs": {
+        "n": 343,
+        "median": 16.699999999999818,
+        "p95": 16.800000000000182,
+        "max": 350
+      },
+      "requestedMinusRenderedSeconds": {
+        "n": 344,
+        "median": 0.8970000000000002,
+        "p95": 1.2770000000000001,
+        "max": 1.5050000000000001
+      },
+      "initialDrawCount": 1,
+      "drawCountAtWindowEnd": 11,
+      "initialSortCount": "1",
+      "sortCountAtWindowEnd": "11",
+      "finalRequested": 7,
+      "renderedAtWindowEnd": 6.285,
+      "convergedRenderedTime": 7
+    },
+    {
+      "quality": "economy",
+      "policy": "invariant",
+      "readyMs": 1015.1308370000042,
+      "buffer": [
+        216,
+        162
+      ],
+      "rafIntervalMs": {
+        "n": 45,
+        "median": 16.700000000000045,
+        "p95": 566.6999999999998,
+        "max": 933.3000000000002
+      },
+      "requestedMinusRenderedSeconds": {
+        "n": 46,
+        "median": 0.0020000000000000018,
+        "p95": 0.004999999999999893,
+        "max": 0.318
+      },
+      "initialDrawCount": 1,
+      "drawCountAtWindowEnd": 46,
+      "initialSortCount": "1",
+      "sortCountAtWindowEnd": "1",
+      "finalRequested": 7,
+      "renderedAtWindowEnd": 7,
+      "convergedRenderedTime": 7
+    }
+  ],
+  "notes": "Sequential software browser playback samples, actual draw submissions, UI callback cadence and diagnostic lag, not physical GPU presented FPS. Canonical invariant policy FAILED exact pixels and is rejected, not a released feature."
+}

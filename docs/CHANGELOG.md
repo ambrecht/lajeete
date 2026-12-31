@@ -39,3 +39,8 @@
 - Exact Spark2.5 MIT / Three r188, actual 3D Gaussian renderer with 27,648 authored ballroom splats, five manually declared planes and immutable source provenance.
 - Same ballroom matched still / image-plane A / Spark D, serialized async sort, bounded camera, explicit reference/economy, reduced motion and genuine static fallback.
 - Compatible bounded binary Gaussian PLY local import, strict validation and no upload/persistence; real context release and repeated seek evidence. No reconstruction, model/provider or original film changes.
+
+## 0.3.5 — GENESIS 3.5 native Video Camera E
+- Prepared original silent ballroom camera sequence 7s/168 frames, actual H264/VP9 native clip decode with fallback, no generative-video provider.
+- Single native currentTime shared with A live crop, explicit activation/play/pause/seek, decoder state and actual presented frame timestamp where supported.
+- Compatible bounded local MP4/WebM import with actual metadata validation before source replacement, no upload/persistence, object URL release; A/D/E same original, B/C honestly different chair reference.

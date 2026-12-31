@@ -1,7 +1,7 @@
 # PHOTOGRAPHIA MORTALIS STUDIO
 ### The Spatial Photographic Cinema Engine
 
-Independent creative software for photographic cinema, spatial image reconstruction and interactive literature. GENESIS 3.4 adds an **actual authored Gaussian Camera D** alongside the verified bounded depth, raster and mixed Cinema studies. Not a full Studio or generalized spatial reconstruction. The original demonstration **The House of Memory** follows a person through deserted urban rooms in Berlin. Its photographs are synthetic, its narration is original provisional synthetic speech, and its sound is original non-musical environmental noise. No media or music from the reference film *La Jetée* is included.
+Independent creative software for photographic cinema, spatial image reconstruction and interactive literature. GENESIS 3.5 adds an **actual native Video Camera E** alongside verified Spark Gaussian, bounded depth, raster and mixed Cinema studies. Not a full Studio or generalized spatial reconstruction. The original demonstration **The House of Memory** follows a person through deserted urban rooms in Berlin. Its photographs are synthetic, its narration is original provisional synthetic speech, and its sound is original non-musical environmental noise. No media or music from the reference film *La Jetée* is included.
 
 ## Run locally
 
@@ -20,6 +20,7 @@ pnpm dev
 - `/camera-lab/multiplane`: actual two-plane perspective parallax, manually prepared original frame, capability probe, resource release and static fallback.
 - `/camera-lab/depth-projection`: actual 43,200-vertex mesh from an authored positive uint16 distance grid; matched static/two-plane/depth cameras, exposed gaps, optional synthetic fill and explicit Reference/Economy preview quality. See [DEPTH_PROJECTION](docs/DEPTH_PROJECTION.md).
 - `/camera-lab/gaussian`: actual Spark Gaussian renderer; same original ballroom vs matched static/2D crop, authored five-plane PLY, compatible local PLY import, bounded camera and explicit fallback. See [GAUSSIAN_SPLATS](docs/GAUSSIAN_SPLATS.md).
+- `/camera-lab/video`: actual native prepared ballroom MP4/WebM E, local compatible video import with metadata validation, single media clock, seek and fallback; not a generative-video model. See [VIDEO_CAMERA](docs/VIDEO_CAMERA.md).
 - `/cinema/spatial-study`: separate 25-second silent mixed film, explicit spatial opt-in, photo/spatial cuts and dissolves, exact scene-local rendering/fallback.
 - Studio, Archive: roadmap, not presented as implemented.
 

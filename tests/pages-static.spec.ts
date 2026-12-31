@@ -1,5 +1,6 @@
 import {expect,test,type Page} from "@playwright/test";
 import {readFileSync} from "node:fs";
+import {createHash} from "node:crypto";
 const mount="/lajeete";
 const live=process.env.PM_PAGES_LIVE==="1";
 const expectedOrigin=live?"https://ambrecht.github.io":"http://127.0.0.1:3093";
@@ -291,4 +292,32 @@ test("anonymous live deployment is the exact workflow artifact",async({request})
  const response=await request.get(`${mount}/release.json?verify=${sha}`);
  expect(response.status()).toBe(200);
  expect(await response.json()).toMatchObject({commit:sha});
+});
+
+test("mounted native video E has exact published assets, download paths and no rooted requests",async({page,request})=>{
+ const requests:string[]=[];const failures:string[]=[];
+ page.on("request",r=>{if(/^https?:/.test(r.url()))requests.push(r.url());});
+ page.on("response",r=>{if(r.status()>=400)failures.push(r.url()+" "+r.status());});
+ await page.goto(mount+"/camera-lab/");await page.getByRole("link",{name:/Native video/}).click();
+ await expect(page).toHaveURL(mount+"/camera-lab/video/");
+ await expect(page.getByRole("heading",{name:"The ballroom in time."})).toBeVisible();
+ for(const id of ["video-static","video-image-plane","native-video-pane"]){
+  const img=page.getByTestId(id).locator("img");
+  await expect(img).toHaveAttribute("src",mount+"/demo/images/03-ballroom.jpg");
+  await expect.poll(()=>img.evaluate(i=>(i as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+ }
+ const clips=[["mp4","71638d95705824d6f9479d90f92e91f12f56842a27fd741ffeb2a2dc0307d402"],["webm","8a8672ac7fbb1c41e858ac4aad26ba0969d295940a4cb860a9eee65a0acc3e18"]] as const;
+ for(const [extension,sha] of clips){
+  const url=mount+"/demo/video/ballroom-prepared-camera."+extension;
+  await expect(page.getByRole("link",{name:new RegExp(extension+" sample","i")})).toHaveAttribute("href",url);
+  const response=await request.get(url);
+  expect(response.status()).toBe(200);
+  expect(createHash("sha256").update(await response.body()).digest("hex")).toBe(sha);
+ }
+ expect(requests.filter(url=>url.includes("/demo/video/ballroom-prepared-camera."))).toHaveLength(0);
+ await page.getByRole("button",{name:"Activate native video"}).click();
+ const pane=page.getByTestId("native-video-pane");
+ await expect(pane).toHaveAttribute("data-render-state","ready",{timeout:20000});
+ expect(requests.some(url=>url.startsWith(expectedOrigin+mount+"/demo/video/ballroom-prepared-camera."))).toBe(true);
+ expect(requests.filter(url=>!assertMounted(url))).toEqual([]);expect(failures).toEqual([]);
 });
