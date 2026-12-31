@@ -1,6 +1,6 @@
 /** Renderer-specific capabilities are explicit; ordinary photo timeline imports no GPU engine. */
 export interface RendererCapabilities {
-  kind:"photograph"|"multiplane";
+  kind:"photograph"|"multiplane"|"depth-projection";
   requiresWebGL2:boolean;
   spatialParallax:boolean;
   depthReconstruction:boolean;

@@ -166,7 +166,7 @@ export default function MultiplaneLab(){
     <section className={styles.notes}>
       <article><span>01 / FOREGROUND</span><h2>Manually traced chair.</h2><p>The source photograph is original AI-generated material. Alpha mask is manually authored, not neural segmentation.</p><img src={demoAssetUrl(spatialAssets.foreground)} alt="Prepared transparent chair cutout"/></article>
       <article><span>02 / BACKGROUND</span><h2>Prepared synthetic fill.</h2><p>Occluded pixels use a deterministic local interpolation with reflected border padding. Missing detail and fixed shadows constrain the valid camera excursion.</p><img src={demoAssetUrl(spatialAssets.background)} alt="Prepared padded background with synthetic fill"/></article>
-      <article><span>03 / CAPABILITIES</span><h2>A small true parallax step.</h2><p>Two independent textured planes at authored relative depths; a Three perspective camera samples pure world keyframes. This is not a depth map, mesh, Gaussian splat, depth-of-field simulation or arbitrary orbit.</p><p className={styles.caption}>No model calls · no paid provider · GPU feature probe · static fallback · manual release.</p></article>
+      <article><span>03 / CAPABILITIES</span><h2>A small true parallax step.</h2><p>Two independent textured planes at authored relative depths; a Three perspective camera samples pure world keyframes. This is not a depth map, mesh, Gaussian splat, depth-of-field simulation or arbitrary orbit.</p><p className={styles.caption}>No model calls · no paid provider · GPU feature probe · static fallback · manual release.</p><Link href="/camera-lab/depth-projection">Compare authored depth projection →</Link></article>
     </section>
   </main>;
 }

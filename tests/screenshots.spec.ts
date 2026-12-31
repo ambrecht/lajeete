@@ -62,6 +62,21 @@ for(const [width,height] of sizes){
     await expect(page.getByTestId("visual-layer").nth(1)).toHaveCSS("opacity","0.5");
     await expect(page.getByTestId("spatial-scene-layer")).toHaveAttribute("data-rendered-time","6.500");
     await page.screenshot({path:join(root,`hybrid-dissolve-${width}x${height}-${browserName}.png`),fullPage:true});
+    await page.goto("/camera-lab/depth-projection");
+    await page.getByRole("button",{name:"Activate both renderers"}).click();
+    await expect(page.getByTestId("depth-pane")).toHaveAttribute("data-render-state","ready",{timeout:15000});
+    await expect(page.getByTestId("planes-pane")).toHaveAttribute("data-render-state","ready",{timeout:15000});
+    await page.getByRole("slider",{name:"Depth camera timeline"}).evaluate(el=>{
+      const setter=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,"value")!.set!;
+      setter.call(el,"5.25");el.dispatchEvent(new Event("input",{bubbles:true}));el.dispatchEvent(new Event("change",{bubbles:true}));
+    });
+    await expect(page.getByTestId("depth-pane")).toHaveAttribute("data-camera-x","0.120");
+    await expect(page.getByTestId("planes-pane")).toHaveAttribute("data-camera-x","0.120");
+    await page.screenshot({path:join(root,`depth-fill-${width}x${height}-${browserName}.png`),fullPage:true});
+    await page.getByRole("button",{name:"Toggle synthetic fill"}).click();
+    await expect(page.getByTestId("depth-pane")).toHaveAttribute("data-draw-calls","1");
+    await page.screenshot({path:join(root,`depth-gaps-${width}x${height}-${browserName}.png`),fullPage:true});
+
 
   });
 }

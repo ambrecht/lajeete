@@ -1,7 +1,7 @@
 # PHOTOGRAPHIA MORTALIS STUDIO
 ### The Spatial Photographic Cinema Engine
 
-Independent creative software for photographic cinema, spatial image reconstruction and interactive literature. GENESIS 3.1 adds a separate **mixed Cinema study** integrating the bounded actual WebGL2 multiplane experiment. Not a full Studio or generalized spatial reconstruction. The original demonstration **The House of Memory** follows a person through deserted urban rooms in Berlin. Its photographs are synthetic, its narration is original provisional synthetic speech, and its sound is original non-musical environmental noise. No media or music from the reference film *La Jetée* is included.
+Independent creative software for photographic cinema, spatial image reconstruction and interactive literature. GENESIS 3.2 adds a separate **authored depth projection comparison**, alongside the verified mixed Cinema study. Not a full Studio or generalized spatial reconstruction. The original demonstration **The House of Memory** follows a person through deserted urban rooms in Berlin. Its photographs are synthetic, its narration is original provisional synthetic speech, and its sound is original non-musical environmental noise. No media or music from the reference film *La Jetée* is included.
 
 ## Run locally
 
@@ -16,8 +16,9 @@ pnpm dev
 - `/`: project entry
 - `/cinema`: 82-second film, play/pause, seek, scene navigation, captions, sound mute, speed, repeat, fullscreen
 - `/reader`: limited manual photo-roman preview, independent viewing time
-- `/camera-lab`: actual static vs image-plane 2D crop, eight presets, editable keyframes, program JSON export; spatial experiments clearly planned.
+- `/camera-lab`: actual static vs image-plane 2D crop, eight presets, editable keyframes, program JSON export; links to actual isolated spatial experiments.
 - `/camera-lab/multiplane`: actual two-plane perspective parallax, manually prepared original frame, capability probe, resource release and static fallback.
+- `/camera-lab/depth-projection`: actual 43,200-vertex mesh from an authored positive uint16 distance grid; matched static/two-plane/depth cameras, exposed gaps and optional synthetic fill. See [DEPTH_PROJECTION](docs/DEPTH_PROJECTION.md).
 - `/cinema/spatial-study`: separate 25-second silent mixed film, explicit spatial opt-in, photo/spatial cuts and dissolves, exact scene-local rendering/fallback.
 - Studio, Archive: roadmap, not presented as implemented.
 

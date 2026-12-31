@@ -51,3 +51,25 @@ checks (including all still images, actual MP3 play/seek, actual WebGL2 prepared
 assets, missing-media and nested-route fallbacks), then ordinary root optimized
 build and all 33 existing Chromium tests passed. No claim of live Pages hosting
 until the deploy job and anonymous public URL are independently verified.
+
+### GENESIS 3.2 update
+The Pages branch now integrates the fully green depth-projection lineage
+(`0432aa5`) and preserves the existing release lineage. The public route
+`/lajeete/camera-lab/depth-projection/` is opt-in. The same browser-boundary
+asset adapter resolves the authored raw depth grid, grayscale preview, original
+photo and prepared texture layers without changing canonical schema or calibration.
+The initial 82-second film and mixed spatial study remain unchanged.
+
+This is an experimental manually authored depth projection, not inference.
+Measured headless dual-render callback p95 of 200 ms is a software diagnostic, not
+physical GPU FPS; actual-device performance remains to be evaluated and the
+separate G3.3 optimization work does not enter this release.
+
+Every Pages release additionally runs a separate post-deployment Playwright
+job against the actual anonymous GitHub Pages origin (no cookies or sign-in).
+The static artifact contains `release.json` with its exact public Git commit;
+the live job checks this marker before testing film playback/pause/audio seek,
+photo decoding, nested links, authored depth and multiplane renderers, 390px
+browser viewport and explicit missing-media/WebGL fallbacks. This is browser
+emulation, not acceptance on a physical phone. The job reports any failed
+hosted regression rather than silently treating deployment as acceptance.

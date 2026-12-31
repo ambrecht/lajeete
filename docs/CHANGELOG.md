@@ -23,3 +23,8 @@
 - Add strict bounded multiplane recipe refs/world camera validation and pure descriptor dispatch.
 - Separate 25s silent mixed study; explicit actual GPU opt-in, photo↔spatial dissolves/hard cuts, deterministic seek, scene-owned disposal and exact static fallback.
 - Original 82s movie, photographed assets, guide soundtrack and prior camera/spatial branches preserved.
+
+## 0.3.2 — GENESIS 3.2 authored depth projection development branch
+- Deterministic documented 240×180 positive uint16 depth data derived solely from an existing original and manual mask. Pure calibrated pinhole back-projection and indexed discontinuity-aware mesh.
+- Actual isolated WebGL2 still/two-plane/depth comparison, shared bounded camera path, disclosed optional synthetic fill, center-preserving reduced motion and resource cleanup/fallback.
+- Explicit no-inference/no-reconstruction limits; no provider/model/dependency changes, original Cinema and hybrid study retained.
