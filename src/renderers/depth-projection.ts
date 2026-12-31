@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import {spatialBufferTarget,SpatialRenderBudget,type SpatialQuality} from "../engine/spatial-budget";
 import {horizontalFovRadians,sampleWorldCamera} from "../engine/camera";
 import {calibratedPlaneSize,multiplaneProgram,neutralWorldPose,spatialCalibration,spatialAssets} from "../engine/spatial-demo";
 import {authoredDepthRecipe as recipe} from "../domain/depth-recipe";
@@ -34,6 +35,8 @@ export class DepthProjectionRenderer implements SceneRenderer{
   private readonly renderer:THREE.WebGLRenderer;
   private readonly scene=new THREE.Scene();
   private readonly camera=new THREE.PerspectiveCamera();
+  private readonly budget=new SpatialRenderBudget();
+  private previous:DepthDiagnostics|null=null;
   private readonly abort=new AbortController();
   private readonly textures:THREE.Texture[]=[];
   private readonly meshes:THREE.Mesh<THREE.BufferGeometry,THREE.MeshBasicMaterial>[]=[];
@@ -94,30 +97,36 @@ export class DepthProjectionRenderer implements SceneRenderer{
     mesh.renderOrder=1;this.meshes.push(mesh);this.scene.add(mesh);this.loaded=true;
   }
   setFill(enabled:boolean){this.fillEnabled=enabled;if(this.fillMesh)this.fillMesh.visible=enabled;}
-  resize(width:number,height:number,pixelRatio=1){
-    if(this.disposed||this.failed||!Number.isFinite(width)||!Number.isFinite(height)||width<1||height<1)return;
-    const dpr=Math.max(1,Math.min(1.5,Number.isFinite(pixelRatio)?pixelRatio:1));
-    this.renderer.setPixelRatio(dpr);this.renderer.setSize(Math.round(width),Math.round(height),false);this.camera.aspect=width/height;
+  resize(width:number,height:number,pixelRatio=1,quality:SpatialQuality="reference"){
+    if(this.disposed||this.failed)return;
+    const target=spatialBufferTarget(width,height,pixelRatio,quality);if(!target)return;
+    // setDrawingBufferSize writes once; repeated same-size observer callbacks
+    // must not clear the canvas or allocate an identical framebuffer.
+    this.budget.resize(target,(w,h)=>this.renderer.setDrawingBufferSize(w,h,1));
+    this.camera.aspect=target.aspect;
   }
   renderAt(seconds:number,reducedMotion=false):DepthDiagnostics{
     if(!this.loaded||this.disposed||this.failed||!this.data)throw new Error("Depth renderer not ready");
     if(this.renderer.getContext().isContextLost())throw new Error("WebGL context lost");
     const time=Math.max(0,Math.min(this.program.duration,Number.isFinite(seconds)?seconds:0));
     const pose=reducedMotion?neutralWorldPose:sampleWorldCamera(this.program,time);
+    if(this.previous&&!this.budget.needsRender(pose,this.fillEnabled))return {...this.previous,time,frameReused:true};
     this.camera.position.set(...pose.position);this.camera.quaternion.set(...pose.orientation);
     this.camera.fov=horizontalToVertical(horizontalFovRadians(pose.focalLengthMm,pose.sensorWidthMm),this.camera.aspect);
     this.camera.updateProjectionMatrix();this.camera.updateMatrixWorld(true);
     this.renderer.render(this.scene,this.camera);
+    this.budget.painted(pose,this.fillEnabled);
     const near=new THREE.Vector3(0,0,c.foregroundZ).project(this.camera),far=new THREE.Vector3(0,0,c.backgroundZ).project(this.camera);
     const d=this.data;
-    return {time,cameraX:pose.position[0],relativeProjectionX:near.x-far.x,
+    return this.previous={time,cameraX:pose.position[0],relativeProjectionX:near.x-far.x,
+      renderCount:this.budget.renderCount,bufferAllocations:this.budget.bufferAllocations,frameReused:false,
       textures:this.renderer.info.memory.textures,geometries:this.renderer.info.memory.geometries,drawCalls:this.renderer.info.render.calls,
       bufferWidth:this.canvas.width,bufferHeight:this.canvas.height,vertices:d.vertices,triangles:d.triangles,
       omittedTriangles:d.omittedTriangles,possibleTriangles:d.possibleTriangles,minMm:d.minMm,maxMm:d.maxMm,fillEnabled:this.fillEnabled};
   }
   dispose():DisposalDiagnostics{
     if(this.disposed)return this.disposal;
-    this.disposed=true;this.abort.abort();this.canvas.removeEventListener("webglcontextlost",this.lost);
+    this.disposed=true;this.previous=null;this.abort.abort();this.canvas.removeEventListener("webglcontextlost",this.lost);
     for(const mesh of this.meshes){this.scene.remove(mesh);mesh.geometry.dispose();mesh.material.dispose();}
     for(const texture of this.textures)texture.dispose();
     this.meshes.length=0;this.textures.length=0;this.data=null;this.fillMesh=null;

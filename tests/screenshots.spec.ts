@@ -76,6 +76,14 @@ for(const [width,height] of sizes){
     await page.getByRole("button",{name:"Toggle synthetic fill"}).click();
     await expect(page.getByTestId("depth-pane")).toHaveAttribute("data-draw-calls","1");
     await page.screenshot({path:join(root,`depth-gaps-${width}x${height}-${browserName}.png`),fullPage:true});
+    await page.getByRole("button",{name:"Toggle synthetic fill"}).click();
+    const referenceWidth=Number(await page.getByTestId("depth-pane").getAttribute("data-buffer-width"));
+    await page.getByRole("combobox",{name:"Spatial preview quality"}).selectOption("economy");
+    await expect.poll(async()=>Number(await page.getByTestId("depth-pane").getAttribute("data-buffer-width"))).toBeLessThan(referenceWidth);
+    await expect(page.getByTestId("depth-pane")).toHaveAttribute("data-camera-x","0.120");
+    await expect(page.getByTestId("depth-pane")).toHaveAttribute("data-triangles","84728");
+    await page.screenshot({path:join(root,`depth-economy-${width}x${height}-${browserName}.png`),fullPage:true});
+
 
 
   });

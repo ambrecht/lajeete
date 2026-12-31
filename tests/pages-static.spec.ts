@@ -107,6 +107,73 @@ test("direct mounted depth route without WebGL2 shows explicit fallback in both 
   await expect(pane.getByRole("status")).toContainText("WebGL2 unavailable");
   await expect.poll(()=>pane.locator("img").evaluate(i=>(i as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
  }
+ await page.getByRole("combobox",{name:"Spatial preview quality"}).selectOption("economy");
+ for(const pane of [page.getByTestId("depth-pane"),page.getByTestId("planes-pane")]){
+  await expect(pane).toHaveAttribute("data-render-state","fallback");
+  await expect.poll(()=>pane.locator("img").evaluate(i=>(i as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+ }
+});
+
+test("mounted depth quality changes raster, not camera, geometry or reference pixels",async({page})=>{
+ await page.setViewportSize({width:1440,height:900});
+ await page.goto(mount+"/camera-lab/depth-projection/");
+ const quality=page.getByRole("combobox",{name:"Spatial preview quality"});
+ await expect(quality).toHaveValue("reference");
+ await page.getByRole("button",{name:"Activate both renderers"}).click();
+ const panes=[page.getByTestId("depth-pane"),page.getByTestId("planes-pane")];
+ for(const pane of panes)await expect(pane).toHaveAttribute("data-render-state","ready",{timeout:15000});
+ await seek(page,1.75,"Depth camera timeline");
+ const reference=[];
+ for(const pane of panes){
+  await expect(pane).toHaveAttribute("data-rendered-time","1.750");
+  const css=await pane.evaluate(el=>{const r=el.getBoundingClientRect();return {width:Math.round(r.width),height:Math.round(r.height),dpr:window.devicePixelRatio};});
+  const ratio=Math.max(1,Math.min(1.5,css.dpr));
+  const width=Math.floor(css.width*ratio),height=Math.floor(css.height*ratio);
+  await expect(pane).toHaveAttribute("data-buffer-width",String(width));
+  await expect(pane).toHaveAttribute("data-buffer-height",String(height));
+  reference.push({css,width,height,pixels:await pane.locator("canvas").screenshot()});
+ }
+ await quality.selectOption("economy");
+ await expect(page.getByText(/Economy: smaller drawing buffer, softer pixels/)).toBeVisible();
+ for(let i=0;i<panes.length;i++){
+  const pane=panes[i],r=reference[i];
+  await expect(pane).toHaveAttribute("data-buffer-width",String(Math.floor(r.css.width*.5)));
+  await expect(pane).toHaveAttribute("data-buffer-height",String(Math.floor(r.css.height*.5)));
+  await expect(pane).toHaveAttribute("data-rendered-time","1.750");
+  await expect(pane).toHaveAttribute("data-camera-x","-0.120");
+  await expect(pane).toHaveAttribute("data-textures","2");
+  expect((await pane.locator("canvas").screenshot()).equals(r.pixels)).toBe(false);
+ }
+ await expect(panes[0]).toHaveAttribute("data-vertices","43200");
+ await expect(panes[0]).toHaveAttribute("data-triangles","84728");
+ await quality.selectOption("reference");
+ for(let i=0;i<panes.length;i++){
+  const pane=panes[i],r=reference[i];
+  await expect(pane).toHaveAttribute("data-buffer-width",String(r.width));
+  await expect(pane).toHaveAttribute("data-buffer-height",String(r.height));
+  expect((await pane.locator("canvas").screenshot()).equals(r.pixels)).toBe(true);
+ }
+ await page.setViewportSize({width:390,height:844});
+ await expect.poll(async()=>Number(await panes[0].getAttribute("data-buffer-width"))).toBeLessThan(reference[0].width);
+ await expect(quality).toBeVisible();
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+ await seek(page,5.25,"Depth camera timeline");
+ for(const pane of panes){await expect(pane).toHaveAttribute("data-rendered-time","5.250");await expect(pane).toHaveAttribute("data-camera-x","0.120");}
+});
+
+test("mounted photographic camera control executes deterministic Ken Burns crop",async({page})=>{
+ await page.goto(mount+"/camera-lab/");
+ await page.getByRole("combobox",{name:"Camera preset"}).selectOption("ken-burns");
+ const moving=page.getByTestId("camera-projected").locator("img");
+ await seek(page,3.5,"Camera timeline");
+ await expect(page.getByTestId("camera-scale")).toHaveText("1.100×");
+ const mid=await moving.getAttribute("style");
+ await expect(page.getByTestId("camera-static").locator("img")).toHaveAttribute("style",/scale\(1\)/);
+ await seek(page,7,"Camera timeline");
+ await expect(page.getByTestId("camera-scale")).toHaveText("1.160×");
+ await seek(page,3.5,"Camera timeline");
+ await expect(moving).toHaveAttribute("style",mid!);
+ await expect.poll(()=>moving.evaluate(i=>(i as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
 });
 
 test("mobile portrait mounted playback and hybrid scene controls remain usable",async({page})=>{

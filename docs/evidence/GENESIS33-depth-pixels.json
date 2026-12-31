@@ -1,0 +1,392 @@
+[
+  {
+    "file": "depth-fill-1920x1080-chromium.png",
+    "pane": "depth-static",
+    "crop": [
+      155,
+      274,
+      681,
+      668
+    ],
+    "pixels": 207244,
+    "maxChannelDifference": 0,
+    "changedPixels": 0
+  },
+  {
+    "file": "depth-fill-1920x1080-chromium.png",
+    "pane": "planes-pane",
+    "crop": [
+      697,
+      274,
+      1223,
+      668
+    ],
+    "pixels": 207244,
+    "maxChannelDifference": 0,
+    "changedPixels": 0
+  },
+  {
+    "file": "depth-fill-1920x1080-chromium.png",
+    "pane": "depth-pane",
+    "crop": [
+      1239,
+      274,
+      1765,
+      668
+    ],
+    "pixels": 207244,
+    "maxChannelDifference": 0,
+    "changedPixels": 0
+  },
+  {
+    "file": "depth-fill-1440x900-chromium.png",
+    "pane": "depth-static",
+    "crop": [
+      58,
+      270,
+      489,
+      593
+    ],
+    "pixels": 139213,
+    "maxChannelDifference": 0,
+    "changedPixels": 0
+  },
+  {
+    "file": "depth-fill-1440x900-chromium.png",
+    "pane": "planes-pane",
+    "crop": [
+      505,
+      270,
+      935,
+      593
+    ],
+    "pixels": 138890,
+    "maxChannelDifference": 0,
+    "changedPixels": 0
+  },
+  {
+    "file": "depth-fill-1440x900-chromium.png",
+    "pane": "depth-pane",
+    "crop": [
+      951,
+      270,
+      1382,
+      593
+    ],
+    "pixels": 139213,
+    "maxChannelDifference": 0,
+    "changedPixels": 0
+  },
+  {
+    "file": "depth-fill-1280x720-chromium.png",
+    "pane": "depth-static",
+    "crop": [
+      73,
+      263,
+      440,
+      538
+    ],
+    "pixels": 100925,
+    "maxChannelDifference": 0,
+    "changedPixels": 0
+  },
+  {
+    "file": "depth-fill-1280x720-chromium.png",
+    "pane": "planes-pane",
+    "crop": [
+      456,
+      263,
+      823,
+      538
+    ],
+    "pixels": 100925,
+    "maxChannelDifference": 0,
+    "changedPixels": 0
+  },
+  {
+    "file": "depth-fill-1280x720-chromium.png",
+    "pane": "depth-pane",
+    "crop": [
+      839,
+      263,
+      1206,
+      538
+    ],
+    "pixels": 100925,
+    "maxChannelDifference": 0,
+    "changedPixels": 0
+  },
+  {
+    "file": "depth-fill-768x1024-chromium.png",
+    "pane": "depth-static",
+    "crop": [
+      31,
+      401,
+      256,
+      569
+    ],
+    "pixels": 37800,
+    "maxChannelDifference": 1,
+    "changedPixels": 5
+  },
+  {
+    "file": "depth-fill-768x1024-chromium.png",
+    "pane": "planes-pane",
+    "crop": [
+      272,
+      401,
+      496,
+      569
+    ],
+    "pixels": 37632,
+    "maxChannelDifference": 0,
+    "changedPixels": 0
+  },
+  {
+    "file": "depth-fill-768x1024-chromium.png",
+    "pane": "depth-pane",
+    "crop": [
+      512,
+      416,
+      737,
+      584
+    ],
+    "pixels": 37800,
+    "maxChannelDifference": 0,
+    "changedPixels": 0
+  },
+  {
+    "file": "depth-fill-390x844-chromium.png",
+    "pane": "depth-static",
+    "crop": [
+      13,
+      500,
+      377,
+      772
+    ],
+    "pixels": 99008,
+    "maxChannelDifference": 1,
+    "changedPixels": 4
+  },
+  {
+    "file": "depth-fill-390x844-chromium.png",
+    "pane": "planes-pane",
+    "crop": [
+      13,
+      810,
+      377,
+      1082
+    ],
+    "pixels": 99008,
+    "maxChannelDifference": 0,
+    "changedPixels": 0
+  },
+  {
+    "file": "depth-fill-390x844-chromium.png",
+    "pane": "depth-pane",
+    "crop": [
+      13,
+      1120,
+      377,
+      1392
+    ],
+    "pixels": 99008,
+    "maxChannelDifference": 0,
+    "changedPixels": 0
+  },
+  {
+    "file": "depth-gaps-1920x1080-chromium.png",
+    "pane": "depth-static",
+    "crop": [
+      155,
+      274,
+      681,
+      668
+    ],
+    "pixels": 207244,
+    "maxChannelDifference": 0,
+    "changedPixels": 0
+  },
+  {
+    "file": "depth-gaps-1920x1080-chromium.png",
+    "pane": "planes-pane",
+    "crop": [
+      697,
+      274,
+      1223,
+      668
+    ],
+    "pixels": 207244,
+    "maxChannelDifference": 0,
+    "changedPixels": 0
+  },
+  {
+    "file": "depth-gaps-1920x1080-chromium.png",
+    "pane": "depth-pane",
+    "crop": [
+      1239,
+      274,
+      1765,
+      668
+    ],
+    "pixels": 207244,
+    "maxChannelDifference": 0,
+    "changedPixels": 0
+  },
+  {
+    "file": "depth-gaps-1440x900-chromium.png",
+    "pane": "depth-static",
+    "crop": [
+      58,
+      270,
+      489,
+      593
+    ],
+    "pixels": 139213,
+    "maxChannelDifference": 0,
+    "changedPixels": 0
+  },
+  {
+    "file": "depth-gaps-1440x900-chromium.png",
+    "pane": "planes-pane",
+    "crop": [
+      505,
+      270,
+      935,
+      593
+    ],
+    "pixels": 138890,
+    "maxChannelDifference": 0,
+    "changedPixels": 0
+  },
+  {
+    "file": "depth-gaps-1440x900-chromium.png",
+    "pane": "depth-pane",
+    "crop": [
+      951,
+      270,
+      1382,
+      593
+    ],
+    "pixels": 139213,
+    "maxChannelDifference": 0,
+    "changedPixels": 0
+  },
+  {
+    "file": "depth-gaps-1280x720-chromium.png",
+    "pane": "depth-static",
+    "crop": [
+      73,
+      263,
+      440,
+      538
+    ],
+    "pixels": 100925,
+    "maxChannelDifference": 1,
+    "changedPixels": 1
+  },
+  {
+    "file": "depth-gaps-1280x720-chromium.png",
+    "pane": "planes-pane",
+    "crop": [
+      456,
+      263,
+      823,
+      538
+    ],
+    "pixels": 100925,
+    "maxChannelDifference": 0,
+    "changedPixels": 0
+  },
+  {
+    "file": "depth-gaps-1280x720-chromium.png",
+    "pane": "depth-pane",
+    "crop": [
+      839,
+      263,
+      1206,
+      538
+    ],
+    "pixels": 100925,
+    "maxChannelDifference": 0,
+    "changedPixels": 0
+  },
+  {
+    "file": "depth-gaps-768x1024-chromium.png",
+    "pane": "depth-static",
+    "crop": [
+      31,
+      401,
+      256,
+      569
+    ],
+    "pixels": 37800,
+    "maxChannelDifference": 1,
+    "changedPixels": 3
+  },
+  {
+    "file": "depth-gaps-768x1024-chromium.png",
+    "pane": "planes-pane",
+    "crop": [
+      272,
+      401,
+      496,
+      569
+    ],
+    "pixels": 37632,
+    "maxChannelDifference": 0,
+    "changedPixels": 0
+  },
+  {
+    "file": "depth-gaps-768x1024-chromium.png",
+    "pane": "depth-pane",
+    "crop": [
+      512,
+      416,
+      737,
+      584
+    ],
+    "pixels": 37800,
+    "maxChannelDifference": 0,
+    "changedPixels": 0
+  },
+  {
+    "file": "depth-gaps-390x844-chromium.png",
+    "pane": "depth-static",
+    "crop": [
+      13,
+      500,
+      377,
+      772
+    ],
+    "pixels": 99008,
+    "maxChannelDifference": 1,
+    "changedPixels": 4
+  },
+  {
+    "file": "depth-gaps-390x844-chromium.png",
+    "pane": "planes-pane",
+    "crop": [
+      13,
+      810,
+      377,
+      1082
+    ],
+    "pixels": 99008,
+    "maxChannelDifference": 0,
+    "changedPixels": 0
+  },
+  {
+    "file": "depth-gaps-390x844-chromium.png",
+    "pane": "depth-pane",
+    "crop": [
+      13,
+      1120,
+      377,
+      1392
+    ],
+    "pixels": 99008,
+    "maxChannelDifference": 0,
+    "changedPixels": 0
+  }
+]

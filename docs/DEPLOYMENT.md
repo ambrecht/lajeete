@@ -73,3 +73,17 @@ photo decoding, nested links, authored depth and multiplane renderers, 390px
 browser viewport and explicit missing-media/WebGL fallbacks. This is browser
 emulation, not acceptance on a physical phone. The job reports any failed
 hosted regression rather than silently treating deployment as acceptance.
+
+### GENESIS 3.3 update
+The verified performance lineage `1a5f9e1e` is integrated into the Pages
+release history, with root and static asset paths unchanged. The depth
+comparison adds explicit Reference (default) and Economy (smaller raster)
+controls. Mounted and anonymous live smoke cover the quality switches,
+unchanged poses and geometry, exact Reference restoration in both rendered panes,
+390px browser viewport and unsupported-WebGL2 fallback. The original film and
+hybrid content are preserved. See [SPATIAL_PERFORMANCE.md](SPATIAL_PERFORMANCE.md)
+for repeated measured software callback timings: median run p95 150→117 ms
+(variable; one run slower), Economy at reduced raster ~83 ms, provisional
+33 ms target not achieved. These are not physical GPU FPS; real device
+performance remains unverified. Reference-render pane pixel evidence is
+unchanged at tested dimensions.
