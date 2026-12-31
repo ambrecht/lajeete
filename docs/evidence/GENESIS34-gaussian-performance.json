@@ -1,0 +1,26 @@
+{
+  "localRuntimeCommit": "31c80fc",
+  "browser": "158.0.8127.0",
+  "softwareRenderer": "ANGLE SwiftShader",
+  "viewport": "1440x900",
+  "deviceScaleFactor": 1,
+  "readyMs": 1020.3999780000004,
+  "rafIntervalMs": {
+    "n": 439,
+    "median": 16.699999999999818,
+    "p95": 16.700000000000728,
+    "max": 16.800000000000182
+  },
+  "requestedMinusRenderedSeconds": {
+    "n": 440,
+    "median": 0.757,
+    "p95": 1.1179999999999999,
+    "max": 1.298
+  },
+  "initialDrawCount": 1,
+  "finalRequested": 7,
+  "renderedAtWindowEnd": 6.295,
+  "convergedRenderedTime": 7,
+  "notes": "One local software browser sample; callback cadence and requested/rendered diagnostic lag, not physical GPU frame presentation, not a comparative renderer benchmark. Initial ready includes dynamic module/PLY decode and first draw.",
+  "drawCountAt7_3SecondWindow": 14
+}
