@@ -1,5 +1,6 @@
 import {expect,test} from "@playwright/test";
 import {mkdir} from "node:fs/promises";
+import {readFileSync} from "node:fs";
 import {join} from "node:path";
 
 const root=join(process.cwd(),"artifacts/design-review/screenshots");
@@ -122,6 +123,20 @@ for(const [width,height] of sizes){
     });
     for(const id of ["ballroom-planes","ballroom-depth"])await expect(page.getByTestId(id)).toHaveAttribute("data-rendered-time","5.250");
     await page.screenshot({path:join(root,`ballroom-active-${width}x${height}-${browserName}.png`),fullPage:true});
+    await page.goto("/studio");
+    await expect(page.getByRole("status").filter({hasText:"Select your own photographs"})).toBeVisible();
+    await page.screenshot({path:join(root,`studio-empty-${width}x${height}-${browserName}.png`),fullPage:true});
+    await page.getByLabel("Import photographs").setInputFiles([{name:"Station.jpg",mimeType:"image/jpeg",buffer:readFileSync("public/demo/images/01-station.jpg")},{name:"Ballroom.jpg",mimeType:"image/jpeg",buffer:readFileSync("public/demo/images/03-ballroom.jpg")}]);
+    await expect(page.getByRole("status").filter({hasText:"Photographs imported locally"})).toBeVisible({timeout:20000});
+    await page.getByLabel("Import audio").setInputFiles({name:"Original synthetic guide.mp3",mimeType:"audio/mpeg",buffer:readFileSync("public/demo/audio/guide-track.mp3")});
+    await expect(page.getByRole("status").filter({hasText:"Audio imported locally"})).toBeVisible({timeout:20000});
+    await page.getByTestId("studio-scene").first().click();await page.getByLabel("Scene camera preset").selectOption("zoom-in");
+    await page.getByLabel("Scene transition",{exact:true}).selectOption("dissolve");
+    await page.getByRole("button",{name:"Save project"}).click();await expect(page.getByRole("status").filter({hasText:"Saved locally: original media"})).toBeVisible({timeout:20000});
+    await page.getByRole("slider",{name:"Studio preview timeline"}).evaluate(el=>{const setter=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,"value")!.set!;setter.call(el,"3.75");el.dispatchEvent(new Event("input",{bubbles:true}));el.dispatchEvent(new Event("change",{bubbles:true}));});
+    await expect(page.getByTestId("studio-stage")).toHaveAttribute("data-layer-count","2");
+    await expect(page.getByTestId("studio-raster")).toHaveAttribute("data-render-state","ready");await expect(page.getByTestId("studio-raster")).toHaveAttribute("data-rendered-time","3.750");
+    await page.screenshot({path:join(root,`studio-edited-${width}x${height}-${browserName}.png`),fullPage:true});
 
 
 
