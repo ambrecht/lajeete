@@ -149,3 +149,16 @@ GET/HEAD within the Pages mount; there is no upload or persistence server.
 The original film/Cameras A–E and all previous hosted regression assertions
 remain intact. Author media and project ZIP remain on the device; no private
 media are included in hosting, no physical device acceptance claim.
+
+### NOIR owner-selected narration + Studio
+The independently verified NOIR feature `65ae5ff4` is merged atop the Studio
+release, preserving all authoring tests and existing film geometry. Both
+initial and switched native audio URLs receive the Pages mount at the
+browser request boundary; the original GUIDE is unchanged. NOIR is a stock
+synthetic original voice, no music or environmental bed, not a human voice
+clone. The whole Cinema browser suite now runs mounted and anonymously
+hosted as well as root; exact publicly served SHA-256 checks for each MP3,
+no body/upload/external/root HTTP requests, actual play/pause/seek, switch
+while paused and playing, mute/rate/volume, missing-source recovery,
+rapid cancellation and portrait/landscape fit. Studio local Blob media paths
+are unaffected and its exact original-byte/ZIP tests remain required.

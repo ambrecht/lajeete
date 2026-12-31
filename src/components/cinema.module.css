@@ -30,3 +30,5 @@
 @media(max-width:710px){.controlRow{display:grid;grid-template-columns:1fr;gap:8px}.chapter{display:none}.transport,.options{justify-content:center}.clock{margin-left:5px}.controls button,.controls select{min-height:42px;min-width:42px}.credit{text-align:center;font-size:8px}.header{font-size:9px}.header strong{font-size:17px}.headerMode{font-size:8px}.caption{bottom:4%;font-size:17px}}
 @media(max-height:500px) and (orientation:landscape){.cinema{padding:0 10px}.header{padding:6px 0}.header strong{font-size:14px}.headerMode{display:none}.controls{padding:3px 0 4px}.controls button,.controls select{min-height:27px;padding:4px 6px}.controlRow{display:flex}.chapter,.credit{display:none}.scrubber{margin:0 0 2px}.caption{bottom:2%;font-size:14px;padding:5px 8px}}
 @media(prefers-reduced-motion:reduce){.controls{transition:none}}
+
+@media(max-width:710px){.options{flex-wrap:wrap;gap:6px}.options select{max-width:100%}}

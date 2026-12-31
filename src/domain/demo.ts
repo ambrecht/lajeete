@@ -6,7 +6,8 @@ export const demoProject = parseProject({
   schemaVersion:1,id:"pm-demo-001",title:"The House of Memory",aspectRatio:"4:3",fps:24,
   assets:[
     ...shots.map(([key,title,,alt],i)=>({id:key,type:"photograph",src:`/demo/images/${String(i+1).padStart(2,"0")}-${key}.jpg`,label:title,provenance:"ai-generated",alt})),
-    {id:"guide-track",type:"audio",src:"/demo/audio/guide-track.mp3",label:"Synthetic guide voice and environmental sound · provisional",provenance:"synthetic"},
+    {id:"guide-track",type:"audio",src:"/demo/audio/guide-track.mp3",label:"Original synthetic guide voice and environmental sound",provenance:"synthetic"},
+    {id:"noir-track",type:"audio",src:"/demo/audio/noir-track.mp3",label:"NOIR · original synthetic stock voice, no music or environmental bed",provenance:"synthetic"},
   ],
   scenes:[
     ...shots.map(([key,title,caption],i)=>({
@@ -16,6 +17,6 @@ export const demoProject = parseProject({
     })),
     {id:"end",type:"black",title:"Silence",caption:"",duration:2,transition:{type:"cut",duration:0}},
   ],
-  audio:{assetId:"guide-track",volume:0.85}
+  audio:{assetId:"noir-track",volume:0.85}
 });
 export const shotText=shots;

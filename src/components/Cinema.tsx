@@ -2,7 +2,8 @@
 import { demoAssetUrl } from "./demo-asset-url";
 import Link from "next/link";
 import {useCallback,useEffect,useMemo,useRef,useState} from "react";
-import type {Project} from "../domain/project";
+import type {Asset,Project} from "../domain/project";
+import {prepareAudioTrack} from "./prepare-audio-track";
 import {createTimeline,frameAt,clampTime} from "../engine/timeline";
 import {Transport} from "../engine/transport";
 import {PhotoStage} from "./PhotoStage";
@@ -16,7 +17,7 @@ export default function Cinema({project}:{project:Project}){
   const transport=useMemo(()=>new Transport(timeline.duration),[timeline]);
   const root=useRef<HTMLElement>(null);
   const audio=useRef<HTMLAudioElement>(null);
-  const audioClock=useRef(false), generation=useRef(0), pending=useRef(false);
+  const audioClock=useRef(false), generation=useRef(0), pending=useRef(false),pendingResume=useRef(false),trackRequest=useRef<AbortController|null>(null);
   const [time,setTime]=useState(0),[isPlaying,setPlaying]=useState(false),[busy,setBusy]=useState(false);
   const [muted,setMuted]=useState(false),[captions,setCaptions]=useState(true),[loop,setLoop]=useState(false),[rate,setRate]=useState(1);
   const loopRef=useRef(loop); loopRef.current=loop;
@@ -33,6 +34,9 @@ export default function Cinema({project}:{project:Project}){
     }
   },[]);
   const audioAsset=project.assets.find(a=>a.id===project.audio?.assetId);
+  const audioTracks=project.audio?project.assets.filter(a=>a.type==="audio"&&(a.id===project.audio?.assetId||a.id==="noir-track"||a.id==="guide-track")):[];
+  const [selectedTrack,setSelectedTrack]=useState(project.audio?.assetId??"");
+  const selectedAudio=audioTracks.find(a=>a.id===selectedTrack)??audioAsset;
 
   useEffect(()=>{
     const query=matchMedia("(prefers-reduced-motion: reduce)");
@@ -63,7 +67,7 @@ export default function Cinema({project}:{project:Project}){
     if(pending.current||transport.status==="playing") return;
     if(transport.status==="ended")transport.seek(0,now());
     const token=++generation.current;
-    pending.current=true;setBusy(true);setNotice("");reveal();
+    pending.current=true;pendingResume.current=true;setBusy(true);setNotice("");reveal();
     const element=audio.current;
     audioClock.current=false;
     const position=transport.position(now());
@@ -82,12 +86,12 @@ export default function Cinema({project}:{project:Project}){
       }
     }
     if(token!==generation.current)return;
-    pending.current=false;setBusy(false);
+    pending.current=false;pendingResume.current=false;setBusy(false);
     transport.play(now());setTime(transport.position(now()));setPlaying(true);
   },[audioAsset,transport,reveal]);
 
   const pause=useCallback(()=>{
-    ++generation.current;pending.current=false;setBusy(false);
+    ++generation.current;trackRequest.current?.abort();trackRequest.current=null;pending.current=false;pendingResume.current=false;setBusy(false);
     const element=audio.current;
     if(audioClock.current&&element)transport.sync(element.currentTime,now());
     element?.pause();audioClock.current=false;
@@ -127,16 +131,47 @@ export default function Cinema({project}:{project:Project}){
     return ()=>cancelAnimationFrame(request);
   },[isPlaying,timeline.duration,transport]);
 
-  useEffect(()=>()=>{++generation.current;},[]);
+  useEffect(()=>()=>{++generation.current;trackRequest.current?.abort();},[]);
   const seek=useCallback((value:number)=>{
     const target=clampTime(value,timeline.duration);
     const element=audio.current;
-    if(pending.current){++generation.current;pending.current=false;setBusy(false);element?.pause();}
+    if(pending.current){++generation.current;trackRequest.current?.abort();trackRequest.current=null;pending.current=false;pendingResume.current=false;setBusy(false);element?.pause();}
     if(element){try{element.currentTime=target;}catch{/* fallback clock */}}
     transport.seek(target,now());setTime(target);
     if(target>=timeline.duration){element?.pause();audioClock.current=false;setPlaying(false);}
     reveal();
   },[timeline.duration,transport,reveal]);
+
+  const selectTrack=useCallback(async(asset:Asset)=>{
+    const element=audio.current;
+    if(!element||asset.id===selectedTrack)return;
+    const resume=transport.status==="playing"||pendingResume.current;
+    if(audioClock.current)transport.sync(element.currentTime,now());
+    const position=transport.position(now()),token=++generation.current;
+    trackRequest.current?.abort();
+    const controller=new AbortController();trackRequest.current=controller;
+    pending.current=true;pendingResume.current=resume;setBusy(true);setNotice("");reveal();
+    audioClock.current=false;element.pause();transport.pause(now());setTime(position);setPlaying(false);
+    setSelectedTrack(asset.id);
+    // Keep the original JSX source stable; changing the native source here owns
+    // the same element, current timeline and preserved mute/volume/rate.
+    element.src=demoAssetUrl(asset.src);element.load();element.playbackRate=transport.playbackRate;
+    try{
+      await prepareAudioTrack(element,position,controller.signal);
+      if(token!==generation.current)return;
+      if(resume&&position<timeline.duration){
+        await element.play();
+        if(token!==generation.current)return;
+        audioClock.current=true;transport.seek(element.currentTime,now());
+      }
+    }catch{
+      if(token!==generation.current)return;
+      element.pause();setNotice("Sound unavailable. Silent playback remains available with captions.");
+    }
+    if(token!==generation.current)return;
+    trackRequest.current=null;pending.current=false;pendingResume.current=false;setBusy(false);
+    if(resume&&position<timeline.duration){transport.play(now());setTime(transport.position(now()));setPlaying(true);}
+  },[selectedTrack,transport,timeline.duration,reveal]);
 
   const switchPlay=useCallback(()=>{if(transport.status==="playing"||pending.current)pause();else void start();},[pause,start,transport]);
   const changeRate=(value:number)=>{
@@ -173,7 +208,7 @@ export default function Cinema({project}:{project:Project}){
       {captions&&frame.primary.scene.caption&&<div className={styles.caption} data-testid="caption">{frame.primary.scene.caption}</div>}
       {time>=timeline.duration&&<div className={styles.endTitle}>{hybrid?project.title.toUpperCase():"THE HOUSE OF MEMORY"} <button onClick={()=>void start()}>Watch again ↻</button></div>}
     </section>
-    {audioAsset&&<audio ref={audio} src={demoAssetUrl(audioAsset.src)} preload="auto" muted={muted} aria-label="Original provisional voice and sound track"/>}
+    {audioAsset&&<audio ref={audio} src={demoAssetUrl(audioAsset.src)} preload="auto" muted={muted} aria-label={selectedAudio?.label??"Original soundtrack"} data-track={selectedTrack}/>}
     <footer className={styles.controls}>
       <input className={styles.scrubber} type="range" min="0" max={timeline.duration} step=".01" value={time} onChange={e=>seek(Number(e.target.value))} aria-label="Seek film timeline"/>
       <div className={styles.controlRow}>
@@ -187,6 +222,7 @@ export default function Cinema({project}:{project:Project}){
         <div className={styles.chapter}><span>{String(frame.primary.index+1).padStart(2,"0")} / {String(timeline.clips.length).padStart(2,"0")}</span><strong>{frame.primary.scene.title}</strong></div>
         <div className={styles.options}>
           {hybrid?<button onClick={()=>setSpatialEnabled(v=>!v)} aria-label="Enable spatial rendering" aria-pressed={spatialEnabled}>SPAT {spatialEnabled?"ON":"OFF"}</button>:<button onClick={()=>setMuted(v=>!v)} aria-label="Mute sound" aria-pressed={muted}>SND {muted?"OFF":"ON"}</button>}
+          {audioTracks.length>1&&<select aria-label="Narration track" value={selectedTrack} onChange={e=>{const asset=audioTracks.find(a=>a.id===e.target.value);if(asset)void selectTrack(asset);}}>{audioTracks.map(asset=><option key={asset.id} value={asset.id}>{asset.id==="noir-track"?"NOIR":asset.id==="guide-track"?"GUIDE":asset.label}</option>)}</select>}
           <button onClick={()=>setCaptions(v=>!v)} aria-label="Toggle captions" aria-pressed={captions}>CC</button>
           <button onClick={()=>setLoop(v=>!v)} aria-label="Toggle loop" aria-pressed={loop}>↻</button>
           <select aria-label="Playback speed" value={rate} onChange={e=>changeRate(Number(e.target.value))}><option value={.5}>0.5×</option><option value={1}>1×</option><option value={1.5}>1.5×</option></select>
@@ -194,7 +230,7 @@ export default function Cinema({project}:{project:Project}){
         </div>
       </div>
       {notice&&<p className={styles.notice} role="status">{notice}</p>}
-      <div className={styles.credit}>{hybrid?"GENESIS 3.1 · SILENT MIXED STUDY · AUTHORED TWO-PLANE PROJECTION / STATIC FALLBACK":"GENESIS 1.0 · ORIGINAL GENERATED PHOTOGRAPHS · PROVISIONAL SYNTHETIC GUIDE AUDIO"}</div>
+      <div className={styles.credit}>{hybrid?"GENESIS 3.1 · SILENT MIXED STUDY · AUTHORED TWO-PLANE PROJECTION / STATIC FALLBACK":selectedTrack==="noir-track"?"ORIGINAL GENERATED PHOTOGRAPHS · NOIR / SYNTHETIC STOCK VOICE · NO MUSIC":"ORIGINAL GENERATED PHOTOGRAPHS · GUIDE / SYNTHETIC VOICE + NON-MUSICAL AMBIENCE"}</div>
     </footer>
   </main>;
 }

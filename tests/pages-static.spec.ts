@@ -27,7 +27,7 @@ test("static project mount: real navigation, decoded images, no rooted network r
 });
 test("direct exported cinema: prefixed audio ready, real play/pause/seek and all 12 decoded photos",async({page})=>{
  await page.goto(mount+"/cinema/");
- const audio=page.locator("audio");await expect(audio).toHaveAttribute("src",mount+"/demo/audio/guide-track.mp3");
+ const audio=page.locator("audio");await expect(audio).toHaveAttribute("src",mount+"/demo/audio/noir-track.mp3");
  await expect.poll(()=>audio.evaluate(a=>(a as HTMLAudioElement).readyState)).toBeGreaterThanOrEqual(2);
  await page.getByRole("button",{name:"Start film",exact:true}).click();
  await expect.poll(()=>audio.evaluate(a=>(a as HTMLAudioElement).currentTime)).toBeGreaterThan(.1);
@@ -354,4 +354,21 @@ test("same-shot B/C blocked WebGL2 preserves mounted original without a depth fe
  for(const id of ["ballroom-planes","ballroom-depth"]){const pane=page.getByTestId(id);await expect(pane).toHaveAttribute("data-render-state","fallback");await expect(pane.getByRole("status")).toContainText("WebGL2 unavailable");await expect(pane.locator("img")).toHaveAttribute("src",mount+"/demo/images/03-ballroom.jpg");await expect.poll(()=>pane.locator("img").evaluate(i=>(i as HTMLImageElement).naturalWidth)).toBe(960);}
  expect(requests.filter(url=>url.includes("ballroom-authored-depth.u16"))).toHaveLength(0);
  await expect(page.getByRole("button",{name:"Play ballroom camera"})).toBeDisabled();
+});
+
+test("NOIR and preserved GUIDE have exact public media bytes and only mounted bodyless requests",async({page,request})=>{
+ const requests:{url:string;method:string;body:string|null}[]=[];const failures:string[]=[];
+ page.on("request",r=>{if(/^https?:/.test(r.url()))requests.push({url:r.url(),method:r.method(),body:r.postData()});});
+ page.on("response",r=>{if(r.status()>=400)failures.push(r.url()+" "+r.status());});
+ await page.goto(mount+"/cinema/");
+ const audio=page.locator("audio"),select=page.getByRole("combobox",{name:"Narration track"});
+ await expect(select).toHaveValue("noir-track");
+ for(const [track,sha] of [["noir-track","424e29c56e96ccffe0f3f9b565b7e51bd1e612c702b579aceba0ed0ad2a193d6"],["guide-track","503a63f755d8bf4362318734994c2adbb4fdb26149077c3e94cd4ea8243347cb"]]){
+  const path=mount+"/demo/audio/"+track+".mp3";
+  const response=await request.get(path);expect(response.status()).toBe(200);expect(createHash("sha256").update(await response.body()).digest("hex")).toBe(sha);
+  if(track==="guide-track")await select.selectOption(track);
+  await expect(audio).toHaveAttribute("src",path);await expect.poll(()=>audio.evaluate(a=>(a as HTMLAudioElement).readyState)).toBeGreaterThanOrEqual(2);
+  expect(requests.some(r=>r.url===expectedOrigin+path)).toBe(true);
+ }
+ expect(requests.filter(r=>!assertMounted(r.url)||!["GET","HEAD"].includes(r.method)||r.body!==null)).toEqual([]);expect(failures).toEqual([]);
 });
