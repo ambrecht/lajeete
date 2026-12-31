@@ -21,7 +21,7 @@ async function activate(page:Page,browserName:string){
     return true;
   }
   await expect(surface(page)).toHaveAttribute("data-render-state","fallback",{timeout:15000});
-  await expect(page.getByRole("status")).toContainText("WebGL2 unavailable");
+  await expect(page.getByRole("status").filter({hasText:"WebGL2 unavailable"})).toContainText("WebGL2 unavailable");
   console.log(`Observed unsupported WebGL2 in ${browserName}; static fallback verified`);
   return false;
 }
@@ -82,7 +82,13 @@ test("resize, explicit release and retry preserve safe resource lifecycle",async
 test("reduced motion keeps actual camera centered while program time seeks",async({page,browserName})=>{
   await page.emulateMedia({reducedMotion:"reduce"});
   await page.goto("/camera-lab/multiplane");
-  if(!await activate(page,browserName))return;
+  if(!await activate(page,browserName)){
+    await expect(page.getByRole("status").filter({hasText:"Reduced-motion preference"})).toBeVisible();
+    await seek(page,5.25);
+    await expect(surface(page)).toHaveAttribute("data-render-state","fallback");
+    await expect(surface(page).locator("img")).toBeVisible();
+    return;
+  }
   await seek(page,5.25);
   await expect(surface(page)).toHaveAttribute("data-rendered-time","5.250");
   await expect(surface(page)).toHaveAttribute("data-camera-x","0.000");
@@ -90,7 +96,8 @@ test("reduced motion keeps actual camera centered while program time seeks",asyn
   await page.emulateMedia({reducedMotion:"no-preference"});
   await expect(surface(page)).toHaveAttribute("data-camera-x","0.120");
 });
-test("blocked WebGL2 shows real static fallback",async({page})=>{
+test("blocked WebGL2 shows real static fallback alongside reduced-motion notice",async({page})=>{
+  await page.emulateMedia({reducedMotion:"reduce"});
   await page.addInitScript(()=>{
     const native=HTMLCanvasElement.prototype.getContext;
     HTMLCanvasElement.prototype.getContext=function(this:HTMLCanvasElement,type:string,...args:unknown[]){
@@ -101,8 +108,9 @@ test("blocked WebGL2 shows real static fallback",async({page})=>{
   await page.goto("/camera-lab/multiplane");
   await page.getByRole("button",{name:"Activate spatial renderer"}).click();
   await expect(surface(page)).toHaveAttribute("data-render-state","fallback",{timeout:15000});
-  await expect(page.getByRole("status")).toContainText("WebGL2 unavailable");
+  await expect(page.getByRole("status").filter({hasText:"WebGL2 unavailable"})).toContainText("WebGL2 unavailable");
   await expect(surface(page).locator("img")).toBeVisible();
+  await expect(page.getByRole("status").filter({hasText:"Reduced-motion preference"})).toBeVisible();
   await expect(page.getByRole("button",{name:"Play spatial camera"})).toBeDisabled();
 });
 test("real missing prepared layer is reported and photograph retained",async({page,browserName})=>{
