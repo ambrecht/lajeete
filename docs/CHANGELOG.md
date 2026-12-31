@@ -12,3 +12,9 @@
 - Camera Lab actual comparison, 8 image-plane presets, two keyframe inspector, JSON export, keyboard/mobile and reduced-motion handling.
 - Existing film camera translated to additive program without changing previous smooth zoom or any media.
 - Planned spatial experiments clearly labelled; no 3D renderer/payment/provider implementation.
+
+## 0.3.0 — GENESIS 3 (bounded spatial prototype branch)
+- Pinned Three WebGL2 two-plane rendering lifecycle, original generated chair asset manually masked and synthetic fill/provenance.
+- Actual independent camera path, matched static vs spatial side-by-side with explicit limitations, activation/dispose/context loss/resize/fallback.
+- Deterministic seek, ready diagnostics, reduced motion, responsive capture and offline single-file local demonstration tooling.
+- No depth/Gaussian/Spark/provider or spatial Cinema dispatch yet; existing film and assets unchanged.

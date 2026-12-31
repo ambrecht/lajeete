@@ -30,3 +30,5 @@
   .lead{font-size:17px}
   .comparison{width:100%;max-width:calc(106.6667svh + 20px);margin-inline:auto}
 }
+
+.future .available{display:block;padding:14px;border:1px solid #999}.future .available>span{font:10px var(--mono);color:#ddd;text-transform:uppercase}

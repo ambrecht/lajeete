@@ -5,3 +5,5 @@ Local optimized run: pnpm install --frozen-lockfile; pnpm build; pnpm start. Rou
 CI workflow is prepared for the owner-approved public repository, not a claim that remote CI was run. Parent owns decision whether authorized private Vercel preview can be created. SSO/private protection must precede external sharing. No existing minimalType project/domain should be changed.
 
 Owner-approved source repository: https://github.com/ambrecht/lajeete (public source only, no private assets or keys). Production/hosting publication is separate. All Vercel deployments require the coordinating owner's verified project and configuration.
+
+GENESIS 3 offline artifact: `pnpm offline:spatial` produces `artifacts/offline/Photographia-Mortalis-Multiplane.html`, a single local HTML containing actual bundled WebGL2 renderer, approved original synthetic imagery/layers and dependency notices. `pnpm verify:offline` checks disconnected file://. Hosting quota/limitations never justify bypassing limits or paying for an upgrade without owner authorization. Stable prior hosted version remains frozen until the coordinating root can verify exact intended preview.

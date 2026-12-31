@@ -1,7 +1,7 @@
 # PHOTOGRAPHIA MORTALIS STUDIO
 ### The Spatial Photographic Cinema Engine
 
-Independent creative software for photographic cinema, spatial image reconstruction and interactive literature. GENESIS 2.0 development adds a deterministic **2D Camera Lab** to the cinematic core, not a full editor or spatial renderer. The original demonstration **The House of Memory** follows a person through deserted urban rooms in Berlin. Its photographs are synthetic, its narration is original provisional synthetic speech, and its sound is original non-musical environmental noise. No media or music from the reference film *La Jetée* is included.
+Independent creative software for photographic cinema, spatial image reconstruction and interactive literature. GENESIS 3.0 adds a bounded, actual **WebGL2 multiplane experiment** to the deterministic Camera Lab and cinematic core. Not a full Studio or hybrid spatial Cinema yet. The original demonstration **The House of Memory** follows a person through deserted urban rooms in Berlin. Its photographs are synthetic, its narration is original provisional synthetic speech, and its sound is original non-musical environmental noise. No media or music from the reference film *La Jetée* is included.
 
 ## Run locally
 
@@ -17,6 +17,7 @@ pnpm dev
 - `/cinema`: 82-second film, play/pause, seek, scene navigation, captions, sound mute, speed, repeat, fullscreen
 - `/reader`: limited manual photo-roman preview, independent viewing time
 - `/camera-lab`: actual static vs image-plane 2D crop, eight presets, editable keyframes, program JSON export; spatial experiments clearly planned.
+- `/camera-lab/multiplane`: actual two-plane perspective parallax, manually prepared original frame, capability probe, resource release and static fallback.
 - Studio, Archive: roadmap, not presented as implemented.
 
 ## Verify
@@ -32,3 +33,7 @@ PM_ALL_BROWSERS=1 pnpm test:e2e
 For a known compatible installed Chromium, `PM_CHROMIUM_PATH=/usr/bin/chromium pnpm test:e2e` is supported. Browser tests start the optimized app on a separate local port 3081.
 
 Read [STATUS](docs/STATUS.md) for precise achieved gates, [AGENTS.md](AGENTS.md) for handover rules, and [ARCHITECTURE](docs/ARCHITECTURE.md) before editing. [TECHNOLOGY_RADAR](docs/TECHNOLOGY_RADAR.md) is research, not experimental evidence.
+
+## Offline spatial demonstration
+
+`pnpm offline:spatial` builds a single self-contained HTML in artifacts/offline; open locally without network or account. `pnpm verify:offline` exercises real WebGL2 and fallback from a disconnected file:// browser. See [SPATIAL_RENDERER](docs/SPATIAL_RENDERER.md). No model/provider calls or external runtime dependencies.

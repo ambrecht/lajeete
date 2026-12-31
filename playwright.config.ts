@@ -2,7 +2,7 @@ import {defineConfig,devices} from "@playwright/test";
 const executablePath=process.env.PM_CHROMIUM_PATH||undefined;
 export default defineConfig({
   testDir:"./tests",
-  testMatch:process.env.PM_SCREENSHOTS==="1"?"**/screenshots.spec.ts":["**/cinema.spec.ts","**/camera-lab.spec.ts"],
+  testMatch:process.env.PM_SCREENSHOTS==="1"?"**/screenshots.spec.ts":["**/cinema.spec.ts","**/camera-lab.spec.ts","**/spatial-lab.spec.ts"],
   timeout:30000,
   retries:0,
   workers:2,
@@ -10,7 +10,7 @@ export default defineConfig({
   projects:[
     {name:"chromium",use:{
       ...devices["Desktop Chrome"],
-      launchOptions:executablePath?{executablePath,args:["--no-sandbox"]}:undefined,
+      launchOptions:{...(executablePath?{executablePath}:{}),args:["--use-gl=angle","--use-angle=swiftshader","--enable-unsafe-swiftshader",...(executablePath?["--no-sandbox"]:[])]},
     }},
     ...(process.env.PM_ALL_BROWSERS==="1"?[
       {name:"firefox",use:{...devices["Desktop Firefox"]}},

@@ -29,3 +29,7 @@ Schema restricts assets to bundled /demo paths including extensions; prevents ex
 ## GENESIS 2 extension
 
 `domain/camera.ts` validates versioned image and mathematical world camera programs, `engine/camera.ts` implements pure easing/crop/keyframe/SLERP/FOV. Timeline's sceneCameraPose projects scene-local time. PhotoStage maps image pose to CSS only. Camera Lab holds local experimental keyframes and downloads JSON; it never mutates the immutable film. No WebGL/depth/spatial assets or provider dependency enters ordinary playback. See ADR 0002 and CAMERA_ENGINE.
+
+## GENESIS 3 isolated renderer experiment
+
+New `renderers/contracts.ts` declares lifecycle/capabilities and diagnostics. Actual `renderers/multiplane.ts` uses pinned Three WebGL2 and two calibrated prepared textures. Pure `engine/spatial-demo.ts` declares program/geometry. Dynamic user-activated `/camera-lab/multiplane` uses separate Transport for independent experiments; photo project schema/Cinema stays unchanged. Manual layer preparation/provenance and offline artifact scripts are reproducible. See SPATIAL_RENDERER and ADR 0003. This is not yet a hybrid project timeline.

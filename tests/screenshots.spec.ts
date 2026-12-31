@@ -35,6 +35,15 @@ for(const [width,height] of sizes){
     await expect(page.getByTestId("camera-scale")).toHaveText("1.160×");
     await expect(page.getByTestId("camera-projected").locator("img")).toHaveAttribute("style",/scale\(1.16\)/);
     await page.screenshot({path:join(root,`camera-lab-ken-burns-${width}x${height}-${browserName}.png`),fullPage:true});
+    await page.goto("/camera-lab/multiplane");
+    await page.getByRole("button",{name:"Activate spatial renderer"}).click();
+    await expect(page.getByTestId("spatial-renderer")).toHaveAttribute("data-render-state","ready",{timeout:15000});
+    await page.getByRole("slider",{name:"Spatial camera timeline"}).evaluate(el=>{
+      const setter=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,"value")!.set!;
+      setter.call(el,"5.25");el.dispatchEvent(new Event("input",{bubbles:true}));el.dispatchEvent(new Event("change",{bubbles:true}));
+    });
+    await expect(page.getByTestId("spatial-renderer")).toHaveAttribute("data-camera-x","0.120");
+    await page.screenshot({path:join(root,`multiplane-active-${width}x${height}-${browserName}.png`),fullPage:true});
 
   });
 }
@@ -46,4 +55,21 @@ test("design review error state",async({page,browserName})=>{
   await page.goto("/cinema");
   await expect(page.getByText("MEDIA UNAVAILABLE")).toBeVisible();
   await page.screenshot({path:join(root,`media-fallback-1440x900-${browserName}.png`)});
+});
+
+test("design review unsupported WebGL2 fallback",async({page,browserName})=>{
+  test.skip(process.env.PM_SCREENSHOTS!=="1","Run PM_SCREENSHOTS=1");
+  await mkdir(root,{recursive:true});
+  await page.setViewportSize({width:1440,height:900});
+  await page.addInitScript(()=>{
+    const native=HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext=function(this:HTMLCanvasElement,type:string,...args:unknown[]){
+      if(type==="webgl2")return null;
+      return Reflect.apply(native,this,[type,...args]);
+    } as typeof native;
+  });
+  await page.goto("/camera-lab/multiplane");
+  await page.getByRole("button",{name:"Activate spatial renderer"}).click();
+  await expect(page.getByTestId("spatial-renderer")).toHaveAttribute("data-render-state","fallback",{timeout:15000});
+  await page.screenshot({path:join(root,`multiplane-fallback-1440x900-${browserName}.png`),fullPage:true});
 });

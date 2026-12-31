@@ -1,0 +1,3 @@
+# ADR 0003 — Actual two-plane WebGL2 prototype, bounded geometry
+
+Accepted for the scoped GENESIS 3 experiment only. Adopt pinned Three 0.188.0 MIT (matching @types/three) after research and package audit; no external model calls. First actual spatial scene uses original generated source, reproducible manual alpha and synthetic background fill, physically consistent calibrated planes with bounded camera truck. Separate explicit activation, lifecycle contract, WebGL2 probe and static fallback avoid burdening ordinary Cinema. Dedicated Lab route demonstrates actual output, not fake moving CSS. Future project schema/renderer dispatch and real depth/Gaussians are separate work packages.

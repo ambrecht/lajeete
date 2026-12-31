@@ -69,9 +69,10 @@ test("mobile lab has no horizontal overflow and future renderers are clearly pla
   await page.goto("/camera-lab");
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
   await expect(page.getByRole("combobox",{name:"Camera preset"})).toBeVisible();
-  const future=page.getByRole("region",{name:"Planned rendering experiments"});
-  await expect(future.getByText("Planned",{exact:true})).toHaveCount(4);
+  const future=page.getByRole("region",{name:"Other rendering experiments"});
+  await expect(future.getByText("Planned",{exact:true})).toHaveCount(3);
   await expect(future.getByRole("button")).toHaveCount(0);
+  await expect(future.getByRole("link",{name:/Multiplane/})).toBeVisible();
 });
 test("missing image reports unavailable in both comparison panes",async({page})=>{
   await page.route("**/demo/images/03-ballroom.jpg",r=>r.abort());

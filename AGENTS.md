@@ -8,4 +8,4 @@ This is PHOTOGRAPHIA MORTALIS STUDIO, separate from minimalType and every other 
 - No copyrighted reference-film media, score, narration or reconstructed sequence. Use original, provided or legitimately licensed material only. Clearly label synthetic assets.
 - Preserve image composition: contain by default; zoom only explicit and reduced-motion sensitive.
 - Never claim physical device, performance, real audio sync or 3D results from desktop emulation. No test weakening to get green. Use actual optimized build and entry-route E2E.
-- Next priority GENESIS 3.0 spatial renderer foundation and manual multiplane, after exact camera branch CI, unless a current P0 playback/availability defect exists. See backlog.
+- Next priority validated hybrid timeline renderer adapter and fallback after exact bounded spatial branch CI; do not claim any neural depth/Gaussian before real separate tests, unless a current P0 playback/availability defect exists. See backlog.
