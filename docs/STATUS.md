@@ -1,4 +1,4 @@
-# Status — 1 Jan 2027 | GENESIS 4.2 Studio scene sound candidate
+# Status — 1 Jan 2027 | GENESIS 4.3 Studio timeline candidate
 
 ## Frozen prior verified milestones
 
@@ -32,3 +32,8 @@ Isolated `genesis/studio-scene-audio-01` from exact verified d966e680. [Scene so
 
 G4.2 first exact b90c5e62 [CI 53053915234](https://github.com/ambrecht/lajeete/actions/runs/53053915234) 229/231, both new Firefox activation tests blocked before native audio started; all prior gates and Chromium/WebKit sound passed. Actual local Firefox162 reproduces suspended/currentTime0/no device with trusted click and zero graph, local sandbox Unix audio socket blocked. Corrected explicit zero graph activation, bounded 3s fallback, real CI isolated PulseAudio virtual device with before/after actual native engine clock probe, no browser preference or mock. See STUDIO_SCENE_AUDIO. Fresh complete CI required.
 Corrected local actual: 98 units/types/build, targeted Chromium3/3, exact Firefox162 synthetic pending test1/1, unmodified actual Firefox162 unavailable device now explicit fallback after3.402s with visual stage0.272s. No false audio claim.
+
+G4.2 corrected exact 5cad9bcb [CI 53055237585](https://github.com/ambrecht/lajeete/actions/runs/53055237585) SUCCESS: 98 units, 234/234 actual Chromium/Firefox/WebKit, ten captures, offline gate, virtual audio device cleanup. Actual Firefox162 before sink resume pending/suspended/currentTime0; after isolated real stereo48k null output resume resolved/running/currentTime0.114667; exact native clipping/PCM/cancel/fresh offline ZIP succeeded all three (Chrome/Firefox 1,339,578B, WebKit1,339,581B own exact metadata). Artifact18366807544. No physical audio output/sync claim.
+
+## GENESIS 4.3 Studio timeline
+Isolated `genesis/studio-timeline-01` from exact corrected G4.2 5cad9bcb. [Timeline and inspector contract](STUDIO_TIMELINE.md). UI-only actual time-scaled visual/audio lanes, ruler scrub/keyboard, playhead and scene selection, section focus and safe metadata redo; preserve original media, schema V3, full native/spatial/2D gates and no uploads. Local exact 100 units/types, optimized 11 routes, 79/79 Chromium, 10/10 captures=133 PNG, disconnected offline PASS. Mobile short timeline fit and long internal scroll, actual native silent-tail clock, exact V3 restore/redo verified. Final 97/127 prior RGB exact, 27 intentional Studio UI changes and three max1 RGB8 (3–64 px), all original Cinema screenshots exact. One initial untouched Gaussian economy 1920 capture black after resize; actual pixel-readiness gate strengthened, recaptured exact prior whole RGB, no runtime changes. Remote exact full gate pending. No movie or hosting changes.

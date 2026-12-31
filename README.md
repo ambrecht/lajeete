@@ -1,7 +1,7 @@
 # PHOTOGRAPHIA MORTALIS STUDIO
 ### The Spatial Photographic Cinema Engine
 
-Independent creative software for photographic cinema, spatial image reconstruction and interactive literature. GENESIS 4.2 adds local scene-sound editing alongside the verified photo and authored spatial Studio, native Video Camera E, Spark Gaussian, bounded depth and mixed Cinema studies. Not generalized spatial reconstruction. The original demonstration **The House of Memory** follows a person through deserted urban rooms in Berlin. Its photographs are synthetic, its narration is original provisional synthetic speech, and its sound is original non-musical environmental noise. No media or music from the reference film *La Jetée* is included.
+Independent creative software for photographic cinema, spatial image reconstruction and interactive literature. GENESIS 4.3 adds a time-scaled editing timeline and sectioned inspector alongside local scene-sound editing alongside the verified photo and authored spatial Studio, native Video Camera E, Spark Gaussian, bounded depth and mixed Cinema studies. Not generalized spatial reconstruction. The original demonstration **The House of Memory** follows a person through deserted urban rooms in Berlin. Its photographs are synthetic, its narration is original provisional synthetic speech, and its sound is original non-musical environmental noise. No media or music from the reference film *La Jetée* is included.
 
 ## Run locally
 
@@ -55,3 +55,7 @@ In Studio choose **Authored two planes** for your selected local photo, adjust f
 ### Studio scene sound
 
 Import original local audio, assign one clip per scene, edit source-in/start offset/duration/gain and retain an optional global track. Sound follows the existing dissolve-aware timeline with a single native Web Audio clock; old global-only projects retain native media playback. V3 project metadata migrates v1/v2 without mutating original bytes; same atomic local storage and portable ZIP. [Scene sound contract](docs/STUDIO_SCENE_AUDIO.md).
+
+### Studio time-scaled timeline
+
+Use the photo and sound lanes, click/drag the shared time ruler or keyboard seek, and focus individual Scene/Camera/Sound inspector sections. Undo/redo applies to in-memory metadata edits; Save and portable V3 ZIP remain explicit and preserve original files. [Timeline contract](docs/STUDIO_TIMELINE.md).

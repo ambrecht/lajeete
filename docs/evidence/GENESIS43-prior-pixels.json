@@ -1,0 +1,2293 @@
+{
+  "baseline": "5cad9bcb8fc6bde7cd6b428282e3fb919d19faf4",
+  "localBrowser": "Chromium 158.0.8127.0 / software ANGLE SwiftShader",
+  "comparison": "whole decoded RGB8 raster; no threshold or tolerance",
+  "rows": [
+    {
+      "file": "ballroom-active-1280x720-chromium.png",
+      "priorSha256": "a9e61c1391381e32ffb082a6c246451d89a8e3166ff533cc36dc67f69099d581",
+      "currentSha256": "a9e61c1391381e32ffb082a6c246451d89a8e3166ff533cc36dc67f69099d581",
+      "priorShape": [
+        1196,
+        1280,
+        3
+      ],
+      "currentShape": [
+        1196,
+        1280,
+        3
+      ],
+      "exactRgb": true,
+      "changedPixels": 0,
+      "maxRgb8Delta": 0
+    },
+    {
+      "file": "ballroom-active-1440x900-chromium.png",
+      "priorSha256": "e7d7a8c593cc39927d7b28278674931e24c91a221a6de3a21415ddd0f06fed89",
+      "currentSha256": "e7d7a8c593cc39927d7b28278674931e24c91a221a6de3a21415ddd0f06fed89",
+      "priorShape": [
+        1236,
+        1440,
+        3
+      ],
+      "currentShape": [
+        1236,
+        1440,
+        3
+      ],
+      "exactRgb": true,
+      "changedPixels": 0,
+      "maxRgb8Delta": 0
+    },
+    {
+      "file": "ballroom-active-1920x1080-chromium.png",
+      "priorSha256": "2ce912134a8870d363a13ffd5a33d4b5c63a498e7184535fc1eff26a223f792b",
+      "currentSha256": "2ce912134a8870d363a13ffd5a33d4b5c63a498e7184535fc1eff26a223f792b",
+      "priorShape": [
+        1291,
+        1920,
+        3
+      ],
+      "currentShape": [
+        1291,
+        1920,
+        3
+      ],
+      "exactRgb": true,
+      "changedPixels": 0,
+      "maxRgb8Delta": 0
+    },
+    {
+      "file": "ballroom-active-390x844-chromium.png",
+      "priorSha256": "2b72629241dbe75cc46ad46c648a01f4dc795db968ab703f3ef45117e2cee605",
+      "currentSha256": "2b72629241dbe75cc46ad46c648a01f4dc795db968ab703f3ef45117e2cee605",
+      "priorShape": [
+        2797,
+        390,
+        3
+      ],
+      "currentShape": [
+        2797,
+        390,
+        3
+      ],
+      "exactRgb": true,
+      "changedPixels": 0,
+      "maxRgb8Delta": 0
+    },
+    {
+      "file": "ballroom-active-768x1024-chromium.png",
+      "priorSha256": "9b45be673d414214aa2aa699d0e288ccb99a12e3a1052a454911ee06497b4d0d",
+      "currentSha256": "9b45be673d414214aa2aa699d0e288ccb99a12e3a1052a454911ee06497b4d0d",
+      "priorShape": [
+        1616,
+        768,
+        3
+      ],
+      "currentShape": [
+        1616,
+        768,
+        3
+      ],
+      "exactRgb": true,
+      "changedPixels": 0,
+      "maxRgb8Delta": 0
+    },
+    {
+      "file": "ballroom-inactive-1280x720-chromium.png",
+      "priorSha256": "e1adf986a9c9be03d23b207d9df926e9241e0d39357c7f691bf2fd758417cb8b",
+      "currentSha256": "e1adf986a9c9be03d23b207d9df926e9241e0d39357c7f691bf2fd758417cb8b",
+      "priorShape": [
+        1158,
+        1280,
+        3
+      ],
+      "currentShape": [
+        1158,
+        1280,
+        3
+      ],
+      "exactRgb": true,
+      "changedPixels": 0,
+      "maxRgb8Delta": 0
+    },
+    {
+      "file": "ballroom-inactive-1440x900-chromium.png",
+      "priorSha256": "dc2ead4e6cc64bee95837f9e5013c50bc2be2dc44540646f5d635b48fbd7aa19",
+      "currentSha256": "dc2ead4e6cc64bee95837f9e5013c50bc2be2dc44540646f5d635b48fbd7aa19",
+      "priorShape": [
+        1213,
+        1440,
+        3
+      ],
+      "currentShape": [
+        1213,
+        1440,
+        3
+      ],
+      "exactRgb": true,
+      "changedPixels": 0,
+      "maxRgb8Delta": 0
+    },
+    {
+      "file": "ballroom-inactive-1920x1080-chromium.png",
+      "priorSha256": "c16b989d29b23fc879321becfd52ffae91c0618dd4b781ca930b93541d3df095",
+      "currentSha256": "c16b989d29b23fc879321becfd52ffae91c0618dd4b781ca930b93541d3df095",
+      "priorShape": [
+        1268,
+        1920,
+        3
+      ],
+      "currentShape": [
+        1268,
+        1920,
+        3
+      ],
+      "exactRgb": true,
+      "changedPixels": 0,
+      "maxRgb8Delta": 0
+    },
+    {
+      "file": "ballroom-inactive-390x844-chromium.png",
+      "priorSha256": "d36a1766b597ce897f2c94b0d418d14c245263834666b826bcd24ee94cbea288",
+      "currentSha256": "d36a1766b597ce897f2c94b0d418d14c245263834666b826bcd24ee94cbea288",
+      "priorShape": [
+        2711,
+        390,
+        3
+      ],
+      "currentShape": [
+        2711,
+        390,
+        3
+      ],
+      "exactRgb": true,
+      "changedPixels": 0,
+      "maxRgb8Delta": 0
+    },
+    {
+      "file": "ballroom-inactive-768x1024-chromium.png",
+      "priorSha256": "725eb9ac0829a4f9f745f67116f48bf7bd4dc83cdbad4aa0d9dd36f4ba798335",
+      "currentSha256": "725eb9ac0829a4f9f745f67116f48bf7bd4dc83cdbad4aa0d9dd36f4ba798335",
+      "priorShape": [
+        1578,
+        768,
+        3
+      ],
+      "currentShape": [
+        1578,
+        768,
+        3
+      ],
+      "exactRgb": true,
+      "changedPixels": 0,
+      "maxRgb8Delta": 0
+    },
+    {
+      "file": "camera-lab-ken-burns-1280x720-chromium.png",
+      "priorSha256": "89af156c52f93096125c9f33a203a76fed29c31c6bcbfdfec8122bba3b337f83",
+      "currentSha256": "89af156c52f93096125c9f33a203a76fed29c31c6bcbfdfec8122bba3b337f83",
+      "priorShape": [
+        1323,
+        1280,
+        3
+      ],
+      "currentShape": [
+        1323,
+        1280,
+        3
+      ],
+      "exactRgb": true,
+      "changedPixels": 0,
+      "maxRgb8Delta": 0
+    },
+    {
+      "file": "camera-lab-ken-burns-1440x900-chromium.png",
+      "priorSha256": "825d921f26973ff877d89d148bcbc334c1008166037fd52d230ec442164c339f",
+      "currentSha256": "825d921f26973ff877d89d148bcbc334c1008166037fd52d230ec442164c339f",
+      "priorShape": [
+        1384,
+        1440,
+        3
+      ],
+      "currentShape": [
+        1384,
+        1440,
+        3
+      ],
+      "exactRgb": true,
+      "changedPixels": 0,
+      "maxRgb8Delta": 0
+    },
+    {
+      "file": "camera-lab-ken-burns-1920x1080-chromium.png",
+      "priorSha256": "15794a83013e2d3a46d82093ad6ca5c11dd96053b5b2cd3b4950583c03acd2f9",
+      "currentSha256": "15794a83013e2d3a46d82093ad6ca5c11dd96053b5b2cd3b4950583c03acd2f9",
+      "priorShape": [
+        1460,
+        1920,
+        3
+      ],
+      "currentShape": [
+        1460,
+        1920,
+        3
+      ],
+      "exactRgb": true,
+      "changedPixels": 0,
+      "maxRgb8Delta": 0
+    },
+    {
+      "file": "camera-lab-ken-burns-390x844-chromium.png",
+      "priorSha256": "81f803cf8338e77eb0fb977fde478865183156664cf4fb7b76611f998d59c553",
+      "currentSha256": "81f803cf8338e77eb0fb977fde478865183156664cf4fb7b76611f998d59c553",
+      "priorShape": [
+        2495,
+        390,
+        3
+      ],
+      "currentShape": [
+        2495,
+        390,
+        3
+      ],
+      "exactRgb": true,
+      "changedPixels": 0,
+      "maxRgb8Delta": 0
+    },
+    {
+      "file": "camera-lab-ken-burns-768x1024-chromium.png",
+      "priorSha256": "0241eac4339d132099a0fe19329a4262ad25ade9d225111a1f72ab079c5abf37",
+      "currentSha256": "2fa0804e679bf72a01183e18e6d7efaf926bac5cedab95c8478de5f56ab0b6e8",
+      "priorShape": [
+        1647,
+        768,
+        3
+      ],
+      "currentShape": [
+        1647,
+        768,
+        3
+      ],
+      "exactRgb": false,
+      "changedPixels": 64,
+      "maxRgb8Delta": 1
+    },
+    {
+      "file": "camera-lab-static-1280x720-chromium.png",
+      "priorSha256": "289209052d00e7ed9205c5557ec8ad0b5a9835f1fe7febe30f53139076cddc8c",
+      "currentSha256": "289209052d00e7ed9205c5557ec8ad0b5a9835f1fe7febe30f53139076cddc8c",
+      "priorShape": [
+        1361,
+        1280,
+        3
+      ],
+      "currentShape": [
+        1361,
+        1280,
+        3
+      ],
+      "exactRgb": true,
+      "changedPixels": 0,
+      "maxRgb8Delta": 0
+    },
+    {
+      "file": "camera-lab-static-1440x900-chromium.png",
+      "priorSha256": "a6a64cc6f7795e8ea325404258057b23c6556602ad5cb55a27cd800cf501726f",
+      "currentSha256": "a6a64cc6f7795e8ea325404258057b23c6556602ad5cb55a27cd800cf501726f",
+      "priorShape": [
+        1422,
+        1440,
+        3
+      ],
+      "currentShape": [
+        1422,
+        1440,
+        3
+      ],
+      "exactRgb": true,
+      "changedPixels": 0,
+      "maxRgb8Delta": 0
+    },
+    {
+      "file": "camera-lab-static-1920x1080-chromium.png",
+      "priorSha256": "77e9ac9cb5e9b69b766c575707e606ba6297bb31444cc189ff8092a84bc4e9c3",
+      "currentSha256": "77e9ac9cb5e9b69b766c575707e606ba6297bb31444cc189ff8092a84bc4e9c3",
+      "priorShape": [
+        1498,
+        1920,
+        3
+      ],
+      "currentShape": [
+        1498,
+        1920,
+        3
+      ],
+      "exactRgb": true,
+      "changedPixels": 0,
+      "maxRgb8Delta": 0
+    },
+    {
+      "file": "camera-lab-static-390x844-chromium.png",
+      "priorSha256": "3bdf4bde3bae2998b32723f10717c6b72c3aedfa8892da0d9dc4371765276457",
+      "currentSha256": "3bdf4bde3bae2998b32723f10717c6b72c3aedfa8892da0d9dc4371765276457",
+      "priorShape": [
+        2553,
+        390,
+        3
+      ],
+      "currentShape": [
+        2553,
+        390,
+        3
+      ],
+      "exactRgb": true,
+      "changedPixels": 0,
+      "maxRgb8Delta": 0
+    },
+    {
+      "file": "camera-lab-static-768x1024-chromium.png",
+      "priorSha256": "3ce57b56c98a4a2148f76d017360e18bcacf15060ca68207acc7fcf7971930fe",
+      "currentSha256": "3ce57b56c98a4a2148f76d017360e18bcacf15060ca68207acc7fcf7971930fe",
+      "priorShape": [
+        1691,
+        768,
+        3
+      ],
+      "currentShape": [
+        1691,
+        768,
+        3
+      ],
+      "exactRgb": true,
+      "changedPixels": 0,
+      "maxRgb8Delta": 0
+    },
+    {
+      "file": "cinema-ready-1280x720-chromium.png",
+      "priorSha256": "d767fb31ef477ddb23b4091f2b872c8845b60e89a8ffe87e15ba8c2cf89f28bd",
+      "currentSha256": "d767fb31ef477ddb23b4091f2b872c8845b60e89a8ffe87e15ba8c2cf89f28bd",
+      "priorShape": [
+        720,
+        1280,
+        3
+      ],
+      "currentShape": [
+        720,
+        1280,
+        3
+      ],
+      "exactRgb": true,
+      "changedPixels": 0,
+      "maxRgb8Delta": 0
+    },
+    {
+      "file": "cinema-ready-1440x900-chromium.png",
+      "priorSha256": "d0b3403e90ef75dd6f27b703232ff5d396a66f37ee777825ddb6c94662ac096a",
+      "currentSha256": "d0b3403e90ef75dd6f27b703232ff5d396a66f37ee777825ddb6c94662ac096a",
+      "priorShape": [
+        900,
+        1440,
+        3
+      ],
+      "currentShape": [
+        900,
+        1440,
+        3
+      ],
+      "exactRgb": true,
+      "changedPixels": 0,
+      "maxRgb8Delta": 0
+    },
+    {
+      "file": "cinema-ready-1920x1080-chromium.png",
+      "priorSha256": "328ed00bcb068290bf98e4d35ffab18c88bc43186384d521fc30f8501bc6d26f",
+      "currentSha256": "328ed00bcb068290bf98e4d35ffab18c88bc43186384d521fc30f8501bc6d26f",
+      "priorShape": [
+        1080,
+        1920,
+        3
+      ],
+      "currentShape": [
+        1080,
+        1920,
+        3
+      ],
+      "exactRgb": true,
+      "changedPixels": 0,
+      "maxRgb8Delta": 0
+    },
+    {
+      "file": "cinema-ready-390x844-chromium.png",
+      "priorSha256": "8a2b9bb604de84439fc8e983e6318cc7d204497fab527e76322bc6855080fc98",
+      "currentSha256": "8a2b9bb604de84439fc8e983e6318cc7d204497fab527e76322bc6855080fc98",
+      "priorShape": [
+        844,
+        390,
+        3
+      ],
+      "currentShape": [
+        844,
+        390,
+        3
+      ],
+      "exactRgb": true,
+      "changedPixels": 0,
+      "maxRgb8Delta": 0
+    },
+    {
+      "file": "cinema-ready-768x1024-chromium.png",
+      "priorSha256": "08ea6e9706bae68a5eee221c37e0daca22547171dee0dd7f1dd993ad955badd5",
+      "currentSha256": "08ea6e9706bae68a5eee221c37e0daca22547171dee0dd7f1dd993ad955badd5",
+      "priorShape": [
+        1024,
+        768,
+        3
+      ],
+      "currentShape": [
+        1024,
+        768,
+        3
+      ],
+      "exactRgb": true,
+      "changedPixels": 0,
+      "maxRgb8Delta": 0
+    },
+    {
+      "file": "cinema-scene-1280x720-chromium.png",
+      "priorSha256": "3990a20136533b89b179e7bd963415eca1b574b4a9ade717c5c439b80c973059",
+      "currentSha256": "3990a20136533b89b179e7bd963415eca1b574b4a9ade717c5c439b80c973059",
+      "priorShape": [
+        720,
+        1280,
+        3
+      ],
+      "currentShape": [
+        720,
+        1280,
+        3
+      ],
+      "exactRgb": true,
+      "changedPixels": 0,
+      "maxRgb8Delta": 0
+    },
+    {
+      "file": "cinema-scene-1440x900-chromium.png",
+      "priorSha256": "5757f1d9a92a029cff44b6e53fe4427fa05ce774de541f99a661a122f573c1ca",
+      "currentSha256": "5757f1d9a92a029cff44b6e53fe4427fa05ce774de541f99a661a122f573c1ca",
+      "priorShape": [
+        900,
+        1440,
+        3
+      ],
+      "currentShape": [
+        900,
+        1440,
+        3
+      ],
+      "exactRgb": true,
+      "changedPixels": 0,
+      "maxRgb8Delta": 0
+    },
+    {
+      "file": "cinema-scene-1920x1080-chromium.png",
+      "priorSha256": "af2badb2907fb42fc31532814da2c6f8d6496bf62263412ec28e816bcdeae8e2",
+      "currentSha256": "af2badb2907fb42fc31532814da2c6f8d6496bf62263412ec28e816bcdeae8e2",
+      "priorShape": [
+        1080,
+        1920,
+        3
+      ],
+      "currentShape": [
+        1080,
+        1920,
+        3
+      ],
+      "exactRgb": true,
+      "changedPixels": 0,
+      "maxRgb8Delta": 0
+    },
+    {
+      "file": "cinema-scene-390x844-chromium.png",
+      "priorSha256": "b2a80e76dd7e5f3c01001c4d29b3c7598366ee0829e65927de69c215efa400ac",
+      "currentSha256": "b2a80e76dd7e5f3c01001c4d29b3c7598366ee0829e65927de69c215efa400ac",
+      "priorShape": [
+        844,
+        390,
+        3
+      ],
+      "currentShape": [
+        844,
+        390,
+        3
+      ],
+      "exactRgb": true,
+      "changedPixels": 0,
+      "maxRgb8Delta": 0
+    },
+    {
+      "file": "cinema-scene-768x1024-chromium.png",
+      "priorSha256": "ca11ea4edc3eb4b941b515475ef3afb054dd1d8c9a85182b4142b673a0a5f937",
+      "currentSha256": "ca11ea4edc3eb4b941b515475ef3afb054dd1d8c9a85182b4142b673a0a5f937",
+      "priorShape": [
+        1024,
+        768,
+        3
+      ],
+      "currentShape": [
+        1024,
+        768,
+        3
+      ],
+      "exactRgb": true,
+      "changedPixels": 0,
+      "maxRgb8Delta": 0
+    },
+    {
+      "file": "depth-economy-1280x720-chromium.png",
+      "priorSha256": "ec35cae36434d8b8d3d250b0e1be54f6a59fbfaae73bcf6a22a4a55c29a8e48f",
+      "currentSha256": "ec35cae36434d8b8d3d250b0e1be54f6a59fbfaae73bcf6a22a4a55c29a8e48f",
+      "priorShape": [
+        1176,
+        1280,
+        3
+      ],
+      "currentShape": [
+        1176,
+        1280,
+        3
+      ],
+      "exactRgb": true,
+      "changedPixels": 0,
+      "maxRgb8Delta": 0
+    },
+    {
+      "file": "depth-economy-1440x900-chromium.png",
+      "priorSha256": "0b4e47917a0e41c1d9307976de0d09554e69836315adafd958b31cf902a0ac74",
+      "currentSha256": "0b4e47917a0e41c1d9307976de0d09554e69836315adafd958b31cf902a0ac74",
+      "priorShape": [
+        1216,
+        1440,
+        3
+      ],
+      "currentShape": [
+        1216,
+        1440,
+        3
+      ],
+      "exactRgb": true,
+      "changedPixels": 0,
+      "maxRgb8Delta": 0
+    },
+    {
+      "file": "depth-economy-1920x1080-chromium.png",
+      "priorSha256": "67bcde3171468a3e142b5a000ab427e4038df0f23695a58fcba5bdc59df2937f",
+      "currentSha256": "67bcde3171468a3e142b5a000ab427e4038df0f23695a58fcba5bdc59df2937f",
+      "priorShape": [
+        1271,
+        1920,
+        3
+      ],
+      "currentShape": [
+        1271,
+        1920,
+        3
+      ],
+      "exactRgb": true,
+      "changedPixels": 0,
+      "maxRgb8Delta": 0
+    },
+    {
+      "file": "depth-economy-390x844-chromium.png",
+      "priorSha256": "a77c2aa428861a79f5af041f2ebb974fee1041d4663829cd3d1c825915192ab5",
+      "currentSha256": "e79fe1f1f897f0e0db70a82f5c9bc88a0bfa17b9e7191b6a77bff3e63db27683",
+      "priorShape": [
+        2744,
+        390,
+        3
+      ],
+      "currentShape": [
+        2744,
+        390,
+        3
+      ],
+      "exactRgb": false,
+      "changedPixels": 6,
+      "maxRgb8Delta": 1
+    },
+    {
+      "file": "depth-economy-768x1024-chromium.png",
+      "priorSha256": "104aff7617d6d2dacb86110dadd4b5881eda3164242f2cfa628232f481b43f19",
+      "currentSha256": "104aff7617d6d2dacb86110dadd4b5881eda3164242f2cfa628232f481b43f19",
+      "priorShape": [
+        1596,
+        768,
+        3
+      ],
+      "currentShape": [
+        1596,
+        768,
+        3
+      ],
+      "exactRgb": true,
+      "changedPixels": 0,
+      "maxRgb8Delta": 0
+    },
+    {
+      "file": "depth-fill-1280x720-chromium.png",
+      "priorSha256": "a61d536d90e2300c539bcfe41e170844e32e09de944b304017bfb8a38008a18c",
+      "currentSha256": "a61d536d90e2300c539bcfe41e170844e32e09de944b304017bfb8a38008a18c",
+      "priorShape": [
+        1176,
+        1280,
+        3
+      ],
+      "currentShape": [
+        1176,
+        1280,
+        3
+      ],
+      "exactRgb": true,
+      "changedPixels": 0,
+      "maxRgb8Delta": 0
+    },
+    {
+      "file": "depth-fill-1440x900-chromium.png",
+      "priorSha256": "d08b81d3ecb04a7870d0c6fd97cf3f6b06c6c841cd47f32f7de027626088c405",
+      "currentSha256": "d08b81d3ecb04a7870d0c6fd97cf3f6b06c6c841cd47f32f7de027626088c405",
+      "priorShape": [
+        1216,
+        1440,
+        3
+      ],
+      "currentShape": [
+        1216,
+        1440,
+        3
+      ],
+      "exactRgb": true,
+      "changedPixels": 0,
+      "maxRgb8Delta": 0
+    },
+    {
+      "file": "depth-fill-1920x1080-chromium.png",
+      "priorSha256": "1628645d9104aad50a8c5ceaa8e71a37c3290b382b1009ded6645b9c65c55bd3",
+      "currentSha256": "1628645d9104aad50a8c5ceaa8e71a37c3290b382b1009ded6645b9c65c55bd3",
+      "priorShape": [
+        1271,
+        1920,
+        3
+      ],
+      "currentShape": [
+        1271,
+        1920,
+        3
+      ],
+      "exactRgb": true,
+      "changedPixels": 0,
+      "maxRgb8Delta": 0
+    },
+    {
+      "file": "depth-fill-390x844-chromium.png",
+      "priorSha256": "f97542cbc5ebf4bb4a739649744a90c9d37795782f2fccbeeccc47f9b3658bae",
+      "currentSha256": "f97542cbc5ebf4bb4a739649744a90c9d37795782f2fccbeeccc47f9b3658bae",
+      "priorShape": [
+        2744,
+        390,
+        3
+      ],
+      "currentShape": [
+        2744,
+        390,
+        3
+      ],
+      "exactRgb": true,
+      "changedPixels": 0,
+      "maxRgb8Delta": 0
+    },
+    {
+      "file": "depth-fill-768x1024-chromium.png",
+      "priorSha256": "e128635708b21d939ba2a7d92ed7f3a2431f12ba2d32efede35ec4826614b155",
+      "currentSha256": "e128635708b21d939ba2a7d92ed7f3a2431f12ba2d32efede35ec4826614b155",
+      "priorShape": [
+        1596,
+        768,
+        3
+      ],
+      "currentShape": [
+        1596,
+        768,
+        3
+      ],
+      "exactRgb": true,
+      "changedPixels": 0,
+      "maxRgb8Delta": 0
+    },
+    {
+      "file": "depth-gaps-1280x720-chromium.png",
+      "priorSha256": "57aebc3d3b3cefdade5ac093ba047b2ad20efdae1ddf16d8f113c4619c72ca94",
+      "currentSha256": "57aebc3d3b3cefdade5ac093ba047b2ad20efdae1ddf16d8f113c4619c72ca94",
+      "priorShape": [
+        1161,
+        1280,
+        3
+      ],
+      "currentShape": [
+        1161,
+        1280,
+        3
+      ],
+      "exactRgb": true,
+      "changedPixels": 0,
+      "maxRgb8Delta": 0
+    },
+    {
+      "file": "depth-gaps-1440x900-chromium.png",
+      "priorSha256": "c6acf1b11459ecc0f4645635b12d35110093d19d43dd2d896cf38b0153d64be6",
+      "currentSha256": "c6acf1b11459ecc0f4645635b12d35110093d19d43dd2d896cf38b0153d64be6",
+      "priorShape": [
+        1216,
+        1440,
+        3
+      ],
+      "currentShape": [
+        1216,
+        1440,
+        3
+      ],
+      "exactRgb": true,
+      "changedPixels": 0,
+      "maxRgb8Delta": 0
+    },
+    {
+      "file": "depth-gaps-1920x1080-chromium.png",
+      "priorSha256": "ec03ec13508e9e4f8977d1901dc4122edeaca28fb684b80212617e0d072a93db",
+      "currentSha256": "ec03ec13508e9e4f8977d1901dc4122edeaca28fb684b80212617e0d072a93db",
+      "priorShape": [
+        1271,
+        1920,
+        3
+      ],
+      "currentShape": [
+        1271,
+        1920,
+        3
+      ],
+      "exactRgb": true,
+      "changedPixels": 0,
+      "maxRgb8Delta": 0
+    },
+    {
+      "file": "depth-gaps-390x844-chromium.png",
+      "priorSha256": "4f3e15480dda17211317811b2abb9aad068796b0c9a7c37e4453c6add461d16f",
+      "currentSha256": "4f3e15480dda17211317811b2abb9aad068796b0c9a7c37e4453c6add461d16f",
+      "priorShape": [
+        2729,
+        390,
+        3
+      ],
+      "currentShape": [
+        2729,
+        390,
+        3
+      ],
+      "exactRgb": true,
+      "changedPixels": 0,
+      "maxRgb8Delta": 0
+    },
+    {
+      "file": "depth-gaps-768x1024-chromium.png",
+      "priorSha256": "704163b7b9086b76a4df187625eaac1936d7fe2d1a40f2eb49652b7242d3b2dd",
+      "currentSha256": "704163b7b9086b76a4df187625eaac1936d7fe2d1a40f2eb49652b7242d3b2dd",
+      "priorShape": [
+        1596,
+        768,
+        3
+      ],
+      "currentShape": [
+        1596,
+        768,
+        3
+      ],
+      "exactRgb": true,
+      "changedPixels": 0,
+      "maxRgb8Delta": 0
+    },
+    {
+      "file": "gaussian-economy-1280x720-chromium.png",
+      "priorSha256": "076c4eb81d72244fba24756e1cfdb48b37f804a04ec1786773679e622389b9e0",
+      "currentSha256": "076c4eb81d72244fba24756e1cfdb48b37f804a04ec1786773679e622389b9e0",
+      "priorShape": [
+        1127,
+        1280,
+        3
+      ],
+      "currentShape": [
+        1127,
+        1280,
+        3
+      ],
+      "exactRgb": true,
+      "changedPixels": 0,
+      "maxRgb8Delta": 0
+    },
+    {
+      "file": "gaussian-economy-1440x900-chromium.png",
+      "priorSha256": "79cd880dada0d0f6edc1132888c3dbafbb4c5015bf3752c8647dd3cc31a7b294",
+      "currentSha256": "79cd880dada0d0f6edc1132888c3dbafbb4c5015bf3752c8647dd3cc31a7b294",
+      "priorShape": [
+        1167,
+        1440,
+        3
+      ],
+      "currentShape": [
+        1167,
+        1440,
+        3
+      ],
+      "exactRgb": true,
+      "changedPixels": 0,
+      "maxRgb8Delta": 0
+    },
+    {
+      "file": "gaussian-economy-1920x1080-chromium.png",
+      "priorSha256": "9c2908255cf9b1b91cd1445256cd88a64268ce5d781d2b6f680a4a8305aac078",
+      "currentSha256": "9c2908255cf9b1b91cd1445256cd88a64268ce5d781d2b6f680a4a8305aac078",
+      "priorShape": [
+        1222,
+        1920,
+        3
+      ],
+      "currentShape": [
+        1222,
+        1920,
+        3
+      ],
+      "exactRgb": true,
+      "changedPixels": 0,
+      "maxRgb8Delta": 0
+    },
+    {
+      "file": "gaussian-economy-390x844-chromium.png",
+      "priorSha256": "cb9542e32fb342de605c340929e52d5bd3a042fdcfde31ed9eacd7d070c3a5dd",
+      "currentSha256": "cb9542e32fb342de605c340929e52d5bd3a042fdcfde31ed9eacd7d070c3a5dd",
+      "priorShape": [
+        2640,
+        390,
+        3
+      ],
+      "currentShape": [
+        2640,
+        390,
+        3
+      ],
+      "exactRgb": true,
+      "changedPixels": 0,
+      "maxRgb8Delta": 0
+    },
+    {
+      "file": "gaussian-economy-768x1024-chromium.png",
+      "priorSha256": "7bfb3a2495dd853866eb9a20308720ea2cf22bad4ec8db01a0b2f1a3de607751",
+      "currentSha256": "7bfb3a2495dd853866eb9a20308720ea2cf22bad4ec8db01a0b2f1a3de607751",
+      "priorShape": [
+        1547,
+        768,
+        3
+      ],
+      "currentShape": [
+        1547,
+        768,
+        3
+      ],
+      "exactRgb": true,
+      "changedPixels": 0,
+      "maxRgb8Delta": 0
+    },
+    {
+      "file": "gaussian-fallback-1440x900-chromium.png",
+      "priorSha256": "4b88a4083c5755435f3a6e6820d7ee5f4fde41466412605b8b7adaf81cbbff07",
+      "currentSha256": "4b88a4083c5755435f3a6e6820d7ee5f4fde41466412605b8b7adaf81cbbff07",
+      "priorShape": [
+        1144,
+        1440,
+        3
+      ],
+      "currentShape": [
+        1144,
+        1440,
+        3
+      ],
+      "exactRgb": true,
+      "changedPixels": 0,
+      "maxRgb8Delta": 0
+    },
+    {
+      "file": "gaussian-reference-1280x720-chromium.png",
+      "priorSha256": "a3b1505660a0af330539cb4cdd9ef537733d70311d84e82457b39dc1595fba4f",
+      "currentSha256": "a3b1505660a0af330539cb4cdd9ef537733d70311d84e82457b39dc1595fba4f",
+      "priorShape": [
+        1127,
+        1280,
+        3
+      ],
+      "currentShape": [
+        1127,
+        1280,
+        3
+      ],
+      "exactRgb": true,
+      "changedPixels": 0,
+      "maxRgb8Delta": 0
+    },
+    {
+      "file": "gaussian-reference-1440x900-chromium.png",
+      "priorSha256": "89375253afabb80dbafdbe13e8cd84c62e8a3d743791903a9225ce9d26334dfa",
+      "currentSha256": "89375253afabb80dbafdbe13e8cd84c62e8a3d743791903a9225ce9d26334dfa",
+      "priorShape": [
+        1167,
+        1440,
+        3
+      ],
+      "currentShape": [
+        1167,
+        1440,
+        3
+      ],
+      "exactRgb": true,
+      "changedPixels": 0,
+      "maxRgb8Delta": 0
+    },
+    {
+      "file": "gaussian-reference-1920x1080-chromium.png",
+      "priorSha256": "3b89e2bff3739b717684ace15be0387baa5336c71803eb508aac884c5bfcf5f3",
+      "currentSha256": "3b89e2bff3739b717684ace15be0387baa5336c71803eb508aac884c5bfcf5f3",
+      "priorShape": [
+        1222,
+        1920,
+        3
+      ],
+      "currentShape": [
+        1222,
+        1920,
+        3
+      ],
+      "exactRgb": true,
+      "changedPixels": 0,
+      "maxRgb8Delta": 0
+    },
+    {
+      "file": "gaussian-reference-390x844-chromium.png",
+      "priorSha256": "59243e125af55d88833dc2b4b9d694dfd58e6309abe039acf83323783d611772",
+      "currentSha256": "59243e125af55d88833dc2b4b9d694dfd58e6309abe039acf83323783d611772",
+      "priorShape": [
+        2640,
+        390,
+        3
+      ],
+      "currentShape": [
+        2640,
+        390,
+        3
+      ],
+      "exactRgb": true,
+      "changedPixels": 0,
+      "maxRgb8Delta": 0
+    },
+    {
+      "file": "gaussian-reference-768x1024-chromium.png",
+      "priorSha256": "aa23dc9c12066befeb5d1ed41ac498e757b645352a1d5bfdb82de8a1fc675fd4",
+      "currentSha256": "aa23dc9c12066befeb5d1ed41ac498e757b645352a1d5bfdb82de8a1fc675fd4",
+      "priorShape": [
+        1547,
+        768,
+        3
+      ],
+      "currentShape": [
+        1547,
+        768,
+        3
+      ],
+      "exactRgb": true,
+      "changedPixels": 0,
+      "maxRgb8Delta": 0
+    },
+    {
+      "file": "hybrid-dissolve-1280x720-chromium.png",
+      "priorSha256": "afc18b226c4b2411ab3338f61576eb8e011d5a709bd71380a2daac85e3827518",
+      "currentSha256": "90e35988eeeb70efb431093a56b089c10e8d62da0940fc095d3be20cf712399a",
+      "priorShape": [
+        720,
+        1280,
+        3
+      ],
+      "currentShape": [
+        720,
+        1280,
+        3
+      ],
+      "exactRgb": false,
+      "changedPixels": 3,
+      "maxRgb8Delta": 1
+    },
+    {
+      "file": "hybrid-dissolve-1440x900-chromium.png",
+      "priorSha256": "659205cb5324dfc43266a5d17035ec6f67cc22e4e0c392d2145bb12ba566455b",
+      "currentSha256": "659205cb5324dfc43266a5d17035ec6f67cc22e4e0c392d2145bb12ba566455b",
+      "priorShape": [
+        900,
+        1440,
+        3
+      ],
+      "currentShape": [
+        900,
+        1440,
+        3
+      ],
+      "exactRgb": true,
+      "changedPixels": 0,
+      "maxRgb8Delta": 0
+    },
+    {
+      "file": "hybrid-dissolve-1920x1080-chromium.png",
+      "priorSha256": "67a893896b6749237e5193078d6518deb23d008f6e50749b7068c15e9935b5b3",
+      "currentSha256": "67a893896b6749237e5193078d6518deb23d008f6e50749b7068c15e9935b5b3",
+      "priorShape": [
+        1080,
+        1920,
+        3
+      ],
+      "currentShape": [
+        1080,
+        1920,
+        3
+      ],
+      "exactRgb": true,
+      "changedPixels": 0,
+      "maxRgb8Delta": 0
+    },
+    {
+      "file": "hybrid-dissolve-390x844-chromium.png",
+      "priorSha256": "22b5a5684bb1667bcb82d9dd53734769b02f08a291658caf1bae19d5cc71d976",
+      "currentSha256": "22b5a5684bb1667bcb82d9dd53734769b02f08a291658caf1bae19d5cc71d976",
+      "priorShape": [
+        844,
+        390,
+        3
+      ],
+      "currentShape": [
+        844,
+        390,
+        3
+      ],
+      "exactRgb": true,
+      "changedPixels": 0,
+      "maxRgb8Delta": 0
+    },
+    {
+      "file": "hybrid-dissolve-768x1024-chromium.png",
+      "priorSha256": "a837fda3e04a3143cc3596cd04bef6ea4fa4bdc539828d6874e02220e83381e9",
+      "currentSha256": "a837fda3e04a3143cc3596cd04bef6ea4fa4bdc539828d6874e02220e83381e9",
+      "priorShape": [
+        1024,
+        768,
+        3
+      ],
+      "currentShape": [
+        1024,
+        768,
+        3
+      ],
+      "exactRgb": true,
+      "changedPixels": 0,
+      "maxRgb8Delta": 0
+    },
+    {
+      "file": "hybrid-fallback-1280x720-chromium.png",
+      "priorSha256": "ab41522dffc55b49d7eb29eae08dad7fdda5e704929671e5ff8052438260bccc",
+      "currentSha256": "ab41522dffc55b49d7eb29eae08dad7fdda5e704929671e5ff8052438260bccc",
+      "priorShape": [
+        720,
+        1280,
+        3
+      ],
+      "currentShape": [
+        720,
+        1280,
+        3
+      ],
+      "exactRgb": true,
+      "changedPixels": 0,
+      "maxRgb8Delta": 0
+    },
+    {
+      "file": "hybrid-fallback-1440x900-chromium.png",
+      "priorSha256": "a7f2a725b433cceaa582917ac94007428892217514a6ae7d9dd071761dfa0f7b",
+      "currentSha256": "a7f2a725b433cceaa582917ac94007428892217514a6ae7d9dd071761dfa0f7b",
+      "priorShape": [
+        900,
+        1440,
+        3
+      ],
+      "currentShape": [
+        900,
+        1440,
+        3
+      ],
+      "exactRgb": true,
+      "changedPixels": 0,
+      "maxRgb8Delta": 0
+    },
+    {
+      "file": "hybrid-fallback-1920x1080-chromium.png",
+      "priorSha256": "e197e6106d137baf04ce88e32968d4d5cae7002f83664ad8cea84a9260190f55",
+      "currentSha256": "e197e6106d137baf04ce88e32968d4d5cae7002f83664ad8cea84a9260190f55",
+      "priorShape": [
+        1080,
+        1920,
+        3
+      ],
+      "currentShape": [
+        1080,
+        1920,
+        3
+      ],
+      "exactRgb": true,
+      "changedPixels": 0,
+      "maxRgb8Delta": 0
+    },
+    {
+      "file": "hybrid-fallback-390x844-chromium.png",
+      "priorSha256": "aa770a26c00d98012fca8f1592d485308100dd61c90826511a1b64e0ac01a2f7",
+      "currentSha256": "aa770a26c00d98012fca8f1592d485308100dd61c90826511a1b64e0ac01a2f7",
+      "priorShape": [
+        844,
+        390,
+        3
+      ],
+      "currentShape": [
+        844,
+        390,
+        3
+      ],
+      "exactRgb": true,
+      "changedPixels": 0,
+      "maxRgb8Delta": 0
+    },
+    {
+      "file": "hybrid-fallback-768x1024-chromium.png",
+      "priorSha256": "68af131d72f4b86ce173acc834caef8f3e4b44038e5461669ba2c225388595b7",
+      "currentSha256": "68af131d72f4b86ce173acc834caef8f3e4b44038e5461669ba2c225388595b7",
+      "priorShape": [
+        1024,
+        768,
+        3
+      ],
+      "currentShape": [
+        1024,
+        768,
+        3
+      ],
+      "exactRgb": true,
+      "changedPixels": 0,
+      "maxRgb8Delta": 0
+    },
+    {
+      "file": "hybrid-spatial-active-1280x720-chromium.png",
+      "priorSha256": "81d916d338417be816cd5de8fafb43ace4e0a207f4ca33fd6b3d42e9009f95e1",
+      "currentSha256": "81d916d338417be816cd5de8fafb43ace4e0a207f4ca33fd6b3d42e9009f95e1",
+      "priorShape": [
+        720,
+        1280,
+        3
+      ],
+      "currentShape": [
+        720,
+        1280,
+        3
+      ],
+      "exactRgb": true,
+      "changedPixels": 0,
+      "maxRgb8Delta": 0
+    },
+    {
+      "file": "hybrid-spatial-active-1440x900-chromium.png",
+      "priorSha256": "b79a66d94c979a7ce55f0335c029ddc49619c9ebfb3a8c8284bdf9aba772a282",
+      "currentSha256": "b79a66d94c979a7ce55f0335c029ddc49619c9ebfb3a8c8284bdf9aba772a282",
+      "priorShape": [
+        900,
+        1440,
+        3
+      ],
+      "currentShape": [
+        900,
+        1440,
+        3
+      ],
+      "exactRgb": true,
+      "changedPixels": 0,
+      "maxRgb8Delta": 0
+    },
+    {
+      "file": "hybrid-spatial-active-1920x1080-chromium.png",
+      "priorSha256": "5d56c1e9795978e6bbd7e609771dedb47dfbf5a3a91866d891e3482e10f8f897",
+      "currentSha256": "5d56c1e9795978e6bbd7e609771dedb47dfbf5a3a91866d891e3482e10f8f897",
+      "priorShape": [
+        1080,
+        1920,
+        3
+      ],
+      "currentShape": [
+        1080,
+        1920,
+        3
+      ],
+      "exactRgb": true,
+      "changedPixels": 0,
+      "maxRgb8Delta": 0
+    },
+    {
+      "file": "hybrid-spatial-active-390x844-chromium.png",
+      "priorSha256": "aa5a3642d2e171dfa95621f1d2e4ea967beb00db5c0673d39a03aa9609750987",
+      "currentSha256": "aa5a3642d2e171dfa95621f1d2e4ea967beb00db5c0673d39a03aa9609750987",
+      "priorShape": [
+        844,
+        390,
+        3
+      ],
+      "currentShape": [
+        844,
+        390,
+        3
+      ],
+      "exactRgb": true,
+      "changedPixels": 0,
+      "maxRgb8Delta": 0
+    },
+    {
+      "file": "hybrid-spatial-active-768x1024-chromium.png",
+      "priorSha256": "1729db78adc8308b2fd737432638dc7da871b8e3b8ff539a3d70d4922ed92e2d",
+      "currentSha256": "1729db78adc8308b2fd737432638dc7da871b8e3b8ff539a3d70d4922ed92e2d",
+      "priorShape": [
+        1024,
+        768,
+        3
+      ],
+      "currentShape": [
+        1024,
+        768,
+        3
+      ],
+      "exactRgb": true,
+      "changedPixels": 0,
+      "maxRgb8Delta": 0
+    },
+    {
+      "file": "landing-1280x720-chromium.png",
+      "priorSha256": "bfb86cdb9139b9193fdae53d298d7c74bbdd4dea3e5f0fc9ccd8f55c90cc6353",
+      "currentSha256": "bfb86cdb9139b9193fdae53d298d7c74bbdd4dea3e5f0fc9ccd8f55c90cc6353",
+      "priorShape": [
+        885,
+        1280,
+        3
+      ],
+      "currentShape": [
+        885,
+        1280,
+        3
+      ],
+      "exactRgb": true,
+      "changedPixels": 0,
+      "maxRgb8Delta": 0
+    },
+    {
+      "file": "landing-1440x900-chromium.png",
+      "priorSha256": "c73c34f22629c61c0bc2097ade210abe86707d6ec882e2629073447631b6b8c6",
+      "currentSha256": "c73c34f22629c61c0bc2097ade210abe86707d6ec882e2629073447631b6b8c6",
+      "priorShape": [
+        906,
+        1440,
+        3
+      ],
+      "currentShape": [
+        906,
+        1440,
+        3
+      ],
+      "exactRgb": true,
+      "changedPixels": 0,
+      "maxRgb8Delta": 0
+    },
+    {
+      "file": "landing-1920x1080-chromium.png",
+      "priorSha256": "0de21759d4c1ccf2d3200271106d7e02d0643ac373b32731af3ab6852040f542",
+      "currentSha256": "0de21759d4c1ccf2d3200271106d7e02d0643ac373b32731af3ab6852040f542",
+      "priorShape": [
+        1080,
+        1920,
+        3
+      ],
+      "currentShape": [
+        1080,
+        1920,
+        3
+      ],
+      "exactRgb": true,
+      "changedPixels": 0,
+      "maxRgb8Delta": 0
+    },
+    {
+      "file": "landing-390x844-chromium.png",
+      "priorSha256": "077f6fa63c5b3768303d45bb56bf78d839130c59fb842432c8e3902eed1abfd7",
+      "currentSha256": "077f6fa63c5b3768303d45bb56bf78d839130c59fb842432c8e3902eed1abfd7",
+      "priorShape": [
+        1382,
+        390,
+        3
+      ],
+      "currentShape": [
+        1382,
+        390,
+        3
+      ],
+      "exactRgb": true,
+      "changedPixels": 0,
+      "maxRgb8Delta": 0
+    },
+    {
+      "file": "landing-768x1024-chromium.png",
+      "priorSha256": "40844170bbc84342713874c01012f0b89f02edcb6ce2e0c47c10ce294b47d390",
+      "currentSha256": "40844170bbc84342713874c01012f0b89f02edcb6ce2e0c47c10ce294b47d390",
+      "priorShape": [
+        1624,
+        768,
+        3
+      ],
+      "currentShape": [
+        1624,
+        768,
+        3
+      ],
+      "exactRgb": true,
+      "changedPixels": 0,
+      "maxRgb8Delta": 0
+    },
+    {
+      "file": "media-fallback-1440x900-chromium.png",
+      "priorSha256": "c772669316070ebbd85e96a76174632aa237284b5f748af766a59c3e5e809e7e",
+      "currentSha256": "c772669316070ebbd85e96a76174632aa237284b5f748af766a59c3e5e809e7e",
+      "priorShape": [
+        900,
+        1440,
+        3
+      ],
+      "currentShape": [
+        900,
+        1440,
+        3
+      ],
+      "exactRgb": true,
+      "changedPixels": 0,
+      "maxRgb8Delta": 0
+    },
+    {
+      "file": "multiplane-active-1280x720-chromium.png",
+      "priorSha256": "f459bfd90a32fc695016fe2d7cc105bc8f25b04ccddc19ead201730b029932d9",
+      "currentSha256": "f459bfd90a32fc695016fe2d7cc105bc8f25b04ccddc19ead201730b029932d9",
+      "priorShape": [
+        1122,
+        1280,
+        3
+      ],
+      "currentShape": [
+        1122,
+        1280,
+        3
+      ],
+      "exactRgb": true,
+      "changedPixels": 0,
+      "maxRgb8Delta": 0
+    },
+    {
+      "file": "multiplane-active-1440x900-chromium.png",
+      "priorSha256": "d91d71b8b1af19426d60b120e54b0b0313ead429c3cf73fde0d71a8e90b70124",
+      "currentSha256": "d91d71b8b1af19426d60b120e54b0b0313ead429c3cf73fde0d71a8e90b70124",
+      "priorShape": [
+        1201,
+        1440,
+        3
+      ],
+      "currentShape": [
+        1201,
+        1440,
+        3
+      ],
+      "exactRgb": true,
+      "changedPixels": 0,
+      "maxRgb8Delta": 0
+    },
+    {
+      "file": "multiplane-active-1920x1080-chromium.png",
+      "priorSha256": "5563af1bcfb56da86d963c343487f524fc72af2712074d695b53479f34c1aff4",
+      "currentSha256": "5563af1bcfb56da86d963c343487f524fc72af2712074d695b53479f34c1aff4",
+      "priorShape": [
+        1257,
+        1920,
+        3
+      ],
+      "currentShape": [
+        1257,
+        1920,
+        3
+      ],
+      "exactRgb": true,
+      "changedPixels": 0,
+      "maxRgb8Delta": 0
+    },
+    {
+      "file": "multiplane-active-390x844-chromium.png",
+      "priorSha256": "552e0b5dc7cd8d4ee25975a91b975f277c2026bf0b5842824e59ad9b0763857b",
+      "currentSha256": "552e0b5dc7cd8d4ee25975a91b975f277c2026bf0b5842824e59ad9b0763857b",
+      "priorShape": [
+        2328,
+        390,
+        3
+      ],
+      "currentShape": [
+        2328,
+        390,
+        3
+      ],
+      "exactRgb": true,
+      "changedPixels": 0,
+      "maxRgb8Delta": 0
+    },
+    {
+      "file": "multiplane-active-768x1024-chromium.png",
+      "priorSha256": "e098c94978ed6ea68419a5632debe4c9de0899b97245a5db99cbedb807b72f95",
+      "currentSha256": "e098c94978ed6ea68419a5632debe4c9de0899b97245a5db99cbedb807b72f95",
+      "priorShape": [
+        1530,
+        768,
+        3
+      ],
+      "currentShape": [
+        1530,
+        768,
+        3
+      ],
+      "exactRgb": true,
+      "changedPixels": 0,
+      "maxRgb8Delta": 0
+    },
+    {
+      "file": "multiplane-fallback-1440x900-chromium.png",
+      "priorSha256": "b5fc8bb33616cbdf4db1674670ea5877faddbf0bf6334937777a8ddcbfb25635",
+      "currentSha256": "b5fc8bb33616cbdf4db1674670ea5877faddbf0bf6334937777a8ddcbfb25635",
+      "priorShape": [
+        1231,
+        1440,
+        3
+      ],
+      "currentShape": [
+        1231,
+        1440,
+        3
+      ],
+      "exactRgb": true,
+      "changedPixels": 0,
+      "maxRgb8Delta": 0
+    },
+    {
+      "file": "reader-1280x720-chromium.png",
+      "priorSha256": "e6ba1b7efbdfd4860df68a02a407fdd2b16ac9ac12f739607a258e4450673eb7",
+      "currentSha256": "e6ba1b7efbdfd4860df68a02a407fdd2b16ac9ac12f739607a258e4450673eb7",
+      "priorShape": [
+        720,
+        1280,
+        3
+      ],
+      "currentShape": [
+        720,
+        1280,
+        3
+      ],
+      "exactRgb": true,
+      "changedPixels": 0,
+      "maxRgb8Delta": 0
+    },
+    {
+      "file": "reader-1440x900-chromium.png",
+      "priorSha256": "a87859e5da7a484c01b53739d4d3c7ab998dc71f969a2abf64285b49dbd5e529",
+      "currentSha256": "a87859e5da7a484c01b53739d4d3c7ab998dc71f969a2abf64285b49dbd5e529",
+      "priorShape": [
+        900,
+        1440,
+        3
+      ],
+      "currentShape": [
+        900,
+        1440,
+        3
+      ],
+      "exactRgb": true,
+      "changedPixels": 0,
+      "maxRgb8Delta": 0
+    },
+    {
+      "file": "reader-1920x1080-chromium.png",
+      "priorSha256": "5c287645bedb9b28b055eacf9f6c498839f0b3d6257c832f7a2d8fc8dfd9beed",
+      "currentSha256": "5c287645bedb9b28b055eacf9f6c498839f0b3d6257c832f7a2d8fc8dfd9beed",
+      "priorShape": [
+        1080,
+        1920,
+        3
+      ],
+      "currentShape": [
+        1080,
+        1920,
+        3
+      ],
+      "exactRgb": true,
+      "changedPixels": 0,
+      "maxRgb8Delta": 0
+    },
+    {
+      "file": "reader-390x844-chromium.png",
+      "priorSha256": "330f6f335225ce8a0493459847742c93677624e3e09eba9ea5907688dfde825f",
+      "currentSha256": "330f6f335225ce8a0493459847742c93677624e3e09eba9ea5907688dfde825f",
+      "priorShape": [
+        844,
+        390,
+        3
+      ],
+      "currentShape": [
+        844,
+        390,
+        3
+      ],
+      "exactRgb": true,
+      "changedPixels": 0,
+      "maxRgb8Delta": 0
+    },
+    {
+      "file": "reader-768x1024-chromium.png",
+      "priorSha256": "502f5d734be001ed7d8a3ea4f75edd81cdbb308134b375108515210f45f67d1e",
+      "currentSha256": "502f5d734be001ed7d8a3ea4f75edd81cdbb308134b375108515210f45f67d1e",
+      "priorShape": [
+        1024,
+        768,
+        3
+      ],
+      "currentShape": [
+        1024,
+        768,
+        3
+      ],
+      "exactRgb": true,
+      "changedPixels": 0,
+      "maxRgb8Delta": 0
+    },
+    {
+      "file": "studio-edited-1280x720-chromium.png",
+      "priorSha256": "5d711bc4bcda42f0ae31e238cb4c064f166f5319dd4eb2171395a6d5a6547393",
+      "currentSha256": "719356fed7c41d5e0340600b53f785a0756c2f7ffa44deaeaadcae998ad04a30",
+      "priorShape": [
+        1103,
+        1280,
+        3
+      ],
+      "currentShape": [
+        1208,
+        1280,
+        3
+      ],
+      "exactRgb": false,
+      "changedPixels": null,
+      "maxRgb8Delta": null
+    },
+    {
+      "file": "studio-edited-1440x900-chromium.png",
+      "priorSha256": "b1c8ee868d112857e1bab00782dee00ae286568843fc43131fb85afffefd2bf2",
+      "currentSha256": "c76b12be8cde0ac3ab3e6720fc63f9327e3f5f9f8fed1793683f68041486dd0f",
+      "priorShape": [
+        1179,
+        1440,
+        3
+      ],
+      "currentShape": [
+        1285,
+        1440,
+        3
+      ],
+      "exactRgb": false,
+      "changedPixels": null,
+      "maxRgb8Delta": null
+    },
+    {
+      "file": "studio-edited-1920x1080-chromium.png",
+      "priorSha256": "7c1c06ff2abfa6d82b4ad45a2128ad576e493d7435aeed436046bb526b57e282",
+      "currentSha256": "033d301e754daa250c2bfcaddb05fcbdd7b61f55e0cd1352277c70efa47dc3b9",
+      "priorShape": [
+        1270,
+        1920,
+        3
+      ],
+      "currentShape": [
+        1376,
+        1920,
+        3
+      ],
+      "exactRgb": false,
+      "changedPixels": null,
+      "maxRgb8Delta": null
+    },
+    {
+      "file": "studio-edited-390x844-chromium.png",
+      "priorSha256": "5a918b3bb032ea4f2de9242b5bbf7d46a03efad1974a08ee20b84e9ef9a14bf5",
+      "currentSha256": "6bc9762a84fc48291749bf2f191aaeb0b72db7c341ee71552d5f542064238a8b",
+      "priorShape": [
+        3078,
+        390,
+        3
+      ],
+      "currentShape": [
+        3376,
+        390,
+        3
+      ],
+      "exactRgb": false,
+      "changedPixels": null,
+      "maxRgb8Delta": null
+    },
+    {
+      "file": "studio-edited-768x1024-chromium.png",
+      "priorSha256": "e88c846134f88ebdbc4ebc80553e5bcb595182cc16cb95e80e7f4e8304b877e7",
+      "currentSha256": "e25d4dbf137abe1ef3ef2c58ac12e7a318b652d5d57495f75dfa4f917950b8f9",
+      "priorShape": [
+        1941,
+        768,
+        3
+      ],
+      "currentShape": [
+        2422,
+        768,
+        3
+      ],
+      "exactRgb": false,
+      "changedPixels": null,
+      "maxRgb8Delta": null
+    },
+    {
+      "file": "studio-empty-1280x720-chromium.png",
+      "priorSha256": "800f4899621eb27c6097d1cd20d3039b8438cf3421c9484afb8e8f7610af0521",
+      "currentSha256": "2af962e42bb27ed73741c964710ca0f98c71f4d49354b8107bd3a6308970fd10",
+      "priorShape": [
+        838,
+        1280,
+        3
+      ],
+      "currentShape": [
+        819,
+        1280,
+        3
+      ],
+      "exactRgb": false,
+      "changedPixels": null,
+      "maxRgb8Delta": null
+    },
+    {
+      "file": "studio-empty-1440x900-chromium.png",
+      "priorSha256": "ced22f0131adf3451abf9da1bf252cddae7e14b7c9ca723e752038fb26471161",
+      "currentSha256": "9ed2cd348155c5ba29f9e1427e804e02f0db0d226094bcef5c5a9cb914452c20",
+      "priorShape": [
+        900,
+        1440,
+        3
+      ],
+      "currentShape": [
+        900,
+        1440,
+        3
+      ],
+      "exactRgb": false,
+      "changedPixels": 35464,
+      "maxRgb8Delta": 217
+    },
+    {
+      "file": "studio-empty-1920x1080-chromium.png",
+      "priorSha256": "64803540d1742281e06a3a26ad053bf1a5740e8dd75ade7307d73b6fd30e6250",
+      "currentSha256": "56007f36f6907c57a63ea1f8b3a8f80070b077e88b0f75d481718182160a06e1",
+      "priorShape": [
+        1080,
+        1920,
+        3
+      ],
+      "currentShape": [
+        1080,
+        1920,
+        3
+      ],
+      "exactRgb": false,
+      "changedPixels": 37999,
+      "maxRgb8Delta": 217
+    },
+    {
+      "file": "studio-empty-390x844-chromium.png",
+      "priorSha256": "5e4a9b61f6a6faca9944887d2546a732c070997661d14d6cf0ed640acf58affe",
+      "currentSha256": "1a3b34999d199c1d1ff64e9fc5f02d3ac40fddc5a265e10a5663ad6ca9fd802b",
+      "priorShape": [
+        1200,
+        390,
+        3
+      ],
+      "currentShape": [
+        1184,
+        390,
+        3
+      ],
+      "exactRgb": false,
+      "changedPixels": null,
+      "maxRgb8Delta": null
+    },
+    {
+      "file": "studio-empty-768x1024-chromium.png",
+      "priorSha256": "74d52771a038e134b369c91c7074c357c914c1bd2fabe89927412c82753ef7f3",
+      "currentSha256": "443d170b2731cf7b35ab7a7d4a0d13c68ec4602c7c625fba8226392b6d7bcd3f",
+      "priorShape": [
+        1024,
+        768,
+        3
+      ],
+      "currentShape": [
+        1024,
+        768,
+        3
+      ],
+      "exactRgb": false,
+      "changedPixels": 35562,
+      "maxRgb8Delta": 223
+    },
+    {
+      "file": "studio-scene-sound-1280x720-chromium.png",
+      "priorSha256": "aa1d7229752136f55adf5c2205d5fc3412b3cdfbe13c064acc70631ac49403ef",
+      "currentSha256": "4e479f84bdd056916c803b9027d1d39f64422301b10a8ce5c4c0d0e79b0237b2",
+      "priorShape": [
+        1304,
+        1280,
+        3
+      ],
+      "currentShape": [
+        1322,
+        1280,
+        3
+      ],
+      "exactRgb": false,
+      "changedPixels": null,
+      "maxRgb8Delta": null
+    },
+    {
+      "file": "studio-scene-sound-1440x900-chromium.png",
+      "priorSha256": "f3887f98183e16c2a4c4ee73da4236109dea240b4716840a0b3e75922bc165af",
+      "currentSha256": "4b59c17e2012e94c6675170802610c1d3c6bdf699aa522ca9387b588694cd4ba",
+      "priorShape": [
+        1380,
+        1440,
+        3
+      ],
+      "currentShape": [
+        1399,
+        1440,
+        3
+      ],
+      "exactRgb": false,
+      "changedPixels": null,
+      "maxRgb8Delta": null
+    },
+    {
+      "file": "studio-scene-sound-1920x1080-chromium.png",
+      "priorSha256": "9a0ed78a415664fcacc87fb54a8cbf4d40007371529a640739f4a10175bb411d",
+      "currentSha256": "768edfd67f9306c95dc4c194ac1713bb66f007bd31e32ab67d573ddb5a9ecde6",
+      "priorShape": [
+        1471,
+        1920,
+        3
+      ],
+      "currentShape": [
+        1490,
+        1920,
+        3
+      ],
+      "exactRgb": false,
+      "changedPixels": null,
+      "maxRgb8Delta": null
+    },
+    {
+      "file": "studio-scene-sound-390x844-chromium.png",
+      "priorSha256": "6e59bbd366ae37fc571decd7c9d8b21950bf8f2f5b93395fb6c0104752b2d565",
+      "currentSha256": "8ce8fde8b93280e02b77fcae7268e223bcdf929c9d8669b0a96053c79537acc0",
+      "priorShape": [
+        3960,
+        390,
+        3
+      ],
+      "currentShape": [
+        4161,
+        390,
+        3
+      ],
+      "exactRgb": false,
+      "changedPixels": null,
+      "maxRgb8Delta": null
+    },
+    {
+      "file": "studio-scene-sound-768x1024-chromium.png",
+      "priorSha256": "f2f4da8c560497b7321d13218b70df7b1108e2ded3a734fe6c1f8b0950118f81",
+      "currentSha256": "18537d8651a0a8cf3e731175d772404a4068e9ead056a24a04ce4e5a151c338a",
+      "priorShape": [
+        3036,
+        768,
+        3
+      ],
+      "currentShape": [
+        3023,
+        768,
+        3
+      ],
+      "exactRgb": false,
+      "changedPixels": null,
+      "maxRgb8Delta": null
+    },
+    {
+      "file": "studio-scene-sound-inspector-1440x900-chromium.png",
+      "priorSha256": "9239e9caf5bd196b73ed72a296a42b5b39c1e911f840a975781683f7e0310a34",
+      "currentSha256": "08e06a5cb1182ed9dec5dc71647db0f5b4c9cae0211841139c3d543ab4af00a4",
+      "priorShape": [
+        543,
+        334,
+        3
+      ],
+      "currentShape": [
+        543,
+        334,
+        3
+      ],
+      "exactRgb": false,
+      "changedPixels": 49790,
+      "maxRgb8Delta": 229
+    },
+    {
+      "file": "studio-spatial-active-1280x720-chromium.png",
+      "priorSha256": "0c9e87794b6c0acdd81ff16de9b4d3f4f783bc2aa7a2db99bf582720456988a9",
+      "currentSha256": "54c64a1ec8d7bb3de033094ec665853b80e1ccaf1b7354eeffd2614f410a627b",
+      "priorShape": [
+        1167,
+        1280,
+        3
+      ],
+      "currentShape": [
+        1261,
+        1280,
+        3
+      ],
+      "exactRgb": false,
+      "changedPixels": null,
+      "maxRgb8Delta": null
+    },
+    {
+      "file": "studio-spatial-active-1440x900-chromium.png",
+      "priorSha256": "a60e32e282daebab357440d59c08f4a82d681d49c46176ef3fd2604e13e0f6ef",
+      "currentSha256": "883441b96bd5d3db7de5ee608ad7048e4b82919e71a54278aa5e723740fd274b",
+      "priorShape": [
+        1243,
+        1440,
+        3
+      ],
+      "currentShape": [
+        1338,
+        1440,
+        3
+      ],
+      "exactRgb": false,
+      "changedPixels": null,
+      "maxRgb8Delta": null
+    },
+    {
+      "file": "studio-spatial-active-1920x1080-chromium.png",
+      "priorSha256": "7ad2f9f9fa349fb567739df7f2bb837f46d8a5668ec40f87cd6666eed396df17",
+      "currentSha256": "33999e1280a5162cd1fbc576aa9ef94325dac6c0eadd6d18ab524ff57edc88c0",
+      "priorShape": [
+        1334,
+        1920,
+        3
+      ],
+      "currentShape": [
+        1429,
+        1920,
+        3
+      ],
+      "exactRgb": false,
+      "changedPixels": null,
+      "maxRgb8Delta": null
+    },
+    {
+      "file": "studio-spatial-active-390x844-chromium.png",
+      "priorSha256": "2bc01ced8012df837afe39d98a119364379b75f2d548803deabb5f3bc52bfe6e",
+      "currentSha256": "0a582696cd73cc410a78fa77da760ac5fe746471fec6894d838a64b0523f99be",
+      "priorShape": [
+        3442,
+        390,
+        3
+      ],
+      "currentShape": [
+        3719,
+        390,
+        3
+      ],
+      "exactRgb": false,
+      "changedPixels": null,
+      "maxRgb8Delta": null
+    },
+    {
+      "file": "studio-spatial-active-768x1024-chromium.png",
+      "priorSha256": "b2227b5976c3beb8768f20ae3d13533c395ad6be781dddcfb0a5644e9a503584",
+      "currentSha256": "a6ec44fd339a2a333d16014cbe81db765701b5573a8ea04bc8cce2a460ee79ff",
+      "priorShape": [
+        2511,
+        768,
+        3
+      ],
+      "currentShape": [
+        2880,
+        768,
+        3
+      ],
+      "exactRgb": false,
+      "changedPixels": null,
+      "maxRgb8Delta": null
+    },
+    {
+      "file": "studio-spatial-inspector-1440x900-chromium.png",
+      "priorSha256": "f133efb0d9ef5f70943313d013988a93db025f6fd2c8a0adcf7ad54230d5b661",
+      "currentSha256": "82a73ff01d933ecf3c813e7a654b35acc7e80b917d6e88ebf094cb581f12fcda",
+      "priorShape": [
+        543,
+        334,
+        3
+      ],
+      "currentShape": [
+        543,
+        334,
+        3
+      ],
+      "exactRgb": false,
+      "changedPixels": 66178,
+      "maxRgb8Delta": 229
+    },
+    {
+      "file": "studio-spatial-static-1280x720-chromium.png",
+      "priorSha256": "333f84f7f2062153506da094f2b5e2a9f4de6516afdd02eb6de346fd6206b67f",
+      "currentSha256": "f841756f045d8a9685256cf104d61e84154a30b0922ff6849133fce828c39519",
+      "priorShape": [
+        1167,
+        1280,
+        3
+      ],
+      "currentShape": [
+        1261,
+        1280,
+        3
+      ],
+      "exactRgb": false,
+      "changedPixels": null,
+      "maxRgb8Delta": null
+    },
+    {
+      "file": "studio-spatial-static-1440x900-chromium.png",
+      "priorSha256": "262d888d5f4327a9d5b66e6cc3b77221fa4b744918140712cb4e23e228871d75",
+      "currentSha256": "b36b246eebd5304981b9ecc9151903bb82c2ae904f594086f053bdd1c7866eea",
+      "priorShape": [
+        1243,
+        1440,
+        3
+      ],
+      "currentShape": [
+        1338,
+        1440,
+        3
+      ],
+      "exactRgb": false,
+      "changedPixels": null,
+      "maxRgb8Delta": null
+    },
+    {
+      "file": "studio-spatial-static-1920x1080-chromium.png",
+      "priorSha256": "8a4541d764d50ef23f3f0c25d5b73cf6b71f260ebf2744daeeeb2e20b8cb90e8",
+      "currentSha256": "1db1314bdcbe48006d39c066e3405f160eaaa20410b9e262d53af330d6af1753",
+      "priorShape": [
+        1334,
+        1920,
+        3
+      ],
+      "currentShape": [
+        1429,
+        1920,
+        3
+      ],
+      "exactRgb": false,
+      "changedPixels": null,
+      "maxRgb8Delta": null
+    },
+    {
+      "file": "studio-spatial-static-390x844-chromium.png",
+      "priorSha256": "14c31e51c9b5138a2c0d10889dfc5a22a606fc25f30e523599c271f2a0d5ed37",
+      "currentSha256": "429fdf654df08744a20663601265e5928ee26e2f4e7ab1305e967559dc220da3",
+      "priorShape": [
+        3429,
+        390,
+        3
+      ],
+      "currentShape": [
+        3706,
+        390,
+        3
+      ],
+      "exactRgb": false,
+      "changedPixels": null,
+      "maxRgb8Delta": null
+    },
+    {
+      "file": "studio-spatial-static-768x1024-chromium.png",
+      "priorSha256": "21a6141a35674b9fc9299d9f9ca9beebf2b819dde5498def04691221b6cb348e",
+      "currentSha256": "0a60ea4da082060663794a9b38a17dd9491d0498871ce55cc2f28c5dd09f023a",
+      "priorShape": [
+        2511,
+        768,
+        3
+      ],
+      "currentShape": [
+        2880,
+        768,
+        3
+      ],
+      "exactRgb": false,
+      "changedPixels": null,
+      "maxRgb8Delta": null
+    },
+    {
+      "file": "video-active-1280x720-chromium.png",
+      "priorSha256": "2c66e08a0e6fdc217d84c561c3527abe38fa7375bcb62cdc9f3c08659457132d",
+      "currentSha256": "2c66e08a0e6fdc217d84c561c3527abe38fa7375bcb62cdc9f3c08659457132d",
+      "priorShape": [
+        1076,
+        1280,
+        3
+      ],
+      "currentShape": [
+        1076,
+        1280,
+        3
+      ],
+      "exactRgb": true,
+      "changedPixels": 0,
+      "maxRgb8Delta": 0
+    },
+    {
+      "file": "video-active-1440x900-chromium.png",
+      "priorSha256": "8df4db17d6f4a595b3f668870ad0dab6a6d3895bf3f6dd0a066e387d38dd0ca6",
+      "currentSha256": "8df4db17d6f4a595b3f668870ad0dab6a6d3895bf3f6dd0a066e387d38dd0ca6",
+      "priorShape": [
+        1123,
+        1440,
+        3
+      ],
+      "currentShape": [
+        1123,
+        1440,
+        3
+      ],
+      "exactRgb": true,
+      "changedPixels": 0,
+      "maxRgb8Delta": 0
+    },
+    {
+      "file": "video-active-1920x1080-chromium.png",
+      "priorSha256": "a3de47172b09a06749ba990b8c440466ac3f7db248d9538c67c397698ef191bd",
+      "currentSha256": "a3de47172b09a06749ba990b8c440466ac3f7db248d9538c67c397698ef191bd",
+      "priorShape": [
+        1178,
+        1920,
+        3
+      ],
+      "currentShape": [
+        1178,
+        1920,
+        3
+      ],
+      "exactRgb": true,
+      "changedPixels": 0,
+      "maxRgb8Delta": 0
+    },
+    {
+      "file": "video-active-390x844-chromium.png",
+      "priorSha256": "95cc4cbd2a97142c53786abc4d6f741ea9303cb7d233e737f768e8956f2a8928",
+      "currentSha256": "95cc4cbd2a97142c53786abc4d6f741ea9303cb7d233e737f768e8956f2a8928",
+      "priorShape": [
+        2546,
+        390,
+        3
+      ],
+      "currentShape": [
+        2546,
+        390,
+        3
+      ],
+      "exactRgb": true,
+      "changedPixels": 0,
+      "maxRgb8Delta": 0
+    },
+    {
+      "file": "video-active-768x1024-chromium.png",
+      "priorSha256": "a349e13294ffda093a5d91afb1fb0e5a40947b85600ace882d62a802551e90ec",
+      "currentSha256": "a349e13294ffda093a5d91afb1fb0e5a40947b85600ace882d62a802551e90ec",
+      "priorShape": [
+        1454,
+        768,
+        3
+      ],
+      "currentShape": [
+        1454,
+        768,
+        3
+      ],
+      "exactRgb": true,
+      "changedPixels": 0,
+      "maxRgb8Delta": 0
+    },
+    {
+      "file": "video-fallback-1440x900-chromium.png",
+      "priorSha256": "4a903340ed650b04e75518ed0e226b3c2c16d4c8c659a87907574a50911629a4",
+      "currentSha256": "4a903340ed650b04e75518ed0e226b3c2c16d4c8c659a87907574a50911629a4",
+      "priorShape": [
+        1100,
+        1440,
+        3
+      ],
+      "currentShape": [
+        1100,
+        1440,
+        3
+      ],
+      "exactRgb": true,
+      "changedPixels": 0,
+      "maxRgb8Delta": 0
+    },
+    {
+      "file": "video-inactive-1280x720-chromium.png",
+      "priorSha256": "2ff657ba8c15bd2b378e318e2ebf37a03bb03b7bbd012bc2317bd6a81b9a8caf",
+      "currentSha256": "2ff657ba8c15bd2b378e318e2ebf37a03bb03b7bbd012bc2317bd6a81b9a8caf",
+      "priorShape": [
+        1053,
+        1280,
+        3
+      ],
+      "currentShape": [
+        1053,
+        1280,
+        3
+      ],
+      "exactRgb": true,
+      "changedPixels": 0,
+      "maxRgb8Delta": 0
+    },
+    {
+      "file": "video-inactive-1440x900-chromium.png",
+      "priorSha256": "469077dab15e21727bea166fc2eaad6fc28e33272c3327d09629e8d7afc7a6cc",
+      "currentSha256": "469077dab15e21727bea166fc2eaad6fc28e33272c3327d09629e8d7afc7a6cc",
+      "priorShape": [
+        1100,
+        1440,
+        3
+      ],
+      "currentShape": [
+        1100,
+        1440,
+        3
+      ],
+      "exactRgb": true,
+      "changedPixels": 0,
+      "maxRgb8Delta": 0
+    },
+    {
+      "file": "video-inactive-1920x1080-chromium.png",
+      "priorSha256": "56d8f3252a9db1576e750fcc1fb3a73956352fae0ec4e93b88ed2dcbe10dce65",
+      "currentSha256": "56d8f3252a9db1576e750fcc1fb3a73956352fae0ec4e93b88ed2dcbe10dce65",
+      "priorShape": [
+        1155,
+        1920,
+        3
+      ],
+      "currentShape": [
+        1155,
+        1920,
+        3
+      ],
+      "exactRgb": true,
+      "changedPixels": 0,
+      "maxRgb8Delta": 0
+    },
+    {
+      "file": "video-inactive-390x844-chromium.png",
+      "priorSha256": "5cf6aa719fc6e5f7d9792b5a33e692a37663640b6a1f2da928ec6d176dc504b7",
+      "currentSha256": "5cf6aa719fc6e5f7d9792b5a33e692a37663640b6a1f2da928ec6d176dc504b7",
+      "priorShape": [
+        2552,
+        390,
+        3
+      ],
+      "currentShape": [
+        2552,
+        390,
+        3
+      ],
+      "exactRgb": true,
+      "changedPixels": 0,
+      "maxRgb8Delta": 0
+    },
+    {
+      "file": "video-inactive-768x1024-chromium.png",
+      "priorSha256": "c460eb38cf6f8681d8da33799013864ca280882da9186ed9826f82989d78c38e",
+      "currentSha256": "c460eb38cf6f8681d8da33799013864ca280882da9186ed9826f82989d78c38e",
+      "priorShape": [
+        1416,
+        768,
+        3
+      ],
+      "currentShape": [
+        1416,
+        768,
+        3
+      ],
+      "exactRgb": true,
+      "changedPixels": 0,
+      "maxRgb8Delta": 0
+    },
+    {
+      "file": "video-local-import-1440x900-chromium.png",
+      "priorSha256": "66f75fd570ffd86380ef83bd665a981227f80a17a02ef5b67f0de4f6593e078a",
+      "currentSha256": "66f75fd570ffd86380ef83bd665a981227f80a17a02ef5b67f0de4f6593e078a",
+      "priorShape": [
+        1189,
+        1440,
+        3
+      ],
+      "currentShape": [
+        1189,
+        1440,
+        3
+      ],
+      "exactRgb": true,
+      "changedPixels": 0,
+      "maxRgb8Delta": 0
+    }
+  ]
+}

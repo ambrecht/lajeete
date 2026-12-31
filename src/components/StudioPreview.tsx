@@ -7,9 +7,10 @@ import {imageTransform} from "../engine/camera";
 import {StudioRaster} from "./StudioRaster";
 import type {StudioProject,StudioSnapshot} from "../domain/studio";
 import {hasSceneSound,soundEvents,SceneSoundClock} from "../engine/studio-audio";
+import type {StudioTimelineBridge} from "../engine/studio-timeline-bridge";
 import styles from "./studio.module.css";
 const now=()=>performance.now()/1000;
-export function StudioPreview({project,metadata,media,spatialEnabled,onSpatialToggle}:{project:Project;metadata:StudioProject;media:StudioSnapshot["media"];spatialEnabled:boolean;onSpatialToggle:()=>void}){
+export function StudioPreview({project,metadata,media,spatialEnabled,onSpatialToggle,bridge}:{project:Project;metadata:StudioProject;media:StudioSnapshot["media"];spatialEnabled:boolean;onSpatialToggle:()=>void;bridge:StudioTimelineBridge}){
  const timeline=useMemo(()=>createTimeline(project),[project]),transport=useMemo(()=>new Transport(timeline.duration),[timeline]);
  const mixed=hasSceneSound(metadata),sound=useRef<SceneSoundClock|null>(null);
  const [soundCount,setSoundCount]=useState(0);
@@ -47,6 +48,8 @@ export function StudioPreview({project,metadata,media,spatialEnabled,onSpatialTo
   if(el){try{el.currentTime=Math.min(t,Number.isFinite(el.duration)?el.duration:t);}catch{}if(t>=el.duration&&clockAudio.current){el.pause();clockAudio.current=false;}}
   transport.seek(t,now());setTime(t);if(t>=timeline.duration){el?.pause();clockAudio.current=false;setPlaying(false);}
  },[timeline.duration,transport]);
+ useEffect(()=>bridge.connect(seek),[bridge,seek]);
+ useEffect(()=>{bridge.publish(time);},[bridge,time]);
  useEffect(()=>{
   if(!playing)return;let raf=0;
   const tick=()=>{const el=audio.current,timestamp=now();
