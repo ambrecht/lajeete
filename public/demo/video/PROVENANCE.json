@@ -38,8 +38,8 @@
   "outputs": [
     {
       "file": "ballroom-prepared-camera.mp4",
-      "sha256": "24fbc20c1f4e47d91604b53cd9b218fcebf1b2d033e45b533c60f007dcea3b43",
-      "bytes": 1323371,
+      "sha256": "71638d95705824d6f9479d90f92e91f12f56842a27fd741ffeb2a2dc0307d402",
+      "bytes": 1632642,
       "options": [
         "-c:v",
         "libx264",
@@ -51,6 +51,8 @@
         "yuv420p",
         "-g",
         "24",
+        "-bf",
+        "0",
         "-movflags",
         "+faststart"
       ]

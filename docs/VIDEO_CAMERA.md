@@ -8,7 +8,7 @@ Separate `/camera-lab/video` comparison; actual local native MP4/WebM video load
 
 | Asset | Codec | Bytes | SHA-256 |
 |---|---|---:|---|
-| `public/demo/video/ballroom-prepared-camera.mp4` | H264 yuv420p, no audio | 1,323,371 | `24fbc20c1f4e47d91604b53cd9b218fcebf1b2d033e45b533c60f007dcea3b43` |
+| `public/demo/video/ballroom-prepared-camera.mp4` | H264 yuv420p, no audio, no B frames | 1,632,642 | `71638d95705824d6f9479d90f92e91f12f56842a27fd741ffeb2a2dc0307d402` |
 | `public/demo/video/ballroom-prepared-camera.webm` | VP9 yuv420p, no audio | 882,964 | `8a8672ac7fbb1c41e858ac4aad26ba0969d295940a4cb860a9eee65a0acc3e18` |
 
 Exactly 7.00s both, actual ffprobe dimension/codec/duration checked; source script and output provenance `public/demo/video/PROVENANCE.json`. Native media re-encoding may yield version-specific byte differences if external tool versions differ; these exact committed outputs are immutable reference. Authored video sample source is same A crop rendered at discrete frame times, compressed video and live DOM image are not asserted pixel-identical across codecs or resolutions.
@@ -23,3 +23,7 @@ User chooses MP4/WebM by local file picker, max32 MiB before read, matching exte
 
 ## Actual initial local evidence
 Actual optimized Chromium native MP4 960×720/7s, seek1.750/5.250 distinguished pixels and identical repeated seek, actual reported presented mediaTime1.750, real playback currentTime, actual WebM if MP4 unavailable, both missing static fallback. Compatible synthetic local file metadata decoded, malformed signature and matching-header corrupt file rejected without replacing prior source; actual object URLs all revoked (including failed probe) and video src cleared on release. 90 actual PNGs all prior plus 5×E inactive/active, real fallback and same synthetic local import. Prior original Cinema desktop/mobile and hybrid active desktop exactly equal; prior Gaussian 10/11 full-frame exact, prior depth12/15 exact, others max1 RGB8 level on 2–34 pixels; hybrid mobile max1 on536 as previous. Detailed [pixel evidence](evidence/GENESIS35-prior-pixels.json).
+
+## Cross-engine encoding correction candidate
+
+Exact first remote gate [53042325543](https://github.com/ambrecht/lajeete/actions/runs/53042325543) passed 176/180. Chromium and Firefox actual MP4 and all earlier tests passed. WebKit MP4 four seeks returned a presented-frame mediaTime distance of 0.083 seconds despite native currentTime exact; WebM alternate passed. FFprobe of initial MP4 reported 2 B frames, matching the observed two-frame offset at 24fps. Hypothesis: decoder/container B-frame reordering causes the reported timestamp mismatch; no causality claimed until the corrected gate. Prepared MP4 re-encoded from the same original crop frames with H264 `-bf 0`; actual ffprobe confirms no B frames, 168 frames at 24fps, zero start time, 7.000000 s duration, no audio. Exact prior WebM retained byte-for-byte; source/photo/paths unchanged. No test threshold or pixel assertion altered. MP4 size increased by 309,271 bytes. Fresh full CI required.

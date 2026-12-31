@@ -16,7 +16,7 @@ def sample(t):
   if t<=b:
    p=(t-a)/(b-a);p=p*p*(3-2*p);return x+(y-x)*p
  return 0
-files=[('ballroom-prepared-camera.mp4',['-c:v','libx264','-preset','medium','-crf','20','-pix_fmt','yuv420p','-g','24','-movflags','+faststart']),('ballroom-prepared-camera.webm',['-c:v','libvpx-vp9','-b:v','0','-crf','31','-pix_fmt','yuv420p','-g','24','-row-mt','1','-deadline','good','-cpu-used','4'])]
+files=[('ballroom-prepared-camera.mp4',['-c:v','libx264','-preset','medium','-crf','20','-pix_fmt','yuv420p','-g','24','-bf','0','-movflags','+faststart']),('ballroom-prepared-camera.webm',['-c:v','libvpx-vp9','-b:v','0','-crf','31','-pix_fmt','yuv420p','-g','24','-row-mt','1','-deadline','good','-cpu-used','4'])]
 outputs=[]
 for name,options in files:
  out=dest/name
