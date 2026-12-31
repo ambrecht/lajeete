@@ -38,6 +38,15 @@ export async function verifyScheduledSound(snapshot:StudioSnapshot){
  const ids=new Set(snapshot.project.scenes.flatMap(s=>s.sound?[s.sound.assetId]:[]));if(snapshot.project.audio)ids.add(snapshot.project.audio.assetId);
  const context=new OfflineAudioContext(1,1,sampleRate);await decode(context,snapshot.project,snapshot.media,ids);
 }
+/** Firefox resolves resume only when the real audio graph starts. Keep a
+ * zero-valued graph source alive during explicit user activation, never audible.
+ * Device/autoplay failure must not freeze the film forever. */
+async function activateContext(ctx:AudioContext){
+ const unlock=ctx.createConstantSource();unlock.offset.value=0;unlock.connect(ctx.destination);unlock.start();
+ let timer:ReturnType<typeof setTimeout>|undefined;
+ try{await Promise.race([ctx.resume(),new Promise<never>((_,reject)=>{timer=setTimeout(()=>reject(Error("Audio output did not activate within 3 seconds.")),3000);})]);if(ctx.state!=="running")throw Error("Audio output is not running.");}
+ finally{if(timer!==undefined)clearTimeout(timer);try{unlock.stop();}catch{}unlock.disconnect();}
+}
 /** Local Web Audio clock and one-shot nodes. Stops/disconnects all old nodes on seek. */
 export class SceneSoundClock{
  private context:AudioContext|null=null;private buffers:Map<string,AudioBuffer>|null=null;private decoding:Promise<Map<string,AudioBuffer>>|null=null;private nodes:{source:AudioBufferSourceNode;gain:GainNode}[]=[];
@@ -50,7 +59,7 @@ export class SceneSoundClock{
   if(this.disposed)return false;
   const ctx=this.context??(this.context=new AudioContext({sampleRate}));
   // Called directly from explicit Play click, before asynchronous local decode.
-  await ctx.resume();if(!valid()||this.disposed)return false;
+  await activateContext(ctx);if(!valid()||this.disposed)return false;
   if(!this.buffers){const task=this.decoding??(this.decoding=decode(ctx,this.project,this.media,new Set(this.events.map(e=>e.assetId)),()=>this.disposed));try{const b=await task;if(this.disposed)return false;this.buffers=b;}finally{if(this.decoding===task)this.decoding=null;}}
   if(!valid()||this.disposed||ctx.state!=="running")return false;
   this.schedule(time);return true;

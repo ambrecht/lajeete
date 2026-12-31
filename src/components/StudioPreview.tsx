@@ -31,7 +31,7 @@ export function StudioPreview({project,metadata,media,spatialEnabled,onSpatialTo
   const position=transport.position(now());
   if(mixed){
    try{const c=sound.current??(sound.current=new SceneSoundClock(metadata,media,soundEvents(metadata,timeline)));const ok=await c.start(position,()=>token===generation.current);if(token!==generation.current)return;if(!ok)throw Error("Audio clock unavailable");setSoundCount(c.scheduled);}
-   catch{if(token!==generation.current)return;sound.current?.dispose();sound.current=null;setSoundCount(0);setNotice("Scene sound unavailable; silent preview remains available.");}
+   catch(error){if(token!==generation.current)return;sound.current?.dispose();sound.current=null;setSoundCount(0);setNotice("Scene sound unavailable; silent preview remains available. "+(error instanceof Error?error.message:"Audio output or decoder failed."));}
   }else if(el&&audioAsset){
    try{
     if(!Number.isFinite(el.duration)||position<el.duration-.01){el.currentTime=position;await el.play();if(token!==generation.current)return;clockAudio.current=true;transport.seek(el.currentTime,now());}
@@ -72,7 +72,7 @@ export function StudioPreview({project,metadata,media,spatialEnabled,onSpatialTo
   <div className={styles.transport}><button type="button" onClick={toggle} aria-label={playing||busy?"Pause Studio preview":"Play Studio preview"}>{playing||busy?"Ⅱ Pause":"▶ Play"}</button><button type="button" onClick={()=>seek(0)}>↺ Reset</button><span data-testid="studio-time">{time.toFixed(2)} / {timeline.duration.toFixed(2)} s</span><span>{frame.primary.scene.title}</span></div>
   <input type="range" min={0} max={timeline.duration} step=".01" value={time} onChange={e=>seek(Number(e.target.value))} aria-label="Studio preview timeline"/>
   {hasSpatial&&<div className={styles.transport}><button aria-pressed={spatialEnabled} onClick={onSpatialToggle}>{spatialEnabled?"Release spatial preview":"Activate spatial preview"}</button><span role="status" data-testid="studio-spatial-status">{spatialStatus||"Spatial scene not currently visible."}</span></div>}
-  {mixed&&<p role="status" data-testid="studio-scene-sound" data-scheduled={soundCount} data-clock={sound.current?.running?"audio":"silent"}>{sound.current?.running?`LOCAL AUDIO CLOCK / ${soundCount} scheduled clips`:"LOCAL SCENE SOUND / ready on Play"}</p>}
+  {mixed&&<p role="status" data-testid="studio-scene-sound" data-scheduled={soundCount} data-clock={sound.current?.running?"audio":"silent"}>{sound.current?.running?`LOCAL AUDIO CLOCK / ${soundCount} scheduled clips`:busy?"LOCAL SCENE SOUND / activating…":"LOCAL SCENE SOUND / ready on Play"}</p>}
   {notice&&<p role="status">{notice}</p>}
  </section>
 }

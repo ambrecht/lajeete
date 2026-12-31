@@ -20,6 +20,12 @@ jobs:
       - run: pnpm test
       - run: pnpm build
       - run: pnpm exec playwright install --with-deps chromium firefox webkit
+      - name: Observe Firefox native audio before CI output device
+        run: node tools/probe-firefox-audio.mjs
+      - name: Start isolated real CI virtual audio output
+        run: bash tools/start-ci-audio.sh
+      - name: Require actual Firefox native audio clock progression
+        run: node tools/probe-firefox-audio.mjs --require-running
       - run: pnpm test:e2e
         env:
           PM_ALL_BROWSERS: "1"
@@ -37,3 +43,6 @@ jobs:
             playwright-report/
             artifacts/design-review/screenshots/
             artifacts/offline/Photographia-Mortalis-Multiplane.html
+      - name: Stop isolated CI audio output
+        if: always() && env.PM_CI_AUDIO_SERVER != ''
+        run: pactl --server="$PM_CI_AUDIO_SERVER" exit
