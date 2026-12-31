@@ -100,12 +100,17 @@ test("missing image has visible safe fallback",async({page})=>{
 });
 
 test("missing audio retains silent playback and visible notice",async({page})=>{
-  await page.route("**/demo/audio/guide-track.mp3",r=>r.abort());
+  await page.route("**/demo/audio/noir-track.mp3",r=>r.abort());
   await page.goto("/cinema");
   await page.getByRole("button",{name:"Start film",exact:true}).click();
   await expect(page.getByRole("status").filter({hasText:"Sound unavailable"})).toBeVisible();
   await expect(page.locator("main")).toHaveAttribute("data-playing","true");
   await expect.poll(async()=>Number(await page.getByRole("slider").getAttribute("value"))).toBeGreaterThan(.1);
+  // Recover the independent original source while the fallback clock is playing.
+  await page.getByRole("combobox",{name:"Narration track"}).selectOption("guide-track");
+  await expect(page.locator("audio")).toHaveAttribute("src","/demo/audio/guide-track.mp3");
+  await expect.poll(()=>page.locator("audio").evaluate(a=>{const el=a as HTMLAudioElement;return el.readyState>=2&&!el.paused&&el.currentTime>.1;})).toBe(true);
+  await expect(page.locator("main")).toHaveAttribute("data-playing","true");
 });
 
 test("reduced motion disables the deterministic photo zoom",async({page})=>{
@@ -125,4 +130,79 @@ test("all bundled photographs decode",async({page})=>{
     const img=page.getByTestId("visual-layer").last().locator("img");
     await expect.poll(()=>img.evaluate(el=>(el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
   }
+});
+
+
+test("NOIR is default native 82-second source, GUIDE selection retains paused scene, time, mute and rate",async({page})=>{
+ await page.goto("/cinema");const audio=page.locator("audio"),select=page.getByRole("combobox",{name:"Narration track"});
+ await expect(select).toHaveValue("noir-track");
+ await expect(audio).toHaveAttribute("src","/demo/audio/noir-track.mp3");
+ await expect.poll(()=>audio.evaluate(a=>(a as HTMLAudioElement).readyState)).toBeGreaterThanOrEqual(2);
+ expect(await audio.evaluate(a=>(a as HTMLAudioElement).duration)).toBeCloseTo(82,0);
+ await seek(page,13.5);await expect(page.getByTestId("stage")).toHaveAttribute("data-scene","scene-03");
+ await page.getByRole("button",{name:"Mute sound"}).click();
+ await page.getByRole("combobox",{name:"Playback speed"}).selectOption("1.5");
+ await select.selectOption("guide-track");
+ await expect(audio).toHaveAttribute("src","/demo/audio/guide-track.mp3");
+ await expect.poll(()=>audio.evaluate(a=>{const el=a as HTMLAudioElement;return el.readyState>=2&&!el.seeking&&el.paused&&Math.abs(el.currentTime-13.5)<.05&&el.muted&&el.playbackRate===1.5&&Math.abs(el.volume-.85)<.01;})).toBe(true);
+ await expect(page.getByTestId("stage")).toHaveAttribute("data-scene","scene-03");
+ await expect(page.getByTestId("visual-layer").nth(1)).toHaveCSS("opacity","0.5");
+ await select.selectOption("noir-track");
+ await expect(audio).toHaveAttribute("src","/demo/audio/noir-track.mp3");
+ await expect.poll(()=>audio.evaluate(a=>{const el=a as HTMLAudioElement;return el.readyState>=2&&!el.seeking&&el.paused&&Math.abs(el.currentTime-13.5)<.05&&el.muted&&el.playbackRate===1.5&&Math.abs(el.volume-.85)<.01;})).toBe(true);
+ await expect(page.getByTestId("visual-layer").nth(1)).toHaveCSS("opacity","0.5");
+});
+
+test("native narration switches while actually playing, then pauses and seeks on new source",async({page})=>{
+ await page.goto("/cinema");const audio=page.locator("audio"),select=page.getByRole("combobox",{name:"Narration track"});
+ await seek(page,26);await page.getByRole("button",{name:"Play film"}).click();
+ await expect.poll(()=>audio.evaluate(a=>(a as HTMLAudioElement).currentTime)).toBeGreaterThan(26.1);
+ const before=await audio.evaluate(a=>(a as HTMLAudioElement).currentTime);
+ await select.selectOption("guide-track");
+ await expect(audio).toHaveAttribute("src","/demo/audio/guide-track.mp3");
+ await expect.poll(()=>audio.evaluate(a=>{const el=a as HTMLAudioElement;return !el.paused&&el.currentTime>=26;})).toBe(true);
+ await expect(page.locator("main")).toHaveAttribute("data-playing","true");
+ expect(await audio.evaluate(a=>(a as HTMLAudioElement).currentTime)).toBeGreaterThanOrEqual(before-.05);
+ expect(await audio.evaluate(a=>(a as HTMLAudioElement).currentTime)).toBeLessThan(before+1.5);
+ await page.getByRole("button",{name:"Pause film"}).click();await expect.poll(()=>audio.evaluate(a=>(a as HTMLAudioElement).paused)).toBe(true);
+ await seek(page,54);await expect(page.getByTestId("stage")).toHaveAttribute("data-scene","scene-09");
+ await expect.poll(()=>audio.evaluate(a=>(a as HTMLAudioElement).currentTime)).toBeCloseTo(54,1);
+});
+
+test("missing alternate GUIDE is isolated; paused selection remains paused and NOIR can recover same time",async({page})=>{
+ await page.route("**/demo/audio/guide-track.mp3",r=>r.abort());await page.goto("/cinema");
+ const audio=page.locator("audio"),select=page.getByRole("combobox",{name:"Narration track"});
+ await seek(page,33);await select.selectOption("guide-track");await expect(page.getByRole("status").filter({hasText:"Sound unavailable"})).toBeVisible();
+ await expect(page.locator("main")).toHaveAttribute("data-playing","false");await expect(page.getByTestId("stage")).toHaveAttribute("data-scene","scene-06");
+ await page.getByRole("button",{name:"Play film"}).click();await expect(page.locator("main")).toHaveAttribute("data-playing","true");
+ await expect.poll(async()=>Number(await page.getByRole("slider").getAttribute("value"))).toBeGreaterThan(33.1);
+ await page.getByRole("button",{name:"Pause film"}).click();
+ const saved=Number(await page.getByRole("slider").getAttribute("value"));
+ await select.selectOption("noir-track");
+ await expect.poll(()=>audio.evaluate(a=>{const el=a as HTMLAudioElement;return el.readyState>=2&&el.paused&&!el.seeking&&Math.abs(el.currentTime-33)<2;})).toBe(true);
+ expect(await audio.evaluate(a=>(a as HTMLAudioElement).currentTime)).toBeCloseTo(saved,1);
+});
+
+test("mobile narration selector remains reachable and no horizontal overflow in portrait and landscape",async({page})=>{
+ await page.setViewportSize({width:320,height:720});await page.goto("/cinema");
+ for(const size of [{width:320,height:720},{width:844,height:390}]){
+  await page.setViewportSize(size);await expect(page.getByRole("combobox",{name:"Narration track"})).toBeInViewport();await expect(page.getByRole("button",{name:"Fullscreen"})).toBeInViewport();
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(size.width);
+ }
+ await page.getByRole("combobox",{name:"Narration track"}).selectOption("guide-track");
+ await expect(page.locator("audio")).toHaveAttribute("data-track","guide-track");
+});
+
+test("rapid paused track replacement cancels stale load without unintended autoplay",async({page})=>{
+ let unblock!:()=>void;const blocked=new Promise<void>(r=>{unblock=r;});
+ await page.route("**/demo/audio/guide-track.mp3",async r=>{await blocked;await r.continue().catch(()=>{});});
+ await page.goto("/cinema");const audio=page.locator("audio"),select=page.getByRole("combobox",{name:"Narration track"});
+ await seek(page,47);
+ await select.selectOption("guide-track");await expect(audio).toHaveAttribute("data-track","guide-track");
+ await select.selectOption("noir-track");unblock();
+ await expect(audio).toHaveAttribute("src","/demo/audio/noir-track.mp3");
+ await expect.poll(()=>audio.evaluate(a=>{const el=a as HTMLAudioElement;return el.readyState>=2&&el.paused&&!el.seeking&&Math.abs(el.currentTime-47)<.05;})).toBe(true);
+ await expect(page.locator("main")).toHaveAttribute("data-playing","false");
+ await expect(page.getByRole("button",{name:"Play film"})).toBeVisible();
+ await expect(page.getByTestId("stage")).toHaveAttribute("data-scene","scene-08");
 });

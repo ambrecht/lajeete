@@ -11,3 +11,13 @@ GENESIS 3.2 authored raw depth, preview and mesh derive solely from prior owner-
 GENESIS 3.4 Spark 2.5.0 exact official MIT package, peer Three >=0.180 (existing0.188 pinned). Full installed Spark license notice `public/licenses/spark-MIT.txt`; source PLY derived only from existing approved generated ballroom, explicit authored geometric planes and source sample colors, detailed provenance and reproducible script. No model weights or new external media. User local compatible PLY import stays browser memory; user responsible for rights to imported file, no automatic publication.
 
 GENESIS 3.5 bundled silent original image-derived video encodings use only existing generated ballroom source and original authored crop path. No music, protected footage or generative-video provider. FFmpeg local tool only, binaries not distributed; codec/patent obligations evaluated for downstream distribution where applicable. User local video file stays memory and is muted in comparison, no automatic publication.
+
+NOIR is original synthetic stock-voice output from locally executed
+[Kokoro-82M v1.0](https://huggingface.co/hexgrad/Kokoro-82M) (`af_nicole`,
+Apache-2.0 weights/voices) and
+[kokoro-onnx 0.7.0](https://github.com/thewh1teagle/kokoro-onnx) (MIT wrapper).
+No model/voice weights or inference executable are redistributed here. No
+recorded reference voice or personal imitation, music/composition, actor
+sample, or ambience is in the NOIR track. Full exact cue, source and file
+provenance is in `public/demo/audio/noir-track.json`; the original GUIDE is
+retained byte-for-byte. The owner selected NOIR as the default soundtrack.
