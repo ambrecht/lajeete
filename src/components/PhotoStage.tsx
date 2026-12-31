@@ -1,4 +1,5 @@
 "use client";
+import { demoAssetUrl } from "./demo-asset-url";
 import {useEffect,useRef,useState} from "react";
 import type {Asset,Project} from "../domain/project";
 import {sceneCameraPose,type Presentation,type Layer} from "../engine/timeline";
@@ -13,7 +14,7 @@ function PhotoLayer({layer,asset,reducedMotion}:{layer:Layer;asset:Asset;reduced
   // SSR may initiate a failed image request before React hydration attaches onError.
   useEffect(()=>{const img=image.current;if(img?.complete&&img.naturalWidth===0)setFailed(true);},[asset.src]);
   return failed?<div className={styles.empty} role="status"><span>MEDIA UNAVAILABLE</span><p>{asset.alt??asset.label}</p></div>:
-    <img ref={image} className={styles.photograph} src={asset.src} alt={asset.alt??asset.label}
+    <img ref={image} className={styles.photograph} src={demoAssetUrl(asset.src)} alt={asset.alt??asset.label}
       onError={()=>setFailed(true)} style={{transform:imageTransform(sceneCameraPose(layer,reducedMotion))}} draggable={false}/>;
 }
 export function PhotoStage({project,frame,reducedMotion=false,spatialEnabled=false,onSpatialDisposed}:{project:Project;frame:Presentation;reducedMotion?:boolean;spatialEnabled?:boolean;onSpatialDisposed?:SpatialDisposeEvent}){

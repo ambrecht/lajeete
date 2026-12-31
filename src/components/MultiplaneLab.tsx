@@ -1,4 +1,5 @@
 "use client";
+import { demoAssetUrl } from "./demo-asset-url";
 import Link from "next/link";
 import {useCallback,useEffect,useRef,useState} from "react";
 import {multiplaneProgram,matchedReferenceScale,spatialAssets,spatialCalibration} from "../engine/spatial-demo";
@@ -64,7 +65,7 @@ export default function MultiplaneLab(){
         // Three is dynamically imported only for this explicitly activated experiment.
         const {MultiplaneRenderer}=await import("../renderers/multiplane");
         if(cancelled)return;
-        instance=new MultiplaneRenderer(element,message=>{if(!cancelled)fallback(message);});
+        instance=new MultiplaneRenderer(element,message=>{if(!cancelled)fallback(message);},{background:demoAssetUrl(spatialAssets.background),foreground:demoAssetUrl(spatialAssets.foreground)});
         await instance.load();
         if(cancelled){instance.dispose();return;}
         renderer.current=instance;
@@ -134,7 +135,7 @@ export default function MultiplaneLab(){
     </section>
     <section className={styles.comparison} aria-label="Multiplane comparison">
       <figure><figcaption>01 / MATCHED STATIC REFERENCE</figcaption><div className={styles.frame} data-testid="spatial-static">
-        {imageFailed?<p className={styles.empty}>Original photograph unavailable.</p>:<img ref={original} src={spatialAssets.original} alt={STATIC_ALT} style={{transform:`scale(${matchedReferenceScale})`}} onError={()=>setImageFailed(true)}/>}
+        {imageFailed?<p className={styles.empty}>Original photograph unavailable.</p>:<img ref={original} src={demoAssetUrl(spatialAssets.original)} alt={STATIC_ALT} style={{transform:`scale(${matchedReferenceScale})`}} onError={()=>setImageFailed(true)}/>}
       </div></figure>
       <figure><figcaption>02 / {displayState}</figcaption>
         <div ref={surface} className={styles.frame} data-testid="spatial-renderer" data-render-state={status}
@@ -144,7 +145,7 @@ export default function MultiplaneLab(){
           data-buffer-width={diagnostics?.bufferWidth??""}
           data-disposed-textures={disposal?.textures??""} data-disposed-geometries={disposal?.geometries??""}>
           {enabled&&<canvas key={generation} ref={canvas} aria-label="Rendered WebGL2 two-plane scene" className={status==="ready"?styles.visibleCanvas:styles.hiddenCanvas}/>}
-          {status!=="ready"&&(!imageFailed?<img src={spatialAssets.original} alt={STATIC_ALT} style={{transform:`scale(${matchedReferenceScale})`}}/>:<p className={styles.empty}>Original photograph unavailable.</p>)}
+          {status!=="ready"&&(!imageFailed?<img src={demoAssetUrl(spatialAssets.original)} alt={STATIC_ALT} style={{transform:`scale(${matchedReferenceScale})`}}/>:<p className={styles.empty}>Original photograph unavailable.</p>)}
           {status==="loading"&&<div className={styles.badge}>Preparing local layers…</div>}
           {status==="fallback"&&<div className={styles.badge}>Static fallback</div>}
         </div>
@@ -163,8 +164,8 @@ export default function MultiplaneLab(){
       {disposal&&status!=="ready"&&<p className={styles.warning} data-testid="disposal-summary">Released renderer: {disposal.geometries} geometries / {disposal.textures} textures retained in renderer accounting.</p>}
     </section>
     <section className={styles.notes}>
-      <article><span>01 / FOREGROUND</span><h2>Manually traced chair.</h2><p>The source photograph is original AI-generated material. Alpha mask is manually authored, not neural segmentation.</p><img src={spatialAssets.foreground} alt="Prepared transparent chair cutout"/></article>
-      <article><span>02 / BACKGROUND</span><h2>Prepared synthetic fill.</h2><p>Occluded pixels use a deterministic local interpolation with reflected border padding. Missing detail and fixed shadows constrain the valid camera excursion.</p><img src={spatialAssets.background} alt="Prepared padded background with synthetic fill"/></article>
+      <article><span>01 / FOREGROUND</span><h2>Manually traced chair.</h2><p>The source photograph is original AI-generated material. Alpha mask is manually authored, not neural segmentation.</p><img src={demoAssetUrl(spatialAssets.foreground)} alt="Prepared transparent chair cutout"/></article>
+      <article><span>02 / BACKGROUND</span><h2>Prepared synthetic fill.</h2><p>Occluded pixels use a deterministic local interpolation with reflected border padding. Missing detail and fixed shadows constrain the valid camera excursion.</p><img src={demoAssetUrl(spatialAssets.background)} alt="Prepared padded background with synthetic fill"/></article>
       <article><span>03 / CAPABILITIES</span><h2>A small true parallax step.</h2><p>Two independent textured planes at authored relative depths; a Three perspective camera samples pure world keyframes. This is not a depth map, mesh, Gaussian splat, depth-of-field simulation or arbitrary orbit.</p><p className={styles.caption}>No model calls · no paid provider · GPU feature probe · static fallback · manual release.</p></article>
     </section>
   </main>;

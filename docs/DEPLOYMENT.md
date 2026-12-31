@@ -7,3 +7,47 @@ CI workflow is prepared for the owner-approved public repository, not a claim th
 Owner-approved source repository: https://github.com/ambrecht/lajeete (public source only, no private assets or keys). Production/hosting publication is separate. All Vercel deployments require the coordinating owner's verified project and configuration.
 
 GENESIS 3 offline artifact: `pnpm offline:spatial` produces `artifacts/offline/Photographia-Mortalis-Multiplane.html`, a single local HTML containing actual bundled WebGL2 renderer, approved original synthetic imagery/layers and dependency notices. `pnpm verify:offline` checks disconnected file://. Hosting quota/limitations never justify bypassing limits or paying for an upgrade without owner authorization. Stable prior hosted version remains frozen until the coordinating root can verify exact intended preview.
+
+## GitHub Pages — static release alternative
+
+The public GitHub repository can serve this client-only build for visitors without
+sign-in or a Vercel deployment. Pages must first be enabled by the repository
+owner: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+See [GitHub's Pages publishing-source documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
+If the `github-pages` environment has a deployment branch restriction, permit
+only the intended release branch `genesis/github-pages-01` (do not open it to
+arbitrary branches). No external API keys, paid service or server is configured.
+
+The dedicated workflow `.github/workflows/pages.yml` builds an immutable static
+artifact and runs mounted-route browser tests **before** its deployment job.
+It is intentionally limited to the separate Pages release branch; regular
+branches and main are unchanged. Expected project URL after successful Pages
+deployment: `https://ambrecht.github.io/lajeete/`. Verify the deployment status
+and the actual public URL before calling it live. GitHub Pages visibility
+follows the public publishing setting; this repository contains explicitly
+approved original/generated media only.
+
+Next.js export mode is opt-in:
+
+```bash
+pnpm install --frozen-lockfile
+PM_STATIC_PAGES=1 pnpm build
+pnpm exec playwright install chromium
+pnpm exec playwright test -c playwright.pages.config.ts
+```
+
+This emits `out/` with relative mount `/lajeete` and route directories containing
+`index.html`. The test-only static server serves exclusively that base path and
+rejects root-relative dependencies. Next.js Link handles the route prefix;
+`demoAssetUrl` adds it at browser-facing photo/audio/layer request boundaries,
+leaving validated canonical project asset identifiers and geometry unchanged.
+Without PM_STATIC_PAGES=1, `pnpm build` and `pnpm start` retain the regular root
+deployment mode for Vercel/local use. Never deploy from a failed build or
+reuse an artifact belonging to a different source tree.
+
+Release candidate verification (31 December 2026): frozen install, strict
+typecheck, 63 unit tests, optimized static export, 5 mounted Chromium browser
+checks (including all still images, actual MP3 play/seek, actual WebGL2 prepared
+assets, missing-media and nested-route fallbacks), then ordinary root optimized
+build and all 33 existing Chromium tests passed. No claim of live Pages hosting
+until the deploy job and anonymous public URL are independently verified.

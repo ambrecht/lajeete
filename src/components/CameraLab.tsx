@@ -1,4 +1,5 @@
 "use client";
+import { demoAssetUrl } from "./demo-asset-url";
 import Link from "next/link";
 import {useCallback,useEffect,useMemo,useRef,useState} from "react";
 import type {Easing,ImagePose} from "../domain/camera";
@@ -6,7 +7,7 @@ import {constrainImagePose,createImagePreset,imagePresets,imageProgramFromPoses,
 import {Transport} from "../engine/transport";
 import styles from "./camera-lab.module.css";
 
-const photo="/demo/images/03-ballroom.jpg";
+const photo=demoAssetUrl("/demo/images/03-ballroom.jpg");
 const assetAlt="Original synthetic monochrome photograph of an empty ballroom";
 const now=()=>performance.now()/1000;
 const easings:{id:Easing;label:string}[]=[{id:"linear",label:"Linear"},{id:"smooth",label:"Smoothstep"},{id:"ease-in",label:"Ease in"},{id:"ease-out",label:"Ease out"},{id:"hold",label:"Hold until cut"}];

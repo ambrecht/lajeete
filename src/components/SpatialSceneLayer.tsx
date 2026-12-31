@@ -1,4 +1,5 @@
 "use client";
+import { demoAssetUrl } from "./demo-asset-url";
 import {useEffect,useRef,useState} from "react";
 import type {WorldCamera} from "../domain/camera";
 import type {Asset} from "../domain/project";
@@ -63,7 +64,7 @@ export function SpatialSceneLayer({sceneId,fallback,background,foreground,camera
       try{
         const {MultiplaneRenderer}=await import("../renderers/multiplane");
         if(cancelled)return;
-        instance=new MultiplaneRenderer(element,fail,{background:background.src,foreground:foreground.src},camera);
+        instance=new MultiplaneRenderer(element,fail,{background:demoAssetUrl(background.src),foreground:demoAssetUrl(foreground.src)},camera);
         await instance.load();
         if(cancelled||released){release();return;}
         renderer.current=instance;
@@ -90,7 +91,7 @@ export function SpatialSceneLayer({sceneId,fallback,background,foreground,camera
     data-geometries={actual?diagnostics?.geometries:""} data-draw-calls={actual?diagnostics?.drawCalls:""}>
     {enabled&&<canvas ref={canvas} className={actual?styles.active:styles.inactive} aria-label="Actual WebGL2 prepared two-plane scene"/>}
     {!actual&&(imageFailed?<div className={styles.empty} role="status">MEDIA UNAVAILABLE · original photograph missing</div>:
-      <img ref={image} className={styles.photo} src={fallback.src} alt={fallback.alt??fallback.label} style={{transform:`scale(${matchedReferenceScale})`}} onError={()=>setImageFailed(true)} draggable={false}/>)}
+      <img ref={image} className={styles.photo} src={demoAssetUrl(fallback.src)} alt={fallback.alt??fallback.label} style={{transform:`scale(${matchedReferenceScale})`}} onError={()=>setImageFailed(true)} draggable={false}/>)}
     <div className={styles.badge} role="status">
       {actual?"WEBGL2 / TWO PREPARED PLANES":renderState==="loading"?"STATIC FALLBACK · loading prepared planes":renderState==="disabled"?"STATIC FALLBACK · spatial off":`STATIC FALLBACK · ${reason}`}
     </div>

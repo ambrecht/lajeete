@@ -1,0 +1,12 @@
+import {defineConfig,devices} from "@playwright/test";
+const executablePath=process.env.PM_CHROMIUM_PATH||undefined;
+export default defineConfig({
+  testDir:"./tests",
+  testMatch:"**/pages-static.spec.ts",
+  timeout:30000,
+  retries:0,
+  workers:2,
+  use:{baseURL:"http://127.0.0.1:3093",trace:"retain-on-failure",screenshot:"only-on-failure"},
+  projects:[{name:"chromium",use:{...devices["Desktop Chrome"],launchOptions:{...(executablePath?{executablePath}:{}),args:["--use-gl=angle","--use-angle=swiftshader","--enable-unsafe-swiftshader",...(executablePath?["--no-sandbox"]:[])]}}}],
+  webServer:{command:"node tools/serve-pages-export.mjs",url:"http://127.0.0.1:3093/lajeete/",timeout:15000,reuseExistingServer:false}
+});

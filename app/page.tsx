@@ -1,3 +1,4 @@
+import { demoAssetUrl } from "../src/components/demo-asset-url";
 import Link from "next/link";
 import styles from "./page.module.css";
 
@@ -14,7 +15,7 @@ export default function Home(){
         <p className={styles.note}>Original synthetic imagery · provisional synthetic voice and sound · 82 seconds</p>
       </div>
       <Link className={styles.poster} href="/cinema" aria-label="Watch The House of Memory">
-        <img src="/demo/images/03-ballroom.jpg" alt="Original generated still, abandoned ballroom"/>
+        <img src={demoAssetUrl("/demo/images/03-ballroom.jpg")} alt="Original generated still, abandoned ballroom"/>
         <div className={styles.posterCaption}><span>FILM 001</span><strong>The House of Memory</strong><span>4:3 / B&amp;W</span></div>
       </Link>
     </div>

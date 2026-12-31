@@ -1,4 +1,5 @@
 "use client";
+import { demoAssetUrl } from "./demo-asset-url";
 import Link from "next/link";
 import {useCallback,useEffect,useMemo,useRef,useState} from "react";
 import type {Project} from "../domain/project";
@@ -47,7 +48,7 @@ export default function Cinema({project}:{project:Project}){
     const next=timeline.clips[frame.primary.index+1]?.scene;
     if(next?.type==="photograph"){
       const src=project.assets.find(a=>a.id===next.assetId)?.src;
-      if(src){const img=new Image();img.src=src;}
+      if(src){const img=new Image();img.src=demoAssetUrl(src);}
     }
   },[frame.primary.index,project,timeline]);
 
@@ -172,7 +173,7 @@ export default function Cinema({project}:{project:Project}){
       {captions&&frame.primary.scene.caption&&<div className={styles.caption} data-testid="caption">{frame.primary.scene.caption}</div>}
       {time>=timeline.duration&&<div className={styles.endTitle}>{hybrid?project.title.toUpperCase():"THE HOUSE OF MEMORY"} <button onClick={()=>void start()}>Watch again ↻</button></div>}
     </section>
-    {audioAsset&&<audio ref={audio} src={audioAsset.src} preload="auto" muted={muted} aria-label="Original provisional voice and sound track"/>}
+    {audioAsset&&<audio ref={audio} src={demoAssetUrl(audioAsset.src)} preload="auto" muted={muted} aria-label="Original provisional voice and sound track"/>}
     <footer className={styles.controls}>
       <input className={styles.scrubber} type="range" min="0" max={timeline.duration} step=".01" value={time} onChange={e=>seek(Number(e.target.value))} aria-label="Seek film timeline"/>
       <div className={styles.controlRow}>
