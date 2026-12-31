@@ -69,8 +69,13 @@ test("quality reduces drawing raster only and reference restoration is pixel-ide
   await page.setViewportSize({width:1440,height:900});await page.goto("/camera-lab/depth-projection");if(!await activate(page,browserName))return;
   await seek(page,1.75);await expect(depth(page)).toHaveAttribute("data-rendered-time","1.750");const a=await depth(page).locator("canvas").screenshot();
   const width=Number(await depth(page).getAttribute("data-buffer-width")),height=Number(await depth(page).getAttribute("data-buffer-height"));
+  // Playwright's Desktop Safari uses DPR 2, unlike Chrome's DPR 1.
+  // Both independent budgets are applied to CSS pixels, not one to the other.
+  const css=await depth(page).evaluate(el=>{const r=el.getBoundingClientRect();return {width:Math.round(r.width),height:Math.round(r.height),dpr:window.devicePixelRatio};});
+  const referenceRatio=Math.max(1,Math.min(1.5,css.dpr));
+  expect(width).toBe(Math.floor(css.width*referenceRatio));expect(height).toBe(Math.floor(css.height*referenceRatio));
   await page.getByRole("combobox",{name:"Spatial preview quality"}).selectOption("economy");
-  await expect(depth(page)).toHaveAttribute("data-buffer-width",String(Math.floor(width/2)));await expect(depth(page)).toHaveAttribute("data-buffer-height",String(Math.floor(height/2)));
+  await expect(depth(page)).toHaveAttribute("data-buffer-width",String(Math.floor(css.width*.5)));await expect(depth(page)).toHaveAttribute("data-buffer-height",String(Math.floor(css.height*.5)));
   await expect(depth(page)).toHaveAttribute("data-buffer-allocations","2");await expect(depth(page)).toHaveAttribute("data-vertices","43200");await expect(depth(page)).toHaveAttribute("data-triangles","84728");await expect(depth(page)).toHaveAttribute("data-camera-x","-0.120");
   expect((await depth(page).locator("canvas").screenshot()).equals(a)).toBe(false);
   await page.getByRole("combobox",{name:"Spatial preview quality"}).selectOption("reference");await expect(depth(page)).toHaveAttribute("data-buffer-width",String(width));await expect(depth(page)).toHaveAttribute("data-buffer-allocations","3");
