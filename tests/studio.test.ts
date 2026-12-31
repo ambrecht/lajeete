@@ -2,6 +2,7 @@ import {describe,expect,it} from "vitest";
 import {readFileSync} from "node:fs";
 import {studioProjectSchema,createStudioScene,emptyStudio,normalizeStudioCuts,resizeStudioScene,studioPlaybackProject,type StudioAsset,type StudioSnapshot} from "../src/domain/studio";
 import {sha256Blob,verifyStudioSnapshot,detectStudioMime,inspectPhotoDimensions} from "../src/engine/studio-media";
+import {encodeStudioRecord,decodeStudioRecord} from "../src/engine/studio-storage";
 import {exportStudioZip,importStudioZip,decodeStoredZip,encodeStoredZip,crc32} from "../src/engine/studio-zip";
 import {createTimeline,frameAt,sceneCameraPose} from "../src/engine/timeline";
 async function fixture():Promise<StudioSnapshot>{
@@ -20,6 +21,14 @@ describe("Studio local first immutable media and portable stored ZIP",()=>{
   const reopened=await importStudioZip(zip);expect(reopened.project).toEqual(s.project);
   for(const entry of s.media){const actual=reopened.media.find(e=>e.assetId===entry.assetId)!;expect(await sha256Blob(actual.blob)).toBe(await sha256Blob(entry.blob));expect(actual.blob.type).toBe(entry.blob.type);}
   expect(await sha256Blob(await exportStudioZip(reopened))).toBe(await sha256Blob(zip));
+ });
+ it("v2 byte record exact original buffers and legacy v1 Blob read without mutation",async()=>{
+  const s=await fixture(),legacy={schemaVersion:1,revision:3,snapshot:s} as const,loaded=await decodeStudioRecord(legacy);
+  expect(legacy.schemaVersion).toBe(1);expect(loaded.revision).toBe(3);expect(loaded.snapshot.project).toEqual(s.project);
+  const bytes=await encodeStudioRecord(loaded.snapshot,4);expect(bytes.schemaVersion).toBe(2);expect(bytes.media.every(e=>e.bytes instanceof ArrayBuffer)).toBe(true);
+  const restored=await decodeStudioRecord(bytes);expect(restored.snapshot.project).toEqual(s.project);
+  for(const entry of s.media)expect(await sha256Blob(restored.snapshot.media.find(e=>e.assetId===entry.assetId)!.blob)).toBe(await sha256Blob(entry.blob));
+  const corrupted=structuredClone(bytes);new Uint8Array(corrupted.media[0].bytes)[100]^=1;await expect(decodeStudioRecord(corrupted)).rejects.toThrow();
  });
  it("preflights original photo dimensions and rejects huge declarations before browser decode",()=>{
   const jpeg=Uint8Array.from(readFileSync("public/demo/images/03-ballroom.jpg"));expect(inspectPhotoDimensions(jpeg,"image/jpeg")).toEqual({width:960,height:720});

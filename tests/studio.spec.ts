@@ -29,8 +29,12 @@ async function captureStage(page:Page){
 async function readSaved(page:Page){return page.evaluate(async()=>{
  const db=await new Promise<IDBDatabase>((resolve,reject)=>{const q=indexedDB.open("photographia-mortalis-studio-local-v1",1);q.onsuccess=()=>resolve(q.result);q.onerror=()=>reject(q.error);});
  try{const row=await new Promise<any>((resolve,reject)=>{const q=db.transaction("active-project","readonly").objectStore("active-project").get("current");q.onsuccess=()=>resolve(q.result??null);q.onerror=()=>reject(q.error);});if(!row)return null;
- const media=await Promise.all(row.snapshot.media.map(async(e:{assetId:string;blob:Blob})=>({id:e.assetId,bytes:e.blob.size,mime:e.blob.type,sha256:Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",await e.blob.arrayBuffer())),b=>b.toString(16).padStart(2,"0")).join("")})));
- return {project:row.snapshot.project,media,revision:row.revision};
+ const entries=row.schemaVersion===2?row.media:row.snapshot.media;
+ const media=await Promise.all(entries.map(async(e:{assetId:string;blob?:Blob;mime?:string;bytes?:ArrayBuffer})=>{
+  const bytes=e.bytes??await e.blob!.arrayBuffer(),mime=e.mime??e.blob!.type;
+  return {id:e.assetId,bytes:bytes.byteLength,mime,sha256:Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",bytes)),b=>b.toString(16).padStart(2,"0")).join("")};
+ }));
+ return {project:row.schemaVersion===2?row.project:row.snapshot.project,media,revision:row.revision,schemaVersion:row.schemaVersion};
  }finally{db.close();}
 });}
 async function save(page:Page){await page.getByRole("button",{name:"Save project"}).click();await expect(page.getByRole("status").filter({hasText:"Saved locally: original media"})).toBeVisible({timeout:20000});await expect(page.getByTestId("studio-save-state")).toHaveAttribute("data-dirty","false");}
@@ -52,8 +56,11 @@ test("complete author workflow: originals, reorder, duplicate, delete, camera, c
  await page.getByRole("button",{name:"Play Studio preview"}).click();await expect.poll(async()=>Number(await page.getByTestId("studio-stage").getAttribute("data-time")),{timeout:10000}).toBeGreaterThan(.3);
  await expect.poll(()=>page.getByTestId("studio-audio").evaluate(el=>(el as HTMLAudioElement).paused)).toBe(false);await page.getByRole("button",{name:"Pause Studio preview"}).click();await expect.poll(()=>page.getByTestId("studio-audio").evaluate(el=>(el as HTMLAudioElement).paused)).toBe(true);
  await seek(page,4.6);await expect(page.getByTestId("studio-stage")).toHaveAttribute("data-layer-count","2");expect(Number(await page.getByTestId("studio-preview-layer").last().getAttribute("data-opacity"))).toBeCloseTo(.5,2);
- const raster=async(p:Page)=>p.getByTestId("studio-raster").evaluate(el=>(el as HTMLCanvasElement).toDataURL("image/png"));const pixels=await raster(page);const displayPixels=async(p:Page)=>p.getByTestId("studio-display").evaluate(el=>(el as HTMLCanvasElement).toDataURL("image/png"));const screenRaster=await displayPixels(page);const shot=await captureStage(page);const snapDom=()=>page.getByTestId("studio-stage").evaluate(el=>({html:el.innerHTML,bounds:el.getBoundingClientRect().toJSON()}));const firstDom=await snapDom();await seek(page,9.5);await expect(page.getByTestId("studio-stage")).toHaveAttribute("data-layer-count","1");expect((await captureStage(page)).equals(shot)).toBe(false);await seek(page,4.6);expect(await raster(page)).toBe(pixels);expect(await displayPixels(page)).toBe(screenRaster);const again=await captureStage(page);if(!again.equals(shot)){writeFileSync("artifacts/studio-repeat-first.png",shot);writeFileSync("artifacts/studio-repeat-second.png",again);writeFileSync("artifacts/studio-repeat-dom.json",JSON.stringify({first: firstDom,second:await snapDom()},null,2));}expect(again.equals(shot)).toBe(true);
- await save(page);const saved=await readSaved(page);if(!saved)throw Error("Expected committed local project");expect(saved.revision).toBe(1);expect(saved.project.title).toBe("Memory of a room");expect(saved.project.scenes.map((s:any)=>s.title)).toEqual(["The ballroom","Echo","Station.jpg"]);expect(saved.project.scenes[0].duration).toBe(5);expect(saved.project.scenes[0].transition).toEqual({type:"dissolve",duration:.8});expect(saved.project.scenes[0].camera.keyframes[1].pose.scale).toBeCloseTo(1.18,3);
+ const exactRgba=(p:Page,id:string)=>p.getByTestId(id).evaluate(async el=>{
+  const c=el as HTMLCanvasElement,g=c.getContext("2d")!,bytes=Uint8Array.from(g.getImageData(0,0,c.width,c.height).data),hash=await crypto.subtle.digest("SHA-256",bytes);
+  return c.width+"x"+c.height+":"+Array.from(new Uint8Array(hash),b=>b.toString(16).padStart(2,"0")).join("");
+ });const raster=(p:Page)=>exactRgba(p,"studio-raster"),pixels=await raster(page),displayPixels=(p:Page)=>exactRgba(p,"studio-display");const screenRaster=await displayPixels(page);const shot=await captureStage(page);const snapDom=()=>page.getByTestId("studio-stage").evaluate(el=>({html:el.innerHTML,bounds:el.getBoundingClientRect().toJSON()}));const firstDom=await snapDom();await seek(page,9.5);await expect(page.getByTestId("studio-stage")).toHaveAttribute("data-layer-count","1");expect((await captureStage(page)).equals(shot)).toBe(false);await seek(page,4.6);expect(await raster(page)).toBe(pixels);expect(await displayPixels(page)).toBe(screenRaster);const again=await captureStage(page);if(!again.equals(shot)){writeFileSync("artifacts/studio-repeat-first.png",shot);writeFileSync("artifacts/studio-repeat-second.png",again);writeFileSync("artifacts/studio-repeat-dom.json",JSON.stringify({first: firstDom,second:await snapDom()},null,2));}expect(again.equals(shot)).toBe(true);
+ await save(page);const saved=await readSaved(page);if(!saved)throw Error("Expected committed local project");expect(saved.revision).toBe(1);expect(saved.schemaVersion).toBe(2);expect(saved.project.title).toBe("Memory of a room");expect(saved.project.scenes.map((s:any)=>s.title)).toEqual(["The ballroom","Echo","Station.jpg"]);expect(saved.project.scenes[0].duration).toBe(5);expect(saved.project.scenes[0].transition).toEqual({type:"dissolve",duration:.8});expect(saved.project.scenes[0].camera.keyframes[1].pose.scale).toBeCloseTo(1.18,3);
  expect(saved.media.map((m:any)=>m.sha256).sort()).toEqual([...photos,audio].map(x=>digest(x.buffer)).sort());
  await page.reload();await expect(page.getByRole("status").filter({hasText:"Saved project restored locally"})).toBeVisible({timeout:20000});expect(await readSaved(page)).toEqual(saved);await seek(page,4.6);expect(await raster(page)).toBe(pixels);expect(await displayPixels(page)).toBe(screenRaster);const reloadShot=await captureStage(page);if(!reloadShot.equals(shot)){writeFileSync("artifacts/studio-reload-first.png",shot);writeFileSync("artifacts/studio-reload-second.png",reloadShot);writeFileSync("artifacts/studio-reload-dom.json",JSON.stringify({first:firstDom,second:await snapDom()},null,2));}expect(reloadShot.equals(shot)).toBe(true);
  const bytes=await exportZip(page),archive=await importStudioZip(new Blob([Uint8Array.from(bytes)]));expect(archive.project).toEqual(saved.project);expect(archive.media.length).toBe(3);
@@ -101,4 +108,25 @@ test("actual fixed canvas raster blends photo pixels once per dissolve and prese
  await expect(page.getByRole("status").filter({hasText:"Photographs imported locally"})).toBeVisible();await page.getByTestId("studio-scene").first().click();await page.getByLabel("Scene transition",{exact:true}).selectOption("dissolve");await seek(page,3.75);
  const pixel=await page.getByTestId("studio-raster").evaluate(el=>Array.from((el as HTMLCanvasElement).getContext("2d")!.getImageData(480,360,1,1).data));
  expect(pixel[0]).toBeGreaterThanOrEqual(127);expect(pixel[0]).toBeLessThanOrEqual(128);expect(pixel[1]).toBeGreaterThanOrEqual(127);expect(pixel[1]).toBeLessThanOrEqual(128);expect(pixel.slice(2)).toEqual([0,255]);await save(page);expect((await readSaved(page))?.media.map(m=>m.sha256).sort()).toEqual([digest(a),digest(b)].sort());
+});
+
+test("read valid legacy v1 record without mutating it; next save commits v2 original bytes atomically",async({page,browserName})=>{
+ await openStudio(page);await upload(page);await save(page);const before=await readSaved(page);if(!before)throw Error("Missing byte record");
+ // Synthetic migration fixture only. Real WebKit previously failed Blob
+ // preparation; when this platform refuses the legacy record, verify that
+ // failure does not alter the already committed v2 record. Do not mask errors.
+ const result=await page.evaluate(async()=>{
+  const db=await new Promise<IDBDatabase>((resolve,reject)=>{const q=indexedDB.open("photographia-mortalis-studio-local-v1",1);q.onsuccess=()=>resolve(q.result);q.onerror=()=>reject(q.error);});
+  try{
+   return await new Promise<{stored:boolean;message:string}>(resolve=>{
+    const tx=db.transaction("active-project","readwrite"),s=tx.objectStore("active-project"),read=s.get("current");let msg="";
+    tx.oncomplete=()=>resolve({stored:true,message:""});tx.onabort=()=>resolve({stored:false,message:msg||tx.error?.message||"Unknown error"});
+    read.onsuccess=()=>{const r=read.result;const media=r.media.map((e:{assetId:string;bytes:ArrayBuffer;mime:string})=>({assetId:e.assetId,blob:new Blob([e.bytes],{type:e.mime})}));try{const write=s.put({schemaVersion:1,revision:r.revision,snapshot:{project:r.project,media}},"current");write.onerror=()=>{msg=write.error?.message??"";};}catch(e){msg=e instanceof Error?e.message:String(e);tx.abort();}};
+   });
+  }finally{db.close();}
+ });
+ if(!result.stored){expect(browserName).toBe("webkit");expect(result.message).toMatch(/Blob\/File|Blob|File data/);expect(await readSaved(page)).toEqual(before);console.log(`${browserName}: genuine legacy Blob structured-clone issue reproduced, v2 original bytes retained`);return;}
+ const old=await readSaved(page);expect(old?.schemaVersion).toBe(1);expect(old?.media).toEqual(before.media);
+ await page.reload();await expect(page.getByRole("status").filter({hasText:"Saved project restored locally"})).toBeVisible();expect(await readSaved(page)).toEqual(old);
+ await save(page);const restored=await readSaved(page);expect(restored?.schemaVersion).toBe(2);expect(restored?.revision).toBe(before.revision+1);expect(restored?.project).toEqual(before.project);expect(restored?.media).toEqual(before.media);
 });
