@@ -3,6 +3,7 @@ const route=(info:TestInfo)=>info.config.metadata.pagesMount?"/lajeete/cinema/":
 const starts=[0,7,13,20,26,33,40,47,53,60,67,73];
 const moves=new Set([0,1,2,3,6,7,8,9,10]);
 const image=(page:Page)=>page.getByTestId("visual-layer").last().locator("img");
+const identity=(page:Page)=>expect.poll(()=>image(page).evaluate(el=>new DOMMatrixReadOnly(getComputedStyle(el).transform).isIdentity)).toBe(true);
 async function seek(page:Page,t:number){
  await page.getByRole("slider",{name:"Seek film timeline"}).evaluate((el,v)=>{Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,"value")!.set!.call(el,String(v));el.dispatchEvent(new Event("input",{bubbles:true}));el.dispatchEvent(new Event("change",{bubbles:true}));},t);
  await page.evaluate(()=>new Promise<void>(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r()))));
@@ -41,8 +42,8 @@ test("main Cinema real audio playback visibly advances opening camera and reduce
  const audio=page.locator("audio"),stage=page.getByTestId("stage"),first=await stage.screenshot(),transform=await image(page).getAttribute("style");
  await page.getByRole("button",{name:"Play film"}).click();await expect.poll(()=>audio.evaluate(a=>(a as HTMLAudioElement).currentTime)).toBeGreaterThan(2.2);await page.getByRole("button",{name:"Pause film"}).click();
  expect(await image(page).getAttribute("style")).not.toBe(transform);expect(await pixels(page,first,await stage.screenshot())).toBeGreaterThan(3);
- await page.emulateMedia({reducedMotion:"reduce"});await seek(page,1.1);await expect(image(page)).toHaveAttribute("style",/translate\(0%, 0%\) scale\(1\)/);const still=await stage.screenshot();
- await seek(page,5.9);await expect(image(page)).toHaveAttribute("style",/translate\(0%, 0%\) scale\(1\)/);expect(await pixels(page,still,await stage.screenshot())).toBeLessThan(1);
+ await page.emulateMedia({reducedMotion:"reduce"});await seek(page,1.1);await identity(page);const still=await stage.screenshot();
+ await seek(page,5.9);await identity(page);expect(await pixels(page,still,await stage.screenshot())).toBeLessThan(1);
 });
 test("main Cinema optional genuine prepared chair remains on same audio time; unsupported fallback remains moving",async({page,browserName},info)=>{
  await page.goto(route(info));await seek(page,54.1);const stage=page.getByTestId("stage"),original=await image(page).getAttribute("style");
@@ -58,7 +59,7 @@ test("forced missing WebGL2 retains actual moving chair fallback",async({page},i
  await page.addInitScript(()=>{const native=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(this:HTMLCanvasElement,type:string,...args:unknown[]){if(type==="webgl2")return null;return Reflect.apply(native,this,[type,...args]);} as typeof native;});
  await page.goto(route(info));await seek(page,54.1);await page.getByRole("button",{name:"Enable prepared chair spatial shot"}).click();const pane=page.getByTestId("spatial-scene-layer");
  await expect(pane).toHaveAttribute("data-render-state","fallback");await expect(pane.getByRole("status")).toContainText("2D MOTION FALLBACK");const first=await pane.locator("img").getAttribute("style");await seek(page,58.9);expect(await pane.locator("img").getAttribute("style")).not.toBe(first);
- await page.emulateMedia({reducedMotion:"reduce"});await expect(pane).toHaveCount(0);await expect(image(page)).toHaveAttribute("style",/translate\(0%, 0%\) scale\(1\)/);
+ await page.emulateMedia({reducedMotion:"reduce"});await expect(pane).toHaveCount(0);await identity(page);
 });
 test("missing prepared foreground is isolated and retains actual moving original chair",async({page},info)=>{
  await page.route("**/demo/spatial/chair-foreground.png",r=>r.fulfill({status:404,body:"Unavailable"}));
