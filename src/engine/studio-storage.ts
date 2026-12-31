@@ -1,4 +1,4 @@
-import {studioProjectSchema,type StudioProject,type StudioSnapshot} from "../domain/studio";
+import {parseStudioProject,type StudioProject,type StudioSnapshot} from "../domain/studio";
 import {verifyStudioSnapshot} from "./studio-media";
 /** Same namespaced database and object store. A URL path is NOT a security
  * boundary on a shared browser origin. No server, login or account data. */
@@ -27,7 +27,7 @@ export async function encodeStudioRecord(snapshot:StudioSnapshot,revision:number
 export async function decodeStudioRecord(row:unknown):Promise<StudioStored>{
  if(!isEnvelope(row))throw Error("Unsupported local project record; existing bytes preserved.");
  if(row.schemaVersion===1)return {schemaVersion:2,revision:row.revision,snapshot:await verifyStudioSnapshot(row.snapshot)};
- const project=studioProjectSchema.parse(row.project);
+ const project=parseStudioProject(row.project);
  if(!Array.isArray(row.media)||row.media.length!==project.assets.length)throw Error("Stored media count mismatch; existing bytes preserved.");
  const entries=new Map<string,StudioByteRecord["media"][number]>();
  for(const e of row.media){if(!e||typeof e.assetId!=="string"||!(e.bytes instanceof ArrayBuffer)||entries.has(e.assetId))throw Error("Invalid stored original bytes.");entries.set(e.assetId,e);}

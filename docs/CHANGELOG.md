@@ -50,3 +50,8 @@
 - Functioning 2D photographic author workspace: bounded photo/audio local import, scene CRUD/order, two-camera-keyframe preview/cuts/dissolve, explicit atomic IndexedDB save and integrity-validated portable stored ZIP restore.
 - Exact author workflow and original bytes; fixed CPU canonical and pixel-aligned display raster; no screenshot assertion relaxation.
 - Prior GENESIS 3.5.1 same-source ballroom comparison frozen. Local-first no upload/account; origin path not a privacy boundary. Spatial authoring and per-scene audio pending. See STUDIO_LOCAL and STATUS evidence.
+
+## GENESIS 4.1 — real authored spatial Studio scenes
+
+- Manual rectangular foreground and far-plane geometry on own local original photo, actual Three WebGL2 bounded lateral two-keyframe camera, explicit opt-in and matched-still independent fallback, same timeline 2D/spatial cuts/dissolves; no recovered/inferred pixels.
+- Explicit project schema v2 with strict v1 migration; same atomic local record and original byte-preserving ZIP, metadata undo. Actual full spatial author replay and prior 2D gate, context-loss/URL-release/missing-source/reduced-motion fallback. See STUDIO_SPATIAL.md.

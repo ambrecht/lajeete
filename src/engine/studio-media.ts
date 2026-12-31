@@ -1,4 +1,4 @@
-import {studioLimits,studioProjectSchema,type StudioAsset,type StudioMime,type StudioSnapshot} from "../domain/studio";
+import {studioLimits,parseStudioProject,type StudioAsset,type StudioMime,type StudioSnapshot} from "../domain/studio";
 export async function sha256Blob(blob:Blob):Promise<string>{
  return Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",await blob.arrayBuffer())),b=>b.toString(16).padStart(2,"0")).join("");
 }
@@ -47,7 +47,7 @@ export function inspectPhotoDimensions(a:Uint8Array,mime:StudioMime):{width:numb
 }
 const matchingPhotoSize=(encoded:{width:number;height:number},decoded:{width:number;height:number},mime:StudioMime)=>encoded.width===decoded.width&&encoded.height===decoded.height||mime==="image/jpeg"&&encoded.width===decoded.height&&encoded.height===decoded.width;
 export async function verifyStudioSnapshot(snapshot:StudioSnapshot,verifyHashes=true):Promise<StudioSnapshot>{
- const project=studioProjectSchema.parse(snapshot.project);
+ const project=parseStudioProject(snapshot.project);
  if(!Array.isArray(snapshot.media)||snapshot.media.length!==project.assets.length)throw Error("Missing or extra original media.");
  const media=new Map<string,Blob>();
  for(const e of snapshot.media){if(!e||typeof e.assetId!=="string"||!(e.blob instanceof Blob)||media.has(e.assetId))throw Error("Duplicate or invalid media payload.");media.set(e.assetId,e.blob);}

@@ -5,14 +5,16 @@ import {createTimeline,frameAt,sceneCameraPose} from "../engine/timeline";
 import {Transport} from "../engine/transport";
 import {imageTransform} from "../engine/camera";
 import {StudioRaster} from "./StudioRaster";
-import type {StudioProject} from "../domain/studio";
+import type {StudioProject,StudioSnapshot} from "../domain/studio";
 import styles from "./studio.module.css";
 const now=()=>performance.now()/1000;
-export function StudioPreview({project,metadata}:{project:Project;metadata:StudioProject}){
+export function StudioPreview({project,metadata,media,spatialEnabled,onSpatialToggle}:{project:Project;metadata:StudioProject;media:StudioSnapshot["media"];spatialEnabled:boolean;onSpatialToggle:()=>void}){
  const timeline=useMemo(()=>createTimeline(project),[project]),transport=useMemo(()=>new Transport(timeline.duration),[timeline]);
  const audio=useRef<HTMLAudioElement>(null),clockAudio=useRef(false),generation=useRef(0),pending=useRef(false);
- const [time,setTime]=useState(0),[playing,setPlaying]=useState(false),[busy,setBusy]=useState(false),[reduced,setReduced]=useState(false),[notice,setNotice]=useState("");
+ const [time,setTime]=useState(0),[playing,setPlaying]=useState(false),[busy,setBusy]=useState(false),[reduced,setReduced]=useState(false),[notice,setNotice]=useState(""),[spatialStatus,setSpatialStatus]=useState("");
+ const hasSpatial=metadata.scenes.some(s=>!!s.spatial);
  const audioAsset=project.assets.find(a=>a.id===project.audio?.assetId),frame=frameAt(timeline,time);
+ const currentSpatial=frame.layers.some(l=>metadata.scenes.some(s=>s.id===l.clip.scene.id&&!!s.spatial));
  useEffect(()=>{const q=matchMedia("(prefers-reduced-motion: reduce)");const update=()=>setReduced(q.matches);update();q.addEventListener("change",update);return()=>q.removeEventListener("change",update);},[]);
  useEffect(()=>{if(audio.current&&project.audio)audio.current.volume=project.audio.volume;},[project.audio]);
  const pause=useCallback(()=>{
@@ -50,15 +52,16 @@ export function StudioPreview({project,metadata}:{project:Project;metadata:Studi
  },[playing,timeline.duration,transport]);
  useEffect(()=>{const el=audio.current;return()=>{generation.current++;el?.pause();};},[]);
  return <section className={styles.preview} aria-label="Studio film preview" tabIndex={0} onKeyDown={e=>{if(e.target!==e.currentTarget)return;if(e.code==="Space"){e.preventDefault();toggle()}if(e.key==="ArrowLeft"){e.preventDefault();seek(time-.25)}if(e.key==="ArrowRight"){e.preventDefault();seek(time+.25)}}}>
-  <div className={styles.panelTitle}><span>FILM PREVIEW</span><span>{reduced?"REDUCED MOTION / STATIC":"2D CAMERA / LOCAL"}</span></div>
+  <div className={styles.panelTitle}><span>FILM PREVIEW</span><span>{reduced?"REDUCED MOTION / STATIC":currentSpatial?(spatialStatus.startsWith("Actual WebGL2")?"WEBGL2 PLANES / LOCAL":"SPATIAL SCENE / STILL"):"2D CAMERA / LOCAL"}</span></div>
   <div className={styles.previewFrame} data-testid="studio-stage" data-time={time.toFixed(3)} data-scene={frame.primary.scene.id} data-layer-count={frame.layers.length}>
-   <StudioRaster project={project} metadata={metadata} frame={frame} reduced={reduced}/>
+   <StudioRaster project={project} metadata={metadata} media={media} frame={frame} reduced={reduced} spatialEnabled={spatialEnabled} onSpatialStatus={setSpatialStatus}/>
    {frame.layers.map(l=><span hidden key={l.clip.scene.id} data-testid="studio-preview-layer" data-scene={l.clip.scene.id} data-opacity={l.opacity} data-transform={imageTransform(sceneCameraPose(l,reduced))}/>)}
    {!!frame.primary.scene.caption&&<p className={styles.previewCaption}>{frame.primary.scene.caption}</p>}
   </div>
   {audioAsset&&<audio ref={audio} src={audioAsset.src} preload="metadata" aria-label="Studio local audio" data-testid="studio-audio"/>}
   <div className={styles.transport}><button type="button" onClick={toggle} aria-label={playing||busy?"Pause Studio preview":"Play Studio preview"}>{playing||busy?"Ⅱ Pause":"▶ Play"}</button><button type="button" onClick={()=>seek(0)}>↺ Reset</button><span data-testid="studio-time">{time.toFixed(2)} / {timeline.duration.toFixed(2)} s</span><span>{frame.primary.scene.title}</span></div>
   <input type="range" min={0} max={timeline.duration} step=".01" value={time} onChange={e=>seek(Number(e.target.value))} aria-label="Studio preview timeline"/>
+  {hasSpatial&&<div className={styles.transport}><button aria-pressed={spatialEnabled} onClick={onSpatialToggle}>{spatialEnabled?"Release spatial preview":"Activate spatial preview"}</button><span role="status" data-testid="studio-spatial-status">{spatialStatus||"Spatial scene not currently visible."}</span></div>}
   {notice&&<p role="status">{notice}</p>}
  </section>
 }
