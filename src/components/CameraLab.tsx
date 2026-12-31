@@ -116,8 +116,8 @@ export default function CameraLab(){
     <section className={styles.future} aria-label="Other rendering experiments"><h2>Other rendering experiments</h2><div>
       <Link href="/camera-lab/multiplane" className={styles.available}><span>Experimental / available</span><h3>B / Multiplane →</h3><p>Genuine WebGL2 two-plane parallax, manually prepared original frame, static fallback. Includes link to the mixed Cinema study.</p></Link>
       <Link href="/camera-lab/depth-projection" className={styles.available}><span>Experimental / available</span><h3>C / Authored depth →</h3><p>Actual calibrated depth mesh from positive authored grid, not inferred hidden geometry.</p></Link>
+      <Link href="/camera-lab/gaussian" className={styles.available}><span>Experimental / available</span><h3>D / Gaussian splat →</h3><p>Actual Spark renderer on the original ballroom, manually authored Gaussian planes, not inference. Compatible local PLY import.</p></Link>
       {[
-        ["D / Gaussian splat","Planned","Supported licensed reconstructed scene; genuine 3D camera."],
         ["E / Generative video","Planned","Imported video fallback; no generation provider enabled."]
       ].map(([name,status,description])=><article key={name}><span>{status}</span><h3>{name}</h3><p>{description}</p></article>)}
     </div></section>

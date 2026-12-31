@@ -1,0 +1,302 @@
+[
+  {
+    "file": "cinema-ready-1440x900-chromium.png",
+    "priorSize": [
+      1440,
+      900
+    ],
+    "currentSize": [
+      1440,
+      900
+    ],
+    "diffBBox": null,
+    "maxChannelDiff": 0,
+    "changedPixels": 0
+  },
+  {
+    "file": "cinema-ready-390x844-chromium.png",
+    "priorSize": [
+      390,
+      844
+    ],
+    "currentSize": [
+      390,
+      844
+    ],
+    "diffBBox": null,
+    "maxChannelDiff": 0,
+    "changedPixels": 0
+  },
+  {
+    "file": "hybrid-spatial-active-1440x900-chromium.png",
+    "priorSize": [
+      1440,
+      900
+    ],
+    "currentSize": [
+      1440,
+      900
+    ],
+    "diffBBox": null,
+    "maxChannelDiff": 0,
+    "changedPixels": 0
+  },
+  {
+    "file": "hybrid-dissolve-390x844-chromium.png",
+    "priorSize": [
+      390,
+      844
+    ],
+    "currentSize": [
+      390,
+      844
+    ],
+    "diffBBox": [
+      12,
+      414,
+      351,
+      498
+    ],
+    "maxChannelDiff": 1,
+    "changedPixels": 536
+  },
+  {
+    "file": "multiplane-active-1440x900-chromium.png",
+    "priorSize": [
+      1440,
+      1201
+    ],
+    "currentSize": [
+      1440,
+      1201
+    ],
+    "diffBBox": [
+      968,
+      1029,
+      1236,
+      1044
+    ],
+    "maxChannelDiff": 227,
+    "changedPixels": 1521
+  },
+  {
+    "file": "depth-fill-1920x1080-chromium.png",
+    "priorSize": [
+      1920,
+      1271
+    ],
+    "currentSize": [
+      1920,
+      1271
+    ],
+    "diffBBox": null,
+    "maxChannelDiff": 0,
+    "changedPixels": 0
+  },
+  {
+    "file": "depth-fill-1440x900-chromium.png",
+    "priorSize": [
+      1440,
+      1216
+    ],
+    "currentSize": [
+      1440,
+      1216
+    ],
+    "diffBBox": null,
+    "maxChannelDiff": 0,
+    "changedPixels": 0
+  },
+  {
+    "file": "depth-fill-1280x720-chromium.png",
+    "priorSize": [
+      1280,
+      1176
+    ],
+    "currentSize": [
+      1280,
+      1176
+    ],
+    "diffBBox": null,
+    "maxChannelDiff": 0,
+    "changedPixels": 0
+  },
+  {
+    "file": "depth-fill-768x1024-chromium.png",
+    "priorSize": [
+      768,
+      1596
+    ],
+    "currentSize": [
+      768,
+      1596
+    ],
+    "diffBBox": null,
+    "maxChannelDiff": 0,
+    "changedPixels": 0
+  },
+  {
+    "file": "depth-fill-390x844-chromium.png",
+    "priorSize": [
+      390,
+      2744
+    ],
+    "currentSize": [
+      390,
+      2744
+    ],
+    "diffBBox": null,
+    "maxChannelDiff": 0,
+    "changedPixels": 0
+  },
+  {
+    "file": "depth-gaps-1920x1080-chromium.png",
+    "priorSize": [
+      1920,
+      1271
+    ],
+    "currentSize": [
+      1920,
+      1271
+    ],
+    "diffBBox": null,
+    "maxChannelDiff": 0,
+    "changedPixels": 0
+  },
+  {
+    "file": "depth-gaps-1440x900-chromium.png",
+    "priorSize": [
+      1440,
+      1216
+    ],
+    "currentSize": [
+      1440,
+      1216
+    ],
+    "diffBBox": null,
+    "maxChannelDiff": 0,
+    "changedPixels": 0
+  },
+  {
+    "file": "depth-gaps-1280x720-chromium.png",
+    "priorSize": [
+      1280,
+      1161
+    ],
+    "currentSize": [
+      1280,
+      1161
+    ],
+    "diffBBox": null,
+    "maxChannelDiff": 0,
+    "changedPixels": 0
+  },
+  {
+    "file": "depth-gaps-768x1024-chromium.png",
+    "priorSize": [
+      768,
+      1596
+    ],
+    "currentSize": [
+      768,
+      1596
+    ],
+    "diffBBox": [
+      76,
+      487,
+      235,
+      569
+    ],
+    "maxChannelDiff": 1,
+    "changedPixels": 6
+  },
+  {
+    "file": "depth-gaps-390x844-chromium.png",
+    "priorSize": [
+      390,
+      2729
+    ],
+    "currentSize": [
+      390,
+      2729
+    ],
+    "diffBBox": null,
+    "maxChannelDiff": 0,
+    "changedPixels": 0
+  },
+  {
+    "file": "depth-economy-1920x1080-chromium.png",
+    "priorSize": [
+      1920,
+      1271
+    ],
+    "currentSize": [
+      1920,
+      1271
+    ],
+    "diffBBox": [
+      218,
+      333,
+      656,
+      652
+    ],
+    "maxChannelDiff": 1,
+    "changedPixels": 13
+  },
+  {
+    "file": "depth-economy-1440x900-chromium.png",
+    "priorSize": [
+      1440,
+      1216
+    ],
+    "currentSize": [
+      1440,
+      1216
+    ],
+    "diffBBox": null,
+    "maxChannelDiff": 0,
+    "changedPixels": 0
+  },
+  {
+    "file": "depth-economy-1280x720-chromium.png",
+    "priorSize": [
+      1280,
+      1176
+    ],
+    "currentSize": [
+      1280,
+      1176
+    ],
+    "diffBBox": null,
+    "maxChannelDiff": 0,
+    "changedPixels": 0
+  },
+  {
+    "file": "depth-economy-768x1024-chromium.png",
+    "priorSize": [
+      768,
+      1596
+    ],
+    "currentSize": [
+      768,
+      1596
+    ],
+    "diffBBox": null,
+    "maxChannelDiff": 0,
+    "changedPixels": 0
+  },
+  {
+    "file": "depth-economy-390x844-chromium.png",
+    "priorSize": [
+      390,
+      2744
+    ],
+    "currentSize": [
+      390,
+      2744
+    ],
+    "diffBBox": null,
+    "maxChannelDiff": 0,
+    "changedPixels": 0
+  }
+]

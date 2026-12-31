@@ -34,3 +34,8 @@
 - Explicit opt-in Economy lower-raster comparison and offscreen playback draw deferral; shared clock/paused seek remain exact.
 - 16-bit indices safely halve index buffer bytes, unchanged 43,200 vertices and 84,728 faces.
 - Reproducible reference/economy/hybrid benchmark, actual browser and pixel regression checks; no new renderer or dependency.
+
+## 0.3.4 — GENESIS 3.4 actual authored Gaussian Camera D
+- Exact Spark2.5 MIT / Three r188, actual 3D Gaussian renderer with 27,648 authored ballroom splats, five manually declared planes and immutable source provenance.
+- Same ballroom matched still / image-plane A / Spark D, serialized async sort, bounded camera, explicit reference/economy, reduced motion and genuine static fallback.
+- Compatible bounded binary Gaussian PLY local import, strict validation and no upload/persistence; real context release and repeated seek evidence. No reconstruction, model/provider or original film changes.

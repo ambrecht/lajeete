@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "kind": "AUTHORED_SYNTHETIC_GAUSSIANS_NOT_RECONSTRUCTION",
+  "source": "../images/03-ballroom.jpg",
+  "sourceSha256": "f0917d8de611a8e8b6156b63bfcee6286efd92829582680592d4c492003b3693",
+  "sourceDimensions": [
+    960,
+    720
+  ],
+  "sampleGrid": [
+    192,
+    144
+  ],
+  "count": 27648,
+  "file": "ballroom-authored-gaussians.ply",
+  "fileBytes": 1880572,
+  "sha256": "37eaf2c7c51f85e649a435134fb777aaada28bd924de6167967944278db4bb25",
+  "encoding": "binary_little_endian float32 standard uncompressed Gaussian PLY, SH DC only, opacity logit, log scale, quaternion wxyz",
+  "color": "BOX average source pixels, grayscale, no new texture or inferred hidden detail",
+  "sourceCamera": {
+    "position": [
+      0,
+      0,
+      5.0
+    ],
+    "sensorWidthMm": 36,
+    "sensorHeightMm": 27,
+    "focalLengthMm": 50,
+    "previewFocalLengthMm": 54,
+    "maxTruckMeters": 0.12
+  },
+  "inverseDepthPlanes": {
+    "back": 0.1388888888888889,
+    "right": "qBack + .074*(u-.51)",
+    "floor": "qBack + .588*(v-.67)",
+    "ceiling": "qBack + .13*(.28-v)",
+    "pillar": "1/2.4 if u < .143 + .005*v",
+    "selection": "nearest authored surface by max positive q (pillar overrides); d=1/q, meters illustrative"
+  },
+  "planeCounts": {
+    "pillar": 4025,
+    "ceiling": 4708,
+    "right": 7586,
+    "back": 3920,
+    "floor": 7409
+  },
+  "authoredDepthRangeM": [
+    2.4,
+    7.199999999999999
+  ],
+  "splatShape": "anisotropic Gaussians: tangents from source-ray samples on same authored plane, sigma .8 sample spacing, thickness .24 min sigma, peak opacity .99",
+  "limitations": "One synthetic photo with manually declared planes, no real room scan, no AI/photogrammetric inference, no unseen surfaces, no relighting; only bounded lateral view."
+}

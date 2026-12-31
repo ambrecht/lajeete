@@ -1,4 +1,5 @@
 import {expect,test,type Page} from "@playwright/test";
+import {readFileSync} from "node:fs";
 const mount="/lajeete";
 const live=process.env.PM_PAGES_LIVE==="1";
 const expectedOrigin=live?"https://ambrecht.github.io":"http://127.0.0.1:3093";
@@ -189,6 +190,98 @@ test("mobile portrait mounted playback and hybrid scene controls remain usable",
  await expect(pane).toHaveAttribute("data-render-state","disabled");
  await expect.poll(()=>pane.locator("img").evaluate(i=>(i as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+});
+
+const gaussianPly="/demo/splats/ballroom-authored-gaussians.ply";
+const gaussianPane=(page:Page)=>page.getByTestId("gaussian-renderer");
+const assertMounted=(url:string)=>{const u=new URL(url);return u.origin===expectedOrigin&&u.pathname.startsWith(mount+"/");};
+test("mounted Spark experiment is opt-in, exact original and downloadable PLY/license have mounted URLs",async({page,request})=>{
+ const requests:string[]=[];page.on("request",r=>requests.push(r.url()));
+ await page.goto(mount+"/camera-lab/");await page.getByRole("link",{name:/Gaussian splat/}).click();
+ await expect(page).toHaveURL(mount+"/camera-lab/gaussian/");
+ await expect(page.getByRole("heading",{name:"The empty ballroom."})).toBeVisible();
+ await expect(page.getByText("MANUALLY AUTHORED / NOT REAL 3D RECONSTRUCTION")).toBeVisible();
+ for(const id of ["gaussian-static","gaussian-image-plane","gaussian-renderer"]){
+  const img=page.getByTestId(id).locator("img");
+  await expect(img).toHaveAttribute("src",mount+"/demo/images/03-ballroom.jpg");
+  await expect.poll(()=>img.evaluate(i=>(i as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+ }
+ await expect(gaussianPane(page)).toHaveAttribute("data-render-state","inactive");
+ expect(requests.filter(url=>url.includes("ballroom-authored-gaussians.ply"))).toHaveLength(0);
+ await expect(page.getByRole("link",{name:/Download the authored Gaussian PLY/})).toHaveAttribute("href",mount+gaussianPly);
+ await expect(page.getByRole("link",{name:"Spark MIT license"})).toHaveAttribute("href",mount+"/licenses/spark-MIT.txt");
+ const data=await request.get(mount+gaussianPly);
+ expect(data.status()).toBe(200);expect((await data.body()).byteLength).toBe(1880572);
+ const license=await request.get(mount+"/licenses/spark-MIT.txt");
+ expect(license.status()).toBe(200);expect(await license.text()).toContain("MIT License");
+});
+test("mounted Spark genuine 27648 active splats, asynchronous repeated seek and local-only worker/WASM requests",async({page})=>{
+ test.setTimeout(60000);
+ const requests:string[]=[];const failures:string[]=[];
+ page.on("request",r=>{if(/^https?:/.test(r.url()))requests.push(r.url());});
+ page.on("response",r=>{if(r.status()>=400)failures.push(r.url()+" "+r.status());});
+ await page.goto(mount+"/camera-lab/gaussian/");
+ await page.getByRole("button",{name:"Activate Gaussian renderer"}).click();
+ const pane=gaussianPane(page);
+ await expect(pane).toHaveAttribute("data-render-state","ready",{timeout:25000});
+ await expect(pane).toHaveAttribute("data-splat-count","27648");await expect(pane).toHaveAttribute("data-active-splats","27648");
+ await expect(pane).toHaveAttribute("data-draw-calls","1");await expect(pane).toHaveAttribute("data-triangles","55296");
+ await seek(page,1.75,"Gaussian camera timeline");
+ await expect(pane).toHaveAttribute("data-rendered-time","1.750",{timeout:15000});
+ await expect(pane).toHaveAttribute("data-camera-x","-0.120");
+ const a=await pane.locator("canvas").screenshot();
+ await seek(page,5.25,"Gaussian camera timeline");
+ await expect(pane).toHaveAttribute("data-rendered-time","5.250",{timeout:15000});
+ await expect(pane).toHaveAttribute("data-camera-x","0.120");
+ expect((await pane.locator("canvas").screenshot()).equals(a)).toBe(false);
+ await seek(page,1.75,"Gaussian camera timeline");
+ await expect(pane).toHaveAttribute("data-rendered-time","1.750",{timeout:15000});
+ expect((await pane.locator("canvas").screenshot()).equals(a)).toBe(true);
+ expect(requests).toContain(expectedOrigin+mount+gaussianPly);
+ expect(requests.filter(url=>!assertMounted(url))).toEqual([]);expect(failures).toEqual([]);
+ await page.setViewportSize({width:390,height:844});
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+ await page.getByRole("combobox",{name:"Gaussian preview quality"}).selectOption("economy");
+ await seek(page,5,"Gaussian camera timeline");
+ await expect(pane).toHaveAttribute("data-rendered-time","5.000",{timeout:15000});
+ await expect(pane).toHaveAttribute("data-active-splats","27648");
+});
+test("mounted local PLY import validates and renders without uploading bytes or fetching authored PLY",async({page})=>{
+ const requests:{url:string;method:string;body:string|null}[]=[];
+ page.on("request",r=>{if(/^https?:/.test(r.url()))requests.push({url:r.url(),method:r.method(),body:r.postData()});});
+ await page.goto(mount+"/camera-lab/gaussian/");
+ await page.locator('input[type="file"]').setInputFiles({name:"invalid.ply",mimeType:"application/octet-stream",buffer:Buffer.alloc(120,1)});
+ await expect(page.getByRole("status").filter({hasText:"PLY header"})).toBeVisible();await expect(page.getByTestId("gaussian-source")).toHaveText("AUTHORED BALLROOM");
+ await page.locator('input[type="file"]').setInputFiles({name:"local-authored-test.ply",mimeType:"application/octet-stream",buffer:readFileSync("public"+gaussianPly)});
+ await expect(page.getByRole("status").filter({hasText:"Compatible local file validated"})).toBeVisible();
+ await expect(gaussianPane(page)).toHaveAttribute("data-source-kind","local");
+ await page.getByRole("button",{name:"Activate Gaussian renderer"}).click();
+ await expect(gaussianPane(page)).toHaveAttribute("data-render-state","ready",{timeout:25000});
+ await expect(gaussianPane(page)).toHaveAttribute("data-active-splats","27648");
+ expect(requests.filter(r=>r.url.includes("ballroom-authored-gaussians.ply"))).toEqual([]);
+ // Next Link may prefetch with same-origin HEAD. Neither GET nor HEAD may transmit file bytes.
+ expect(requests.filter(r=>!assertMounted(r.url)||!["GET","HEAD"].includes(r.method)||r.body!==null)).toEqual([]);
+ await page.getByRole("button",{name:"Return to authored ballroom"}).click();
+ await expect(gaussianPane(page)).toHaveAttribute("data-render-state","inactive");
+});
+test("mounted Spark missing PLY gives decoded static fallback",async({page})=>{
+ await page.route("**/demo/splats/ballroom-authored-gaussians.ply",r=>r.fulfill({status:404,body:"Unavailable"}));
+ await page.goto(mount+"/camera-lab/gaussian/");
+ await page.getByRole("button",{name:"Activate Gaussian renderer"}).click();
+ const pane=gaussianPane(page);await expect(pane).toHaveAttribute("data-render-state","fallback",{timeout:20000});
+ await expect(pane.getByRole("status")).toContainText("PLY could not be loaded");
+ await expect(pane.locator("img")).toHaveAttribute("src",mount+"/demo/images/03-ballroom.jpg");
+ await expect.poll(()=>pane.locator("img").evaluate(i=>(i as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+});
+test("mounted Spark blocked WebGL2 shows explicit fallback and does not request PLY",async({page})=>{
+ const requests:string[]=[];page.on("request",r=>requests.push(r.url()));
+ await page.addInitScript(()=>{const native=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(this:HTMLCanvasElement,type:string,...args:unknown[]){if(type==="webgl2")return null;return Reflect.apply(native,this,[type,...args]);} as typeof native;});
+ await page.goto(mount+"/camera-lab/gaussian/");await page.getByRole("button",{name:"Activate Gaussian renderer"}).click();
+ const pane=gaussianPane(page);await expect(pane).toHaveAttribute("data-render-state","fallback",{timeout:15000});
+ await expect(pane.getByRole("status")).toContainText("WebGL2 unavailable");
+ await expect.poll(()=>pane.locator("img").evaluate(i=>(i as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+ await expect(page.getByRole("button",{name:"Play Gaussian camera"})).toBeDisabled();
+ expect(requests.filter(url=>url.includes("ballroom-authored-gaussians.ply"))).toEqual([]);
 });
 
 test("anonymous live deployment is the exact workflow artifact",async({request})=>{

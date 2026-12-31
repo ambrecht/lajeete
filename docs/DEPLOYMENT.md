@@ -87,3 +87,19 @@ for repeated measured software callback timings: median run p95 150→117 ms
 33 ms target not achieved. These are not physical GPU FPS; real device
 performance remains unverified. Reference-render pane pixel evidence is
 unchanged at tested dimensions.
+
+### GENESIS 3.4 update
+The verified Spark Gaussian Camera D lineage `560cbeddd` is integrated into the
+existing Pages release history. New opt-in route
+`/lajeete/camera-lab/gaussian/` uses exact original ballroom media + authored
+binary PLY (27,648 splats) and serves the accompanying MIT notice. Browser
+asset boundary helper adds the Pages mount to photo, PLY fetch/download and
+license link; Next.js handles its own bundled JS/worker/WASM resources.
+Mounted and anonymous live tests require genuine Spark decode/draw, repeated
+settled seek pixel equality and all HTTP resources on the mounted origin,
+missing-PLY and unsupported-WebGL2 fallback, compatible PLY import without
+upload or authored PLY refetch, and 390px browser viewport. The source is manually
+authored, not inferred; this is experimental, not demonstrated smooth: the
+measured software rendered lag p95 is 1.118 s, not physical GPU FPS. See
+[GAUSSIAN_SPLATS.md](GAUSSIAN_SPLATS.md). No paid provider, public upload,
+backend, additional authentication or changes to the earlier films.

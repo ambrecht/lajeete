@@ -42,3 +42,6 @@ Additive validated `multiplane` scene with versioned bounded chair recipe and ex
 
 ## GENESIS 3.3 scoped spatial rendering budget
 Pure `engine/spatial-budget.ts` tracks physical buffer bounds and exact visual pose dirtiness. Actual spatial renderer adapters share it; unchanged buffers and duplicate poses do not resubmit GPU work. Depth Lab viewport visibility gates playback draws only, shared transport remains authoritative. Explicit Economy reduces raster only, not mesh/source or camera. No ordinary Cinema dependency or timeline changes; diagnostics and measured limits in SPATIAL_PERFORMANCE.
+
+## GENESIS 3.4 actual authored Gaussian experiment
+`domain/gaussian-recipe.ts` fixes exact original/generated Gaussian asset and bounds; `engine/gaussian-ply.ts` validates bounded uncompressed SH-DC-only Gaussian PLY before actual Spark decode. `renderers/gaussian.ts` uses pinned Spark2.5/Three r188, manual awaited update/sort and shared spatial raster/dirtiness; `useGaussian` serializes and coalesces with independent cancellation and static fallback. No extra clock, inference, provider network, local import upload or ordinary Cinema dependency. One authored ballroom static/A/D comparison, prior B/C still separate chair studies. See GAUSSIAN_SPLATS.

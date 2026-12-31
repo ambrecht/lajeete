@@ -83,6 +83,23 @@ for(const [width,height] of sizes){
     await expect(page.getByTestId("depth-pane")).toHaveAttribute("data-camera-x","0.120");
     await expect(page.getByTestId("depth-pane")).toHaveAttribute("data-triangles","84728");
     await page.screenshot({path:join(root,`depth-economy-${width}x${height}-${browserName}.png`),fullPage:true});
+    await page.goto("/camera-lab/gaussian");
+    await page.getByRole("button",{name:"Activate Gaussian renderer"}).click();
+    await expect(page.getByTestId("gaussian-renderer")).toHaveAttribute("data-render-state","ready",{timeout:25000});
+    await expect(page.getByTestId("gaussian-renderer")).toHaveAttribute("data-splat-count","27648");
+    await page.getByRole("slider",{name:"Gaussian camera timeline"}).evaluate(el=>{
+      const setter=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,"value")!.set!;
+      setter.call(el,"5.25");el.dispatchEvent(new Event("input",{bubbles:true}));el.dispatchEvent(new Event("change",{bubbles:true}));
+    });
+    await expect(page.getByTestId("gaussian-renderer")).toHaveAttribute("data-rendered-time","5.250",{timeout:20000});
+    await expect(page.getByTestId("gaussian-renderer")).toHaveAttribute("data-camera-x","0.120");
+    await page.screenshot({path:join(root,`gaussian-reference-${width}x${height}-${browserName}.png`),fullPage:true});
+    const gaussianWidth=Number(await page.getByTestId("gaussian-renderer").getAttribute("data-buffer-width"));
+    await page.getByRole("combobox",{name:"Gaussian preview quality"}).selectOption("economy");
+    await expect.poll(async()=>Number(await page.getByTestId("gaussian-renderer").getAttribute("data-buffer-width"))).toBeLessThan(gaussianWidth);
+    await expect(page.getByTestId("gaussian-renderer")).toHaveAttribute("data-splat-count","27648");
+    await page.screenshot({path:join(root,`gaussian-economy-${width}x${height}-${browserName}.png`),fullPage:true});
+
 
 
 
@@ -113,4 +130,12 @@ test("design review unsupported WebGL2 fallback",async({page,browserName})=>{
   await page.getByRole("button",{name:"Activate spatial renderer"}).click();
   await expect(page.getByTestId("spatial-renderer")).toHaveAttribute("data-render-state","fallback",{timeout:15000});
   await page.screenshot({path:join(root,`multiplane-fallback-1440x900-${browserName}.png`),fullPage:true});
+});
+
+test("design review Gaussian unavailable WebGL2 fallback",async({page,browserName})=>{
+  test.skip(process.env.PM_SCREENSHOTS!=="1","Run PM_SCREENSHOTS=1");
+  await mkdir(root,{recursive:true});await page.setViewportSize({width:1440,height:900});
+  await page.addInitScript(()=>{const native=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(this:HTMLCanvasElement,type:string,...args:unknown[]){if(type==="webgl2")return null;return Reflect.apply(native,this,[type,...args]);} as typeof native;});
+  await page.goto("/camera-lab/gaussian");await page.getByRole("button",{name:"Activate Gaussian renderer"}).click();await expect(page.getByTestId("gaussian-renderer")).toHaveAttribute("data-render-state","fallback",{timeout:15000});
+  await page.screenshot({path:join(root,`gaussian-fallback-1440x900-${browserName}.png`),fullPage:true});
 });
