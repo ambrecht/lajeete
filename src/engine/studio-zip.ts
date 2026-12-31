@@ -1,5 +1,5 @@
 import {z} from "zod";
-import {studioLimits,studioMediaPath,studioProjectSchema,type StudioSnapshot} from "../domain/studio";
+import {studioLimits,studioMediaPath,studioProjectSchema,studioProjectSchemaV1,parseStudioProject,type StudioSnapshot} from "../domain/studio";
 import {verifyStudioSnapshot} from "./studio-media";
 /** Strict standard ZIP STORED profile. No compression, ZIP64, extra fields,
  * encrypted entries, data descriptors, noncanonical names or external paths.
@@ -50,7 +50,7 @@ export async function decodeStoredZip(zip:Blob):Promise<Map<string,Uint8Array<Ar
  if(c!==end||expectedLocal!==centralOffset)throw Error("Unexpected ZIP trailing data.");
  return entries;
 }
-const archiveSchema=z.object({format:z.literal("photographia-mortalis-studio-archive-v1"),project:studioProjectSchema}).strict();
+const archiveSchema=z.object({format:z.literal("photographia-mortalis-studio-archive-v1"),project:z.union([studioProjectSchema,studioProjectSchemaV1])}).strict();
 export async function exportStudioZip(snapshot:StudioSnapshot):Promise<Blob>{
  const s=await verifyStudioSnapshot(snapshot),entries:ZipEntry[]=[{name:manifestName,bytes:encoder.encode(JSON.stringify({format:"photographia-mortalis-studio-archive-v1",project:s.project},null,2)+"\n")}];
  for(const a of s.project.assets){const e=s.media.find(e=>e.assetId===a.id)!;entries.push({name:studioMediaPath(a),bytes:new Uint8Array(await e.blob.arrayBuffer())});}
@@ -59,7 +59,7 @@ export async function exportStudioZip(snapshot:StudioSnapshot):Promise<Blob>{
 export async function importStudioZip(zip:Blob):Promise<StudioSnapshot>{
  const entries=await decodeStoredZip(zip),json=entries.get(manifestName);
  if(!json)throw Error("Missing versioned Studio project manifest.");
- const {project}=archiveSchema.parse(JSON.parse(decoder.decode(json)));
+ const {project:raw}=archiveSchema.parse(JSON.parse(decoder.decode(json))),project=parseStudioProject(raw);
  if(entries.size!==project.assets.length+1)throw Error("Archive contains unexpected or missing media.");
  const media=project.assets.map(a=>{const bytes=entries.get(studioMediaPath(a));if(!bytes)throw Error("Original media missing from archive.");return {assetId:a.id,blob:new Blob([bytes],{type:a.mime})};});
  return verifyStudioSnapshot({project,media});

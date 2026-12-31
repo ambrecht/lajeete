@@ -121,7 +121,7 @@ test("read valid legacy v1 record without mutating it; next save commits v2 orig
    return await new Promise<{stored:boolean;message:string}>(resolve=>{
     const tx=db.transaction("active-project","readwrite"),s=tx.objectStore("active-project"),read=s.get("current");let msg="";
     tx.oncomplete=()=>resolve({stored:true,message:""});tx.onabort=()=>resolve({stored:false,message:msg||tx.error?.message||"Unknown error"});
-    read.onsuccess=()=>{const r=read.result;const media=r.media.map((e:{assetId:string;bytes:ArrayBuffer;mime:string})=>({assetId:e.assetId,blob:new Blob([e.bytes],{type:e.mime})}));try{const write=s.put({schemaVersion:1,revision:r.revision,snapshot:{project:r.project,media}},"current");write.onerror=()=>{msg=write.error?.message??"";};}catch(e){msg=e instanceof Error?e.message:String(e);tx.abort();}};
+    read.onsuccess=()=>{const r=read.result;const media=r.media.map((e:{assetId:string;bytes:ArrayBuffer;mime:string})=>({assetId:e.assetId,blob:new Blob([e.bytes],{type:e.mime})}));try{const write=s.put({schemaVersion:1,revision:r.revision,snapshot:{project:{...r.project,schemaVersion:1},media}},"current");write.onerror=()=>{msg=write.error?.message??"";};}catch(e){msg=e instanceof Error?e.message:String(e);tx.abort();}};
    });
   }finally{db.close();}
  });

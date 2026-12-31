@@ -137,6 +137,15 @@ for(const [width,height] of sizes){
     await expect(page.getByTestId("studio-stage")).toHaveAttribute("data-layer-count","2");
     await expect(page.getByTestId("studio-raster")).toHaveAttribute("data-render-state","ready");await expect(page.getByTestId("studio-raster")).toHaveAttribute("data-rendered-time","3.750");
     await page.screenshot({path:join(root,`studio-edited-${width}x${height}-${browserName}.png`),fullPage:true});
+    await page.getByTestId("studio-scene").nth(1).click();await page.getByLabel("Scene rendering").selectOption("spatial");
+    await page.getByRole("slider",{name:"Foreground left",exact:true}).evaluate(el=>{const set=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,"value")!.set!;set.call(el,".18");el.dispatchEvent(new Event("input",{bubbles:true}));el.dispatchEvent(new Event("change",{bubbles:true}));});
+    await page.getByRole("slider",{name:"End world camera X",exact:true}).evaluate(el=>{const set=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,"value")!.set!;set.call(el,".12");el.dispatchEvent(new Event("input",{bubbles:true}));el.dispatchEvent(new Event("change",{bubbles:true}));});
+    await page.getByRole("slider",{name:"Studio preview timeline"}).evaluate(el=>{const setter=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,"value")!.set!;setter.call(el,"7");el.dispatchEvent(new Event("input",{bubbles:true}));el.dispatchEvent(new Event("change",{bubbles:true}));});
+    await expect(page.getByTestId("studio-raster")).toHaveAttribute("data-rendered-time","7.000");await expect(page.getByTestId("studio-raster")).toHaveAttribute("data-spatial-state","fallback");
+    await page.screenshot({path:join(root,`studio-spatial-static-${width}x${height}-${browserName}.png`),fullPage:true});
+    await page.getByRole("button",{name:"Activate spatial preview"}).click();await expect(page.getByTestId("studio-raster")).toHaveAttribute("data-spatial-state","ready",{timeout:20000});await expect(page.getByTestId("studio-raster")).toHaveAttribute("data-spatial-draw-calls","2");
+    await page.screenshot({path:join(root,`studio-spatial-active-${width}x${height}-${browserName}.png`),fullPage:true});
+    if(width===1440){await page.getByLabel("End world camera X").scrollIntoViewIfNeeded();await page.getByRole("complementary",{name:"Scene inspector"}).screenshot({path:join(root,`studio-spatial-inspector-${width}x${height}-${browserName}.png`)});}
 
 
 

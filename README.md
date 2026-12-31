@@ -47,3 +47,7 @@ See [SPATIAL_PERFORMANCE](docs/SPATIAL_PERFORMANCE.md) for reproducible, workloa
 ### Studio — local author round-trip
 
 Open `/studio`: import JPEG/PNG/WebP originals and one project-wide MP3/WAV/Ogg track, edit scene order/duration/two-keyframe 2D camera and cuts/dissolves, preview, explicitly save in versioned IndexedDB, export/import complete portable ZIP with original bytes. No network upload, no login. Local browser storage is not a backup or per-path privacy boundary; export ZIP regularly. Spatial authoring and rendered movie export remain pending. See [Studio contract](docs/STUDIO_LOCAL.md).
+
+### Studio authored spatial editing
+
+In Studio choose **Authored two planes** for your selected local photo, adjust foreground rectangle/depth and two bounded lateral world-camera keys, explicitly activate the actual WebGL2 preview. The same timeline and portable project ZIP now preserve the versioned recipe without altering original media; old v1 projects migrate to v2 in memory. Black gaps honestly show missing content. No AI or recovered geometry, no upload. See [authored spatial contract](docs/STUDIO_SPATIAL.md).

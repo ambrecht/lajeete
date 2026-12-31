@@ -162,3 +162,20 @@ no body/upload/external/root HTTP requests, actual play/pause/seek, switch
 while paused and playing, mute/rate/volume, missing-source recovery,
 rapid cancellation and portrait/landscape fit. Studio local Blob media paths
 are unaffected and its exact original-byte/ZIP tests remain required.
+
+### GENESIS 4.1 own-photo authored spatial Studio
+The exact verified `d966e680` lineage is merged on top of the publicly
+tested Studio + NOIR. Studio author photos remain independent local Blob
+URLs, never given the Pages prefix or transmitted. The new GPU source copy
+is local and independently released; WebGL2 scene renderers use authored
+foreground rectangle, near/far illustrative distances and bounded lateral
+world keyframes, not inferred depth or recovered hidden content.
+The same four spatial-authoring tests run mounted and against the actual
+anonymous Pages origin, including 2D→spatial playback/dissolve, real draw
+counts, local undo, exact source and recipe v2 ZIP/reload/fresh import
+raster replay, context-loss/URL revoke, forced unavailable and missing GPU
+source fallback preserving exact still and archive, 390px/keyboard and
+reduced motion. Network audit starts before local photo selection and
+permits only bodyless same-origin mounted GET/HEAD static requests. Prior
+Cinema NOIR/GUIDE, native camera experiments and local authoring remain
+gated. Actual physical-device GPU performance is not established.
