@@ -55,3 +55,37 @@ test("actual depth context loss retains independent planes and permits retry",as
   await expect(depth(page)).toHaveAttribute("data-render-state","fallback",{timeout:15000});await expect(depth(page).getByRole("status")).toContainText("context lost");await expect(depth(page).locator("img")).toBeVisible();await expect(planes(page)).toHaveAttribute("data-render-state","ready");
   await page.getByRole("button",{name:"Release both renderers"}).click();await page.getByRole("button",{name:"Activate both renderers"}).click();await expect(depth(page)).toHaveAttribute("data-render-state","ready",{timeout:15000});
 });
+
+test("same pose and paused reduced-motion seeks reuse actual drawing buffer and frame",async({page,browserName})=>{
+  await page.setViewportSize({width:1440,height:900});await page.emulateMedia({reducedMotion:"reduce"});
+  await page.goto("/camera-lab/depth-projection");if(!await activate(page,browserName))return;
+  for(const p of [depth(page),planes(page)]){await expect(p).toHaveAttribute("data-buffer-allocations","1");await expect(p).toHaveAttribute("data-render-count","1");}
+  const a=await depth(page).locator("canvas").screenshot();await seek(page,5.25);
+  for(const p of [depth(page),planes(page)]){await expect(p).toHaveAttribute("data-rendered-time","5.250");await expect(p).toHaveAttribute("data-render-count","1");await expect(p).toHaveAttribute("data-frame-reused","true");}
+  expect((await depth(page).locator("canvas").screenshot()).equals(a)).toBe(true);
+  await page.emulateMedia({reducedMotion:"no-preference"});await expect(depth(page)).toHaveAttribute("data-render-count","2");await expect(depth(page)).toHaveAttribute("data-camera-x","0.120");
+});
+test("quality reduces drawing raster only and reference restoration is pixel-identical",async({page,browserName})=>{
+  await page.setViewportSize({width:1440,height:900});await page.goto("/camera-lab/depth-projection");if(!await activate(page,browserName))return;
+  await seek(page,1.75);await expect(depth(page)).toHaveAttribute("data-rendered-time","1.750");const a=await depth(page).locator("canvas").screenshot();
+  const width=Number(await depth(page).getAttribute("data-buffer-width")),height=Number(await depth(page).getAttribute("data-buffer-height"));
+  await page.getByRole("combobox",{name:"Spatial preview quality"}).selectOption("economy");
+  await expect(depth(page)).toHaveAttribute("data-buffer-width",String(Math.floor(width/2)));await expect(depth(page)).toHaveAttribute("data-buffer-height",String(Math.floor(height/2)));
+  await expect(depth(page)).toHaveAttribute("data-buffer-allocations","2");await expect(depth(page)).toHaveAttribute("data-vertices","43200");await expect(depth(page)).toHaveAttribute("data-triangles","84728");await expect(depth(page)).toHaveAttribute("data-camera-x","-0.120");
+  expect((await depth(page).locator("canvas").screenshot()).equals(a)).toBe(false);
+  await page.getByRole("combobox",{name:"Spatial preview quality"}).selectOption("reference");await expect(depth(page)).toHaveAttribute("data-buffer-width",String(width));await expect(depth(page)).toHaveAttribute("data-buffer-allocations","3");
+  expect((await depth(page).locator("canvas").screenshot()).equals(a)).toBe(true);
+});
+test("offscreen mobile playback defers draws, re-entry catches up, paused seek stays exact",async({page,browserName})=>{
+  await page.setViewportSize({width:390,height:844});await page.goto("/camera-lab/depth-projection");if(!await activate(page,browserName))return;
+  await page.getByRole("button",{name:"Play depth camera"}).click();await page.evaluate(()=>window.scrollTo(0,0));
+  await expect(depth(page)).toHaveAttribute("data-render-visible","false");
+  const count=Number(await depth(page).getAttribute("data-render-count")),start=Number((await page.getByTestId("depth-time").innerText()).split("/")[0]);
+  await expect.poll(async()=>Number((await page.getByTestId("depth-time").innerText()).split("/")[0]),{timeout:10000}).toBeGreaterThan(start+.5);
+  await expect(page.getByRole("button",{name:"Pause depth camera"})).toBeEnabled();
+  expect(Number(await depth(page).getAttribute("data-render-count"))).toBe(count);
+  await depth(page).scrollIntoViewIfNeeded();await expect(depth(page)).toHaveAttribute("data-render-visible","true");
+  await expect.poll(async()=>Number(await depth(page).getAttribute("data-render-count"))).toBeGreaterThan(count);
+  await page.getByRole("button",{name:"Pause depth camera"}).click();await seek(page,1.75);
+  for(const p of [depth(page),planes(page)]){await expect(p).toHaveAttribute("data-rendered-time","1.750");await expect(p).toHaveAttribute("data-camera-x","-0.120");}
+});

@@ -28,3 +28,9 @@
 - Deterministic documented 240×180 positive uint16 depth data derived solely from an existing original and manual mask. Pure calibrated pinhole back-projection and indexed discontinuity-aware mesh.
 - Actual isolated WebGL2 still/two-plane/depth comparison, shared bounded camera path, disclosed optional synthetic fill, center-preserving reduced motion and resource cleanup/fallback.
 - Explicit no-inference/no-reconstruction limits; no provider/model/dependency changes, original Cinema and hybrid study retained.
+
+## 0.3.3 — GENESIS 3.3 spatial performance development branch
+- Bounded exact drawing buffer and dirty pose reuse, shared by actual spatial renderers.
+- Explicit opt-in Economy lower-raster comparison and offscreen playback draw deferral; shared clock/paused seek remain exact.
+- 16-bit indices safely halve index buffer bytes, unchanged 43,200 vertices and 84,728 faces.
+- Reproducible reference/economy/hybrid benchmark, actual browser and pixel regression checks; no new renderer or dependency.

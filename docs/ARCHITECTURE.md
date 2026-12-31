@@ -39,3 +39,6 @@ Additive validated `multiplane` scene with versioned bounded chair recipe and ex
 
 ## GENESIS 3.2 authored depth study
 `domain/depth-recipe.ts` declares a versioned positive bundled raw depth asset, `engine/depth-mesh.ts` pure decoder/pinhole back-projection/triangle omission, `renderers/depth-projection.ts` genuine Three WebGL2 adapter. The isolated laboratory shares prior camera calibration with two actual renderers and a matched still; opt-in load, independent fallback, release and reduced-motion controls. No depth timeline dispatch, neural inference, external runtime or protected media. See DEPTH_PROJECTION.
+
+## GENESIS 3.3 scoped spatial rendering budget
+Pure `engine/spatial-budget.ts` tracks physical buffer bounds and exact visual pose dirtiness. Actual spatial renderer adapters share it; unchanged buffers and duplicate poses do not resubmit GPU work. Depth Lab viewport visibility gates playback draws only, shared transport remains authoritative. Explicit Economy reduces raster only, not mesh/source or camera. No ordinary Cinema dependency or timeline changes; diagnostics and measured limits in SPATIAL_PERFORMANCE.

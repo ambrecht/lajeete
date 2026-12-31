@@ -141,7 +141,7 @@ export default function MultiplaneLab(){
           data-rendered-time={diagnostics?.time.toFixed(3)??""} data-camera-x={diagnostics?format(diagnostics.cameraX):""}
           data-relative-projection={diagnostics?format(diagnostics.relativeProjectionX):""}
           data-textures={diagnostics?.textures??""} data-geometries={diagnostics?.geometries??""} data-draw-calls={diagnostics?.drawCalls??""}
-          data-buffer-width={diagnostics?.bufferWidth??""}
+          data-buffer-width={diagnostics?.bufferWidth??""} data-render-count={diagnostics?.renderCount??""} data-buffer-allocations={diagnostics?.bufferAllocations??""} data-frame-reused={diagnostics?.frameReused??""}
           data-disposed-textures={disposal?.textures??""} data-disposed-geometries={disposal?.geometries??""}>
           {enabled&&<canvas key={generation} ref={canvas} aria-label="Rendered WebGL2 two-plane scene" className={status==="ready"?styles.visibleCanvas:styles.hiddenCanvas}/>}
           {status!=="ready"&&(!imageFailed?<img src={spatialAssets.original} alt={STATIC_ALT} style={{transform:`scale(${matchedReferenceScale})`}}/>:<p className={styles.empty}>Original photograph unavailable.</p>)}

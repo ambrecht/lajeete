@@ -1,0 +1,372 @@
+{
+  "commit": "78badcf510b92a5b09ae64833adb285c9a48eeb1",
+  "browser": "158.0.8127.0",
+  "softwareRenderer": "ANGLE SwiftShader",
+  "viewport": "1440x900",
+  "deviceScaleFactor": 1,
+  "depth": [
+    {
+      "mode": "reference",
+      "elapsedMs": 7328.899999999989,
+      "rafIntervalMs": {
+        "n": 111,
+        "median": 66.69999999999982,
+        "p95": 116.69999999999982,
+        "max": 866.5999999999999
+      },
+      "finalTime": "7",
+      "cameraSampleTimeMaximumDifference": 0,
+      "initial": [
+        {
+          "time": 0,
+          "drawCalls": 2,
+          "bufferWidth": 432,
+          "bufferHeight": 324,
+          "renderCount": 1,
+          "bufferAllocations": 1,
+          "visible": "true"
+        },
+        {
+          "time": 0,
+          "drawCalls": 2,
+          "bufferWidth": 432,
+          "bufferHeight": 324,
+          "renderCount": 1,
+          "bufferAllocations": 1,
+          "visible": "true"
+        }
+      ],
+      "final": [
+        {
+          "time": 7,
+          "drawCalls": 2,
+          "bufferWidth": 432,
+          "bufferHeight": 324,
+          "renderCount": 108,
+          "bufferAllocations": 1,
+          "visible": "true"
+        },
+        {
+          "time": 7,
+          "drawCalls": 2,
+          "bufferWidth": 432,
+          "bufferHeight": 324,
+          "renderCount": 108,
+          "bufferAllocations": 1,
+          "visible": "true"
+        }
+      ]
+    },
+    {
+      "mode": "reference",
+      "elapsedMs": 7365.5,
+      "rafIntervalMs": {
+        "n": 100,
+        "median": 66.69999999999982,
+        "p95": 166.69999999999982,
+        "max": 966.5999999999999
+      },
+      "finalTime": "7",
+      "cameraSampleTimeMaximumDifference": 0,
+      "initial": [
+        {
+          "time": 0,
+          "drawCalls": 2,
+          "bufferWidth": 432,
+          "bufferHeight": 324,
+          "renderCount": 1,
+          "bufferAllocations": 1,
+          "visible": "true"
+        },
+        {
+          "time": 0,
+          "drawCalls": 2,
+          "bufferWidth": 432,
+          "bufferHeight": 324,
+          "renderCount": 1,
+          "bufferAllocations": 1,
+          "visible": "true"
+        }
+      ],
+      "final": [
+        {
+          "time": 7,
+          "drawCalls": 2,
+          "bufferWidth": 432,
+          "bufferHeight": 324,
+          "renderCount": 99,
+          "bufferAllocations": 1,
+          "visible": "true"
+        },
+        {
+          "time": 7,
+          "drawCalls": 2,
+          "bufferWidth": 432,
+          "bufferHeight": 324,
+          "renderCount": 99,
+          "bufferAllocations": 1,
+          "visible": "true"
+        }
+      ]
+    },
+    {
+      "mode": "reference",
+      "elapsedMs": 7335.100000000011,
+      "rafIntervalMs": {
+        "n": 116,
+        "median": 66.60000000000036,
+        "p95": 116.69999999999993,
+        "max": 1200.0000000000002
+      },
+      "finalTime": "7",
+      "cameraSampleTimeMaximumDifference": 0,
+      "initial": [
+        {
+          "time": 0,
+          "drawCalls": 2,
+          "bufferWidth": 432,
+          "bufferHeight": 324,
+          "renderCount": 1,
+          "bufferAllocations": 1,
+          "visible": "true"
+        },
+        {
+          "time": 0,
+          "drawCalls": 2,
+          "bufferWidth": 432,
+          "bufferHeight": 324,
+          "renderCount": 1,
+          "bufferAllocations": 1,
+          "visible": "true"
+        }
+      ],
+      "final": [
+        {
+          "time": 7,
+          "drawCalls": 2,
+          "bufferWidth": 432,
+          "bufferHeight": 324,
+          "renderCount": 113,
+          "bufferAllocations": 1,
+          "visible": "true"
+        },
+        {
+          "time": 7,
+          "drawCalls": 2,
+          "bufferWidth": 432,
+          "bufferHeight": 324,
+          "renderCount": 113,
+          "bufferAllocations": 1,
+          "visible": "true"
+        }
+      ]
+    },
+    {
+      "mode": "economy",
+      "elapsedMs": 7312.100000000023,
+      "rafIntervalMs": {
+        "n": 145,
+        "median": 50,
+        "p95": 83.39999999999964,
+        "max": 750
+      },
+      "finalTime": "7",
+      "cameraSampleTimeMaximumDifference": 0,
+      "initial": [
+        {
+          "time": 0,
+          "drawCalls": 2,
+          "bufferWidth": 216,
+          "bufferHeight": 162,
+          "renderCount": 1,
+          "bufferAllocations": 1,
+          "visible": "true"
+        },
+        {
+          "time": 0,
+          "drawCalls": 2,
+          "bufferWidth": 216,
+          "bufferHeight": 162,
+          "renderCount": 1,
+          "bufferAllocations": 1,
+          "visible": "true"
+        }
+      ],
+      "final": [
+        {
+          "time": 7,
+          "drawCalls": 2,
+          "bufferWidth": 216,
+          "bufferHeight": 162,
+          "renderCount": 139,
+          "bufferAllocations": 1,
+          "visible": "true"
+        },
+        {
+          "time": 7,
+          "drawCalls": 2,
+          "bufferWidth": 216,
+          "bufferHeight": 162,
+          "renderCount": 139,
+          "bufferAllocations": 1,
+          "visible": "true"
+        }
+      ]
+    },
+    {
+      "mode": "economy",
+      "elapsedMs": 7347.5,
+      "rafIntervalMs": {
+        "n": 138,
+        "median": 50,
+        "p95": 100,
+        "max": 833.2
+      },
+      "finalTime": "7",
+      "cameraSampleTimeMaximumDifference": 0,
+      "initial": [
+        {
+          "time": 0,
+          "drawCalls": 2,
+          "bufferWidth": 216,
+          "bufferHeight": 162,
+          "renderCount": 1,
+          "bufferAllocations": 1,
+          "visible": "true"
+        },
+        {
+          "time": 0,
+          "drawCalls": 2,
+          "bufferWidth": 216,
+          "bufferHeight": 162,
+          "renderCount": 1,
+          "bufferAllocations": 1,
+          "visible": "true"
+        }
+      ],
+      "final": [
+        {
+          "time": 7,
+          "drawCalls": 2,
+          "bufferWidth": 216,
+          "bufferHeight": 162,
+          "renderCount": 137,
+          "bufferAllocations": 1,
+          "visible": "true"
+        },
+        {
+          "time": 7,
+          "drawCalls": 2,
+          "bufferWidth": 216,
+          "bufferHeight": 162,
+          "renderCount": 137,
+          "bufferAllocations": 1,
+          "visible": "true"
+        }
+      ]
+    },
+    {
+      "mode": "economy",
+      "elapsedMs": 7305.700000000012,
+      "rafIntervalMs": {
+        "n": 142,
+        "median": 50,
+        "p95": 83.40000000000009,
+        "max": 783.3999999999999
+      },
+      "finalTime": "7",
+      "cameraSampleTimeMaximumDifference": 0,
+      "initial": [
+        {
+          "time": 0,
+          "drawCalls": 2,
+          "bufferWidth": 216,
+          "bufferHeight": 162,
+          "renderCount": 1,
+          "bufferAllocations": 1,
+          "visible": "true"
+        },
+        {
+          "time": 0,
+          "drawCalls": 2,
+          "bufferWidth": 216,
+          "bufferHeight": 162,
+          "renderCount": 1,
+          "bufferAllocations": 1,
+          "visible": "true"
+        }
+      ],
+      "final": [
+        {
+          "time": 7,
+          "drawCalls": 2,
+          "bufferWidth": 216,
+          "bufferHeight": 162,
+          "renderCount": 139,
+          "bufferAllocations": 1,
+          "visible": "true"
+        },
+        {
+          "time": 7,
+          "drawCalls": 2,
+          "bufferWidth": 216,
+          "bufferHeight": 162,
+          "renderCount": 139,
+          "bufferAllocations": 1,
+          "visible": "true"
+        }
+      ]
+    }
+  ],
+  "hybrid": {
+    "elapsedMs": 25400.199999999975,
+    "rafIntervalMs": {
+      "n": 1144,
+      "median": 16.700000000000045,
+      "p95": 49.900000000000546,
+      "max": 616.5999999999985
+    },
+    "states": [
+      {
+        "atMs": 3017.7999999999765,
+        "scene": "study-spatial-a",
+        "state": "loading",
+        "localTime": 0.001
+      },
+      {
+        "atMs": 3184.499999999977,
+        "scene": "study-spatial-a",
+        "state": "ready",
+        "localTime": 0.195
+      },
+      {
+        "atMs": 13017.399999999976,
+        "scene": "study-spatial-b",
+        "state": "loading",
+        "localTime": 0.001
+      },
+      {
+        "atMs": 13250.699999999977,
+        "scene": "study-spatial-b",
+        "state": "ready",
+        "localTime": 0.265
+      }
+    ],
+    "releases": [
+      {
+        "atMs": 10050.899999999976,
+        "scene": "study-spatial-a",
+        "textures": 0,
+        "geometries": 0
+      },
+      {
+        "atMs": 20033.799999999977,
+        "scene": "study-spatial-b",
+        "textures": 0,
+        "geometries": 0
+      }
+    ],
+    "finalTime": "25"
+  },
+  "notes": "Local optimized software-browser observations; requestAnimationFrame callback cadence, not actual presented frames or physical GPU FPS. Sequential workload runs, no independent hardware baseline. No throttling or provider calls."
+}

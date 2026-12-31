@@ -1,7 +1,9 @@
 # Known limitations
 
-- Owner-approved source repository is ambrecht/lajeete. Hosting publication separately controlled; current stable hosted Cinema stays GENESIS 1.0 until authorized verified deployment. No unrelated project or production changes.
+- Owner-approved source repository is ambrecht/lajeete. Hosting publication separately controlled; protected Vercel test remains GENESIS 1.0; separately approved GitHub Pages public release is managed on its own branch. No unrelated project or production changes.
 - Reader is limited; no full visual Studio, Archive, multi-track audio, persistence, portable project ZIP or provider integration. Camera Lab two-keyframe 2D, isolated two-plane, authored depth and bounded hybrid Cinema exist; general scene import and depth timeline dispatch remain open.
 - Manual spatial mask and interpolated wall/floor show possible edge/texture artifacts; baked shadows do not move with chair. Authored layer spacing not measured actual geometry. Narrow truck only; a separate authored 16-bit depth grid and perspective mesh is now implemented, but no inferred/metric depth, recovered hidden detail, face identity preservation, Gaussian splat or arbitrary orbit. Depth edge omissions and synthetic fill are visible limitations.
 - Synthetic guide audio and generated photographic assets clearly provisional. Browser autoplay intentionally disallowed. Photo preloading best effort, no bounded general asset cache.
 - Hardware WebGL2 may differ; unsupported/blocked context yields explicit static fallback. No physical iOS/Android, measured A/V output sync, large GPU performance, Core Web Vitals or full publication/security/accessibility audit claims.
+
+- Software spatial comparison cadence remains machine/workload dependent and may exceed the provisional 33 ms target; reference/economy raster budget does not guarantee hardware performance. No GPU presented FPS claim.

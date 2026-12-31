@@ -87,7 +87,8 @@ export function SpatialSceneLayer({sceneId,fallback,background,foreground,camera
     data-render-state={renderState} data-local-time={localTime.toFixed(3)}
     data-rendered-time={actual?diagnostics?.time.toFixed(3):""}
     data-camera-x={actual?diagnostics?.cameraX.toFixed(3):""} data-textures={actual?diagnostics?.textures:""}
-    data-geometries={actual?diagnostics?.geometries:""} data-draw-calls={actual?diagnostics?.drawCalls:""}>
+    data-geometries={actual?diagnostics?.geometries:""} data-draw-calls={actual?diagnostics?.drawCalls:""}
+    data-render-count={actual?diagnostics?.renderCount:""} data-buffer-allocations={actual?diagnostics?.bufferAllocations:""} data-frame-reused={actual?diagnostics?.frameReused:""}>
     {enabled&&<canvas ref={canvas} className={actual?styles.active:styles.inactive} aria-label="Actual WebGL2 prepared two-plane scene"/>}
     {!actual&&(imageFailed?<div className={styles.empty} role="status">MEDIA UNAVAILABLE · original photograph missing</div>:
       <img ref={image} className={styles.photo} src={fallback.src} alt={fallback.alt??fallback.label} style={{transform:`scale(${matchedReferenceScale})`}} onError={()=>setImageFailed(true)} draggable={false}/>)}

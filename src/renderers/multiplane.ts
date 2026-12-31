@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import {spatialBufferTarget,SpatialRenderBudget,type SpatialQuality} from "../engine/spatial-budget";
 import {horizontalFovRadians,sampleWorldCamera} from "../engine/camera";
 import {calibratedPlaneSize,multiplaneProgram,neutralWorldPose,spatialCalibration,spatialAssets,type SpatialLayerAssets} from "../engine/spatial-demo";
 import type {WorldCamera} from "../domain/camera";
@@ -27,6 +28,8 @@ export class MultiplaneRenderer implements SceneRenderer{
   private readonly renderer:THREE.WebGLRenderer;
   private readonly scene=new THREE.Scene();
   private readonly camera=new THREE.PerspectiveCamera();
+  private readonly budget=new SpatialRenderBudget();
+  private previous:RendererDiagnostics|null=null;
   private readonly abort=new AbortController();
   private readonly textures:THREE.Texture[]=[];
   private readonly meshes:THREE.Mesh<THREE.PlaneGeometry,THREE.MeshBasicMaterial>[]=[];
@@ -85,13 +88,13 @@ export class MultiplaneRenderer implements SceneRenderer{
     add(foreground,c.foregroundZ,c.sourceWidth,c.sourceHeight,true);
     this.loaded=true;
   }
-  resize(width:number,height:number,pixelRatio=1){
+  resize(width:number,height:number,pixelRatio=1,quality:SpatialQuality="reference"){
     if(this.disposed||this.failed)return;
-    if(!Number.isFinite(width)||!Number.isFinite(height)||width<1||height<1)return;
-    const dpr=Math.max(1,Math.min(1.5,Number.isFinite(pixelRatio)?pixelRatio:1));
-    this.renderer.setPixelRatio(dpr);
-    this.renderer.setSize(Math.round(width),Math.round(height),false);
-    this.camera.aspect=width/height;
+    const target=spatialBufferTarget(width,height,pixelRatio,quality);if(!target)return;
+    // setDrawingBufferSize writes once; repeated same-size observer callbacks
+    // must not clear the canvas or allocate an identical framebuffer.
+    this.budget.resize(target,(w,h)=>this.renderer.setDrawingBufferSize(w,h,1));
+    this.camera.aspect=target.aspect;
   }
   renderAt(seconds:number,reducedMotion=false):RendererDiagnostics{
     if(!this.loaded||this.disposed||this.failed)throw new Error("Renderer not ready");
@@ -99,20 +102,23 @@ export class MultiplaneRenderer implements SceneRenderer{
     if(context.isContextLost())throw new Error("WebGL context lost");
     const time=Math.max(0,Math.min(this.program.duration,Number.isFinite(seconds)?seconds:0));
     const pose=reducedMotion?neutralWorldPose:sampleWorldCamera(this.program,time);
+    if(this.previous&&!this.budget.needsRender(pose))return {...this.previous,time,frameReused:true};
     this.camera.position.set(...pose.position);
     this.camera.quaternion.set(...pose.orientation);
     this.camera.fov=horizontalToVertical(horizontalFovRadians(pose.focalLengthMm,pose.sensorWidthMm),this.camera.aspect);
     this.camera.updateProjectionMatrix();this.camera.updateMatrixWorld(true);
     this.renderer.render(this.scene,this.camera);
+    this.budget.painted(pose);
     const near=new THREE.Vector3(0,0,c.foregroundZ).project(this.camera);
     const far=new THREE.Vector3(0,0,c.backgroundZ).project(this.camera);
-    return {time,cameraX:pose.position[0],relativeProjectionX:near.x-far.x,
+    return this.previous={time,cameraX:pose.position[0],relativeProjectionX:near.x-far.x,
+      renderCount:this.budget.renderCount,bufferAllocations:this.budget.bufferAllocations,frameReused:false,
       textures:this.renderer.info.memory.textures,geometries:this.renderer.info.memory.geometries,drawCalls:this.renderer.info.render.calls,
       bufferWidth:this.canvas.width,bufferHeight:this.canvas.height};
   }
   dispose():DisposalDiagnostics{
     if(this.disposed)return this.disposal;
-    this.disposed=true;this.abort.abort();this.canvas.removeEventListener("webglcontextlost",this.lost);
+    this.disposed=true;this.previous=null;this.abort.abort();this.canvas.removeEventListener("webglcontextlost",this.lost);
     for(const mesh of this.meshes){this.scene.remove(mesh);mesh.geometry.dispose();mesh.material.dispose();}
     for(const texture of this.textures)texture.dispose();
     this.meshes.length=0;this.textures.length=0;

@@ -45,6 +45,7 @@ describe("authored depth grid and calibrated mesh",()=>{
   });
   it("real mesh is deterministic, all retained faces meet threshold",()=>{
     const grid=decodeAuthoredDepth(bytes()),a=buildDepthMesh(grid),b=buildDepthMesh(grid);
+    expect(a.indices).toBeInstanceOf(Uint16Array);expect(a.indices.byteLength).toBe(508368);
     expect(a.vertices).toBe(43200);expect(a.possibleTriangles).toBe(85562);expect(a.triangles+a.omittedTriangles).toBe(a.possibleTriangles);
     expect(a.omittedTriangles).toBeGreaterThan(0);expect(a.omittedTriangles).toBeLessThan(10000);
     expect(a.positions).toEqual(b.positions);expect(a.indices).toEqual(b.indices);expect(a.uv).toEqual(b.uv);

@@ -4,7 +4,7 @@ const c=chairRecipeV1.calibration;
 
 export interface DepthGrid {width:number;height:number;millimeters:Uint16Array;minMm:number;maxMm:number}
 export interface DepthMeshData {
-  positions:Float32Array;uv:Float32Array;indices:Uint32Array;
+  positions:Float32Array;uv:Float32Array;indices:Uint16Array;
   vertices:number;triangles:number;omittedTriangles:number;possibleTriangles:number;
   minMm:number;maxMm:number;
 }
@@ -38,6 +38,7 @@ export function buildDepthMesh(grid:DepthGrid,jumpMm:number=recipe.discontinuity
   if(!Number.isInteger(w)||!Number.isInteger(h)||w<2||h<2||w>recipe.gridWidth||h>recipe.gridHeight||mm.length!==w*h||
      !Number.isFinite(jumpMm)||jumpMm<=0||jumpMm>recipe.maximumMm)throw new Error("Invalid depth grid dimensions or discontinuity threshold");
   const vertices=w*h;
+  if(vertices>65536)throw new Error("Depth grid exceeds uint16 index capacity");
   const positions=new Float32Array(vertices*3),uv=new Float32Array(vertices*2);
   let minMm=Infinity,maxMm=-Infinity;
   for(let y=0;y<h;y++)for(let x=0;x<w;x++){
@@ -49,7 +50,7 @@ export function buildDepthMesh(grid:DepthGrid,jumpMm:number=recipe.discontinuity
     minMm=Math.min(minMm,value);maxMm=Math.max(maxMm,value);
   }
   const possibleTriangles=(w-1)*(h-1)*2;
-  const indices=new Uint32Array(possibleTriangles*3);let cursor=0,omittedTriangles=0;
+  const indices=new Uint16Array(possibleTriangles*3);let cursor=0,omittedTriangles=0;
   const face=(a:number,b:number,c:number)=>{
     if(Math.max(mm[a],mm[b],mm[c])-Math.min(mm[a],mm[b],mm[c])>jumpMm){omittedTriangles++;return;}
     indices[cursor++]=a;indices[cursor++]=b;indices[cursor++]=c;
