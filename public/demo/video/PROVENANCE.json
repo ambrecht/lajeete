@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "kind": "AUTHORED_PREPARED_IMAGE_PLANE_VIDEO_NOT_GENERATIVE_MODEL",
+  "source": "../images/03-ballroom.jpg",
+  "sourceSha256": "f0917d8de611a8e8b6156b63bfcee6286efd92829582680592d4c492003b3693",
+  "dimensions": [
+    960,
+    720
+  ],
+  "fps": 24,
+  "frames": 168,
+  "durationSeconds": 7,
+  "silent": true,
+  "camera": "Same numeric bounded 7s x truck interpreted as 2D crop, scale1.08, centerX=.5+x/(7.2*.72), piecewise smoothstep; no real spatial projection. Bicubic source crop at fixed 24fps sample times i/24.",
+  "keys": [
+    [
+      0,
+      0
+    ],
+    [
+      1.75,
+      -0.12
+    ],
+    [
+      3.5,
+      0
+    ],
+    [
+      5.25,
+      0.12
+    ],
+    [
+      7,
+      0
+    ]
+  ],
+  "ffmpeg": "ffmpeg version 7.1.6-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "outputs": [
+    {
+      "file": "ballroom-prepared-camera.mp4",
+      "sha256": "24fbc20c1f4e47d91604b53cd9b218fcebf1b2d033e45b533c60f007dcea3b43",
+      "bytes": 1323371,
+      "options": [
+        "-c:v",
+        "libx264",
+        "-preset",
+        "medium",
+        "-crf",
+        "20",
+        "-pix_fmt",
+        "yuv420p",
+        "-g",
+        "24",
+        "-movflags",
+        "+faststart"
+      ]
+    },
+    {
+      "file": "ballroom-prepared-camera.webm",
+      "sha256": "8a8672ac7fbb1c41e858ac4aad26ba0969d295940a4cb860a9eee65a0acc3e18",
+      "bytes": 882964,
+      "options": [
+        "-c:v",
+        "libvpx-vp9",
+        "-b:v",
+        "0",
+        "-crf",
+        "31",
+        "-pix_fmt",
+        "yuv420p",
+        "-g",
+        "24",
+        "-row-mt",
+        "1",
+        "-deadline",
+        "good",
+        "-cpu-used",
+        "4"
+      ]
+    }
+  ],
+  "limitations": "No generative video model, inferred new detail, external clip, real room, optical camera or copyrighted film source. Native video playback capability tested separately."
+}

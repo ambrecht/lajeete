@@ -1,2 +1,4 @@
 .importPanel label{display:block;color:#bbb;font:11px/1.5 var(--mono);margin:14px 0 10px}.importPanel input{display:block;max-width:100%;margin-top:7px;font:11px var(--mono)}.importPanel button{padding:10px;font:11px var(--mono);min-height:42px}.importStatus{overflow-wrap:anywhere}.importPanel a{text-decoration:underline}
 .sourceName{overflow-wrap:anywhere;word-break:break-word}
+
+.video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;background:#000}

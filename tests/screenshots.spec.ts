@@ -99,6 +99,19 @@ for(const [width,height] of sizes){
     await expect.poll(async()=>Number(await page.getByTestId("gaussian-renderer").getAttribute("data-buffer-width"))).toBeLessThan(gaussianWidth);
     await expect(page.getByTestId("gaussian-renderer")).toHaveAttribute("data-splat-count","27648");
     await page.screenshot({path:join(root,`gaussian-economy-${width}x${height}-${browserName}.png`),fullPage:true});
+    await page.goto("/camera-lab/video");
+    await expect.poll(()=>page.getByTestId("video-static").locator("img").evaluate(el=>(el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+    await page.screenshot({path:join(root,`video-inactive-${width}x${height}-${browserName}.png`),fullPage:true});
+    await page.getByRole("button",{name:"Activate native video"}).click();
+    await expect(page.getByTestId("native-video-pane")).toHaveAttribute("data-render-state","ready",{timeout:20000});
+    await page.getByRole("slider",{name:"Native video timeline"}).evaluate(el=>{
+      const setter=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,"value")!.set!;setter.call(el,"5.25");el.dispatchEvent(new Event("input",{bubbles:true}));el.dispatchEvent(new Event("change",{bubbles:true}));
+    });
+    await expect(page.getByTestId("native-video-pane")).toHaveAttribute("data-seeking","false");
+    await expect.poll(async()=>Math.abs(Number(await page.getByTestId("native-video-pane").getAttribute("data-native-time"))-5.25)).toBeLessThan(.015);
+    await page.evaluate(()=>new Promise<void>(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r()))));
+    await page.screenshot({path:join(root,`video-active-${width}x${height}-${browserName}.png`),fullPage:true});
+
 
 
 
@@ -138,4 +151,14 @@ test("design review Gaussian unavailable WebGL2 fallback",async({page,browserNam
   await page.addInitScript(()=>{const native=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(this:HTMLCanvasElement,type:string,...args:unknown[]){if(type==="webgl2")return null;return Reflect.apply(native,this,[type,...args]);} as typeof native;});
   await page.goto("/camera-lab/gaussian");await page.getByRole("button",{name:"Activate Gaussian renderer"}).click();await expect(page.getByTestId("gaussian-renderer")).toHaveAttribute("data-render-state","fallback",{timeout:15000});
   await page.screenshot({path:join(root,`gaussian-fallback-1440x900-${browserName}.png`),fullPage:true});
+});
+
+test("design review native video fallback",async({page,browserName})=>{
+  test.skip(process.env.PM_SCREENSHOTS!=="1","Run PM_SCREENSHOTS=1");await mkdir(root,{recursive:true});await page.setViewportSize({width:1440,height:900});
+  await page.route("**/demo/video/ballroom-prepared-camera.*",r=>r.fulfill({status:404,body:"Missing"}));await page.goto("/camera-lab/video");await page.getByRole("button",{name:"Activate native video"}).click();await expect(page.getByTestId("native-video-pane")).toHaveAttribute("data-render-state","fallback",{timeout:20000});await page.screenshot({path:join(root,`video-fallback-1440x900-${browserName}.png`),fullPage:true});
+});
+test("design review actual compatible local video import",async({page,browserName})=>{
+  test.skip(process.env.PM_SCREENSHOTS!=="1","Run PM_SCREENSHOTS=1");await mkdir(root,{recursive:true});await page.setViewportSize({width:1440,height:900});await page.goto("/camera-lab/video");
+  await page.locator('input[type="file"]').setInputFiles("public/demo/video/ballroom-prepared-camera.mp4");await expect(page.getByRole("status").filter({hasText:"Local video validated by browser"})).toBeVisible({timeout:15000});await page.getByRole("button",{name:"Activate native video"}).click();await expect(page.getByTestId("native-video-pane")).toHaveAttribute("data-render-state","ready",{timeout:20000});
+  await page.screenshot({path:join(root,`video-local-import-1440x900-${browserName}.png`),fullPage:true});
 });
