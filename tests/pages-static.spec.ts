@@ -321,3 +321,37 @@ test("mounted native video E has exact published assets, download paths and no r
  expect(requests.some(url=>url.startsWith(expectedOrigin+mount+"/demo/video/ballroom-prepared-camera."))).toBe(true);
  expect(requests.filter(url=>!assertMounted(url))).toEqual([]);expect(failures).toEqual([]);
 });
+
+test("same-shot B/C mounted asset integrity and navigation from A, D and E",async({page,request})=>{
+ const requests:string[]=[];const failures:string[]=[];
+ page.on("request",r=>{if(/^https?:/.test(r.url()))requests.push(r.url());});
+ page.on("response",r=>{if(r.status()>=400)failures.push(r.url()+" "+r.status());});
+ const route=mount+"/camera-lab/ballroom-spatial/";
+ for(const from of ["/camera-lab/","/camera-lab/gaussian/","/camera-lab/video/"]){
+  await page.goto(mount+from);
+  await page.getByRole("link",{name:/Same-shot ballroom|BALLROOM B \+ C|B \+ C \/ same-shot ballroom/i}).first().click();
+  await expect(page).toHaveURL(route);
+ }
+ const panes=["ballroom-static","ballroom-planes","ballroom-depth"];
+ for(const id of panes){const img=page.getByTestId(id).locator("img");await expect(img).toHaveAttribute("src",mount+"/demo/images/03-ballroom.jpg");await expect.poll(()=>img.evaluate(i=>(i as HTMLImageElement).naturalWidth)).toBe(960);}
+ const preview=page.getByAltText("Grayscale visualization of authored ballroom depth");
+ await expect(preview).toHaveAttribute("src",mount+"/demo/ballroom/ballroom-depth-preview.png");
+ await expect.poll(()=>preview.evaluate(i=>(i as HTMLImageElement).naturalWidth)).toBe(240);
+ for(const [file,sha] of [["ballroom-authored-depth.u16","469dea815247ce5cc8328d73fc700bb36cc9ed8e65630753b2b9f66f8a0dab21"],["ballroom-depth-preview.png","e7153634779c2f1275cecf0f5afaea046e69432154403c04845cc2ccb45b73af"]]){
+  const response=await request.get(mount+"/demo/ballroom/"+file);expect(response.status()).toBe(200);expect(createHash("sha256").update(await response.body()).digest("hex")).toBe(sha);
+ }
+ expect(requests.filter(url=>url.includes("ballroom-authored-depth.u16"))).toHaveLength(0);
+ await page.getByRole("button",{name:"Activate ballroom renderers"}).click();
+ for(const id of panes.slice(1))await expect(page.getByTestId(id)).toHaveAttribute("data-render-state","ready",{timeout:20000});
+ expect(requests).toContain(expectedOrigin+mount+"/demo/ballroom/ballroom-authored-depth.u16");
+ expect(requests.filter(url=>!assertMounted(url))).toEqual([]);expect(failures).toEqual([]);
+});
+
+test("same-shot B/C blocked WebGL2 preserves mounted original without a depth fetch",async({page})=>{
+ const requests:string[]=[];page.on("request",r=>requests.push(r.url()));
+ await page.addInitScript(()=>{const native=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(this:HTMLCanvasElement,type:string,...args:unknown[]){if(type==="webgl2")return null;return Reflect.apply(native,this,[type,...args]);} as typeof native;});
+ await page.goto(mount+"/camera-lab/ballroom-spatial/");await page.getByRole("button",{name:"Activate ballroom renderers"}).click();
+ for(const id of ["ballroom-planes","ballroom-depth"]){const pane=page.getByTestId(id);await expect(pane).toHaveAttribute("data-render-state","fallback");await expect(pane.getByRole("status")).toContainText("WebGL2 unavailable");await expect(pane.locator("img")).toHaveAttribute("src",mount+"/demo/images/03-ballroom.jpg");await expect.poll(()=>pane.locator("img").evaluate(i=>(i as HTMLImageElement).naturalWidth)).toBe(960);}
+ expect(requests.filter(url=>url.includes("ballroom-authored-depth.u16"))).toHaveLength(0);
+ await expect(page.getByRole("button",{name:"Play ballroom camera"})).toBeDisabled();
+});

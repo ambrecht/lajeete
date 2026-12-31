@@ -111,6 +111,17 @@ for(const [width,height] of sizes){
     await expect.poll(async()=>Math.abs(Number(await page.getByTestId("native-video-pane").getAttribute("data-native-time"))-5.25)).toBeLessThan(.015);
     await page.evaluate(()=>new Promise<void>(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r()))));
     await page.screenshot({path:join(root,`video-active-${width}x${height}-${browserName}.png`),fullPage:true});
+    await page.goto("/camera-lab/ballroom-spatial");
+    await expect.poll(()=>page.getByTestId("ballroom-static").locator("img").evaluate(el=>(el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+    await page.screenshot({path:join(root,`ballroom-inactive-${width}x${height}-${browserName}.png`),fullPage:true});
+    await page.getByRole("button",{name:"Activate ballroom renderers"}).click();
+    for(const id of ["ballroom-planes","ballroom-depth"])await expect(page.getByTestId(id)).toHaveAttribute("data-render-state","ready",{timeout:20000});
+    await page.getByRole("slider",{name:"Ballroom camera timeline"}).evaluate(el=>{
+      const setter=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,"value")!.set!;
+      setter.call(el,"5.25");el.dispatchEvent(new Event("input",{bubbles:true}));el.dispatchEvent(new Event("change",{bubbles:true}));
+    });
+    for(const id of ["ballroom-planes","ballroom-depth"])await expect(page.getByTestId(id)).toHaveAttribute("data-rendered-time","5.250");
+    await page.screenshot({path:join(root,`ballroom-active-${width}x${height}-${browserName}.png`),fullPage:true});
 
 
 

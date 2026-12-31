@@ -117,3 +117,17 @@ fallback, corrupt file probe and local import/release without transmission,
 and 390px browser viewport. The clip is authored image-plane projection, not
 generative AI. Earlier B/C chair experiments are labeled separately from the
 ballroom A/D/E comparison. No external provider or upload is enabled.
+
+### GENESIS 3.5.1 same-source ballroom parity
+The exact verified `ad7115a2` source lineage adds an opt-in B/C experiment at
+`/lajeete/camera-lab/ballroom-spatial/`. All A–E methods now offer the same
+original ballroom and fixed seven-second camera path; earlier chair B/C
+studies remain available unchanged. The shared spatial-pane hook retains
+explicit mounted asset arguments for previous chair renderers and the new
+ballroom source/depth grid. Mounted and anonymous live tests run the same five
+B/C scenarios as root mode, plus exact SHA-256 checks of the public grid and
+preview, real navigation from A/D/E, no root/outside HTTP requests, and
+explicit forced-WebGL2 fallback. Real B uses five authored draws (84,228
+faces), C one positive depth mesh draw (85,202 faces); repeated paused seeks
+are pixel-exact in each pane. This is author geometry, not inferred depth or
+recovered invisible surfaces. No physical device or GPU FPS claim.

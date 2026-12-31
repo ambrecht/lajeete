@@ -1,0 +1,1336 @@
+{
+  "baseline": "28743b466cf38cb6bd5476961e40eed9d177b520",
+  "comparison": "Same optimized Chromium local environment; whole-page PNGs, software GPU; Camera Lab new navigation link deliberate. No physical display claims.",
+  "files": [
+    {
+      "file": "camera-lab-ken-burns-1280x720-chromium.png",
+      "sameDimensions": false,
+      "priorDimensions": [
+        1280,
+        1305
+      ],
+      "currentDimensions": [
+        1280,
+        1323
+      ],
+      "exact": false
+    },
+    {
+      "file": "camera-lab-ken-burns-1440x900-chromium.png",
+      "sameDimensions": false,
+      "priorDimensions": [
+        1440,
+        1366
+      ],
+      "currentDimensions": [
+        1440,
+        1384
+      ],
+      "exact": false
+    },
+    {
+      "file": "camera-lab-ken-burns-1920x1080-chromium.png",
+      "sameDimensions": false,
+      "priorDimensions": [
+        1920,
+        1442
+      ],
+      "currentDimensions": [
+        1920,
+        1460
+      ],
+      "exact": false
+    },
+    {
+      "file": "camera-lab-ken-burns-390x844-chromium.png",
+      "sameDimensions": false,
+      "priorDimensions": [
+        390,
+        2441
+      ],
+      "currentDimensions": [
+        390,
+        2495
+      ],
+      "exact": false
+    },
+    {
+      "file": "camera-lab-ken-burns-768x1024-chromium.png",
+      "sameDimensions": false,
+      "priorDimensions": [
+        768,
+        1629
+      ],
+      "currentDimensions": [
+        768,
+        1647
+      ],
+      "exact": false
+    },
+    {
+      "file": "camera-lab-static-1280x720-chromium.png",
+      "sameDimensions": false,
+      "priorDimensions": [
+        1280,
+        1343
+      ],
+      "currentDimensions": [
+        1280,
+        1361
+      ],
+      "exact": false
+    },
+    {
+      "file": "camera-lab-static-1440x900-chromium.png",
+      "sameDimensions": false,
+      "priorDimensions": [
+        1440,
+        1404
+      ],
+      "currentDimensions": [
+        1440,
+        1422
+      ],
+      "exact": false
+    },
+    {
+      "file": "camera-lab-static-1920x1080-chromium.png",
+      "sameDimensions": false,
+      "priorDimensions": [
+        1920,
+        1480
+      ],
+      "currentDimensions": [
+        1920,
+        1498
+      ],
+      "exact": false
+    },
+    {
+      "file": "camera-lab-static-390x844-chromium.png",
+      "sameDimensions": false,
+      "priorDimensions": [
+        390,
+        2499
+      ],
+      "currentDimensions": [
+        390,
+        2553
+      ],
+      "exact": false
+    },
+    {
+      "file": "camera-lab-static-768x1024-chromium.png",
+      "sameDimensions": false,
+      "priorDimensions": [
+        768,
+        1673
+      ],
+      "currentDimensions": [
+        768,
+        1691
+      ],
+      "exact": false
+    },
+    {
+      "file": "cinema-ready-1280x720-chromium.png",
+      "sameDimensions": true,
+      "priorDimensions": [
+        1280,
+        720
+      ],
+      "currentDimensions": [
+        1280,
+        720
+      ],
+      "exact": true,
+      "maximumRgb8": 0,
+      "changedPixels": 0
+    },
+    {
+      "file": "cinema-ready-1440x900-chromium.png",
+      "sameDimensions": true,
+      "priorDimensions": [
+        1440,
+        900
+      ],
+      "currentDimensions": [
+        1440,
+        900
+      ],
+      "exact": true,
+      "maximumRgb8": 0,
+      "changedPixels": 0
+    },
+    {
+      "file": "cinema-ready-1920x1080-chromium.png",
+      "sameDimensions": true,
+      "priorDimensions": [
+        1920,
+        1080
+      ],
+      "currentDimensions": [
+        1920,
+        1080
+      ],
+      "exact": true,
+      "maximumRgb8": 0,
+      "changedPixels": 0
+    },
+    {
+      "file": "cinema-ready-390x844-chromium.png",
+      "sameDimensions": true,
+      "priorDimensions": [
+        390,
+        844
+      ],
+      "currentDimensions": [
+        390,
+        844
+      ],
+      "exact": true,
+      "maximumRgb8": 0,
+      "changedPixels": 0
+    },
+    {
+      "file": "cinema-ready-768x1024-chromium.png",
+      "sameDimensions": true,
+      "priorDimensions": [
+        768,
+        1024
+      ],
+      "currentDimensions": [
+        768,
+        1024
+      ],
+      "exact": true,
+      "maximumRgb8": 0,
+      "changedPixels": 0
+    },
+    {
+      "file": "cinema-scene-1280x720-chromium.png",
+      "sameDimensions": true,
+      "priorDimensions": [
+        1280,
+        720
+      ],
+      "currentDimensions": [
+        1280,
+        720
+      ],
+      "exact": true,
+      "maximumRgb8": 0,
+      "changedPixels": 0
+    },
+    {
+      "file": "cinema-scene-1440x900-chromium.png",
+      "sameDimensions": true,
+      "priorDimensions": [
+        1440,
+        900
+      ],
+      "currentDimensions": [
+        1440,
+        900
+      ],
+      "exact": true,
+      "maximumRgb8": 0,
+      "changedPixels": 0
+    },
+    {
+      "file": "cinema-scene-1920x1080-chromium.png",
+      "sameDimensions": true,
+      "priorDimensions": [
+        1920,
+        1080
+      ],
+      "currentDimensions": [
+        1920,
+        1080
+      ],
+      "exact": true,
+      "maximumRgb8": 0,
+      "changedPixels": 0
+    },
+    {
+      "file": "cinema-scene-390x844-chromium.png",
+      "sameDimensions": true,
+      "priorDimensions": [
+        390,
+        844
+      ],
+      "currentDimensions": [
+        390,
+        844
+      ],
+      "exact": true,
+      "maximumRgb8": 0,
+      "changedPixels": 0
+    },
+    {
+      "file": "cinema-scene-768x1024-chromium.png",
+      "sameDimensions": true,
+      "priorDimensions": [
+        768,
+        1024
+      ],
+      "currentDimensions": [
+        768,
+        1024
+      ],
+      "exact": true,
+      "maximumRgb8": 0,
+      "changedPixels": 0
+    },
+    {
+      "file": "depth-economy-1280x720-chromium.png",
+      "sameDimensions": true,
+      "priorDimensions": [
+        1280,
+        1176
+      ],
+      "currentDimensions": [
+        1280,
+        1176
+      ],
+      "exact": true,
+      "maximumRgb8": 0,
+      "changedPixels": 0
+    },
+    {
+      "file": "depth-economy-1440x900-chromium.png",
+      "sameDimensions": true,
+      "priorDimensions": [
+        1440,
+        1216
+      ],
+      "currentDimensions": [
+        1440,
+        1216
+      ],
+      "exact": true,
+      "maximumRgb8": 0,
+      "changedPixels": 0
+    },
+    {
+      "file": "depth-economy-1920x1080-chromium.png",
+      "sameDimensions": true,
+      "priorDimensions": [
+        1920,
+        1271
+      ],
+      "currentDimensions": [
+        1920,
+        1271
+      ],
+      "exact": true,
+      "maximumRgb8": 0,
+      "changedPixels": 0
+    },
+    {
+      "file": "depth-economy-390x844-chromium.png",
+      "sameDimensions": true,
+      "priorDimensions": [
+        390,
+        2744
+      ],
+      "currentDimensions": [
+        390,
+        2744
+      ],
+      "exact": true,
+      "maximumRgb8": 0,
+      "changedPixels": 0
+    },
+    {
+      "file": "depth-economy-768x1024-chromium.png",
+      "sameDimensions": true,
+      "priorDimensions": [
+        768,
+        1596
+      ],
+      "currentDimensions": [
+        768,
+        1596
+      ],
+      "exact": false,
+      "maximumRgb8": 1,
+      "changedPixels": 6
+    },
+    {
+      "file": "depth-fill-1280x720-chromium.png",
+      "sameDimensions": true,
+      "priorDimensions": [
+        1280,
+        1176
+      ],
+      "currentDimensions": [
+        1280,
+        1176
+      ],
+      "exact": true,
+      "maximumRgb8": 0,
+      "changedPixels": 0
+    },
+    {
+      "file": "depth-fill-1440x900-chromium.png",
+      "sameDimensions": true,
+      "priorDimensions": [
+        1440,
+        1216
+      ],
+      "currentDimensions": [
+        1440,
+        1216
+      ],
+      "exact": true,
+      "maximumRgb8": 0,
+      "changedPixels": 0
+    },
+    {
+      "file": "depth-fill-1920x1080-chromium.png",
+      "sameDimensions": true,
+      "priorDimensions": [
+        1920,
+        1271
+      ],
+      "currentDimensions": [
+        1920,
+        1271
+      ],
+      "exact": true,
+      "maximumRgb8": 0,
+      "changedPixels": 0
+    },
+    {
+      "file": "depth-fill-390x844-chromium.png",
+      "sameDimensions": true,
+      "priorDimensions": [
+        390,
+        2744
+      ],
+      "currentDimensions": [
+        390,
+        2744
+      ],
+      "exact": true,
+      "maximumRgb8": 0,
+      "changedPixels": 0
+    },
+    {
+      "file": "depth-fill-768x1024-chromium.png",
+      "sameDimensions": true,
+      "priorDimensions": [
+        768,
+        1596
+      ],
+      "currentDimensions": [
+        768,
+        1596
+      ],
+      "exact": true,
+      "maximumRgb8": 0,
+      "changedPixels": 0
+    },
+    {
+      "file": "depth-gaps-1280x720-chromium.png",
+      "sameDimensions": true,
+      "priorDimensions": [
+        1280,
+        1161
+      ],
+      "currentDimensions": [
+        1280,
+        1161
+      ],
+      "exact": true,
+      "maximumRgb8": 0,
+      "changedPixels": 0
+    },
+    {
+      "file": "depth-gaps-1440x900-chromium.png",
+      "sameDimensions": true,
+      "priorDimensions": [
+        1440,
+        1216
+      ],
+      "currentDimensions": [
+        1440,
+        1216
+      ],
+      "exact": true,
+      "maximumRgb8": 0,
+      "changedPixels": 0
+    },
+    {
+      "file": "depth-gaps-1920x1080-chromium.png",
+      "sameDimensions": true,
+      "priorDimensions": [
+        1920,
+        1271
+      ],
+      "currentDimensions": [
+        1920,
+        1271
+      ],
+      "exact": true,
+      "maximumRgb8": 0,
+      "changedPixels": 0
+    },
+    {
+      "file": "depth-gaps-390x844-chromium.png",
+      "sameDimensions": true,
+      "priorDimensions": [
+        390,
+        2729
+      ],
+      "currentDimensions": [
+        390,
+        2729
+      ],
+      "exact": true,
+      "maximumRgb8": 0,
+      "changedPixels": 0
+    },
+    {
+      "file": "depth-gaps-768x1024-chromium.png",
+      "sameDimensions": true,
+      "priorDimensions": [
+        768,
+        1596
+      ],
+      "currentDimensions": [
+        768,
+        1596
+      ],
+      "exact": true,
+      "maximumRgb8": 0,
+      "changedPixels": 0
+    },
+    {
+      "file": "gaussian-economy-1280x720-chromium.png",
+      "sameDimensions": true,
+      "priorDimensions": [
+        1280,
+        1127
+      ],
+      "currentDimensions": [
+        1280,
+        1127
+      ],
+      "exact": true,
+      "maximumRgb8": 0,
+      "changedPixels": 0
+    },
+    {
+      "file": "gaussian-economy-1440x900-chromium.png",
+      "sameDimensions": true,
+      "priorDimensions": [
+        1440,
+        1167
+      ],
+      "currentDimensions": [
+        1440,
+        1167
+      ],
+      "exact": true,
+      "maximumRgb8": 0,
+      "changedPixels": 0
+    },
+    {
+      "file": "gaussian-economy-1920x1080-chromium.png",
+      "sameDimensions": true,
+      "priorDimensions": [
+        1920,
+        1222
+      ],
+      "currentDimensions": [
+        1920,
+        1222
+      ],
+      "exact": true,
+      "maximumRgb8": 0,
+      "changedPixels": 0
+    },
+    {
+      "file": "gaussian-economy-390x844-chromium.png",
+      "sameDimensions": true,
+      "priorDimensions": [
+        390,
+        2640
+      ],
+      "currentDimensions": [
+        390,
+        2640
+      ],
+      "exact": true,
+      "maximumRgb8": 0,
+      "changedPixels": 0
+    },
+    {
+      "file": "gaussian-economy-768x1024-chromium.png",
+      "sameDimensions": true,
+      "priorDimensions": [
+        768,
+        1547
+      ],
+      "currentDimensions": [
+        768,
+        1547
+      ],
+      "exact": false,
+      "maximumRgb8": 1,
+      "changedPixels": 11
+    },
+    {
+      "file": "gaussian-fallback-1440x900-chromium.png",
+      "sameDimensions": true,
+      "priorDimensions": [
+        1440,
+        1144
+      ],
+      "currentDimensions": [
+        1440,
+        1144
+      ],
+      "exact": false,
+      "maximumRgb8": 1,
+      "changedPixels": 32
+    },
+    {
+      "file": "gaussian-reference-1280x720-chromium.png",
+      "sameDimensions": true,
+      "priorDimensions": [
+        1280,
+        1127
+      ],
+      "currentDimensions": [
+        1280,
+        1127
+      ],
+      "exact": true,
+      "maximumRgb8": 0,
+      "changedPixels": 0
+    },
+    {
+      "file": "gaussian-reference-1440x900-chromium.png",
+      "sameDimensions": true,
+      "priorDimensions": [
+        1440,
+        1167
+      ],
+      "currentDimensions": [
+        1440,
+        1167
+      ],
+      "exact": true,
+      "maximumRgb8": 0,
+      "changedPixels": 0
+    },
+    {
+      "file": "gaussian-reference-1920x1080-chromium.png",
+      "sameDimensions": true,
+      "priorDimensions": [
+        1920,
+        1222
+      ],
+      "currentDimensions": [
+        1920,
+        1222
+      ],
+      "exact": true,
+      "maximumRgb8": 0,
+      "changedPixels": 0
+    },
+    {
+      "file": "gaussian-reference-390x844-chromium.png",
+      "sameDimensions": true,
+      "priorDimensions": [
+        390,
+        2640
+      ],
+      "currentDimensions": [
+        390,
+        2640
+      ],
+      "exact": true,
+      "maximumRgb8": 0,
+      "changedPixels": 0
+    },
+    {
+      "file": "gaussian-reference-768x1024-chromium.png",
+      "sameDimensions": true,
+      "priorDimensions": [
+        768,
+        1547
+      ],
+      "currentDimensions": [
+        768,
+        1547
+      ],
+      "exact": true,
+      "maximumRgb8": 0,
+      "changedPixels": 0
+    },
+    {
+      "file": "hybrid-dissolve-1280x720-chromium.png",
+      "sameDimensions": true,
+      "priorDimensions": [
+        1280,
+        720
+      ],
+      "currentDimensions": [
+        1280,
+        720
+      ],
+      "exact": false,
+      "maximumRgb8": 1,
+      "changedPixels": 3
+    },
+    {
+      "file": "hybrid-dissolve-1440x900-chromium.png",
+      "sameDimensions": true,
+      "priorDimensions": [
+        1440,
+        900
+      ],
+      "currentDimensions": [
+        1440,
+        900
+      ],
+      "exact": true,
+      "maximumRgb8": 0,
+      "changedPixels": 0
+    },
+    {
+      "file": "hybrid-dissolve-1920x1080-chromium.png",
+      "sameDimensions": true,
+      "priorDimensions": [
+        1920,
+        1080
+      ],
+      "currentDimensions": [
+        1920,
+        1080
+      ],
+      "exact": true,
+      "maximumRgb8": 0,
+      "changedPixels": 0
+    },
+    {
+      "file": "hybrid-dissolve-390x844-chromium.png",
+      "sameDimensions": true,
+      "priorDimensions": [
+        390,
+        844
+      ],
+      "currentDimensions": [
+        390,
+        844
+      ],
+      "exact": true,
+      "maximumRgb8": 0,
+      "changedPixels": 0
+    },
+    {
+      "file": "hybrid-dissolve-768x1024-chromium.png",
+      "sameDimensions": true,
+      "priorDimensions": [
+        768,
+        1024
+      ],
+      "currentDimensions": [
+        768,
+        1024
+      ],
+      "exact": true,
+      "maximumRgb8": 0,
+      "changedPixels": 0
+    },
+    {
+      "file": "hybrid-fallback-1280x720-chromium.png",
+      "sameDimensions": true,
+      "priorDimensions": [
+        1280,
+        720
+      ],
+      "currentDimensions": [
+        1280,
+        720
+      ],
+      "exact": true,
+      "maximumRgb8": 0,
+      "changedPixels": 0
+    },
+    {
+      "file": "hybrid-fallback-1440x900-chromium.png",
+      "sameDimensions": true,
+      "priorDimensions": [
+        1440,
+        900
+      ],
+      "currentDimensions": [
+        1440,
+        900
+      ],
+      "exact": true,
+      "maximumRgb8": 0,
+      "changedPixels": 0
+    },
+    {
+      "file": "hybrid-fallback-1920x1080-chromium.png",
+      "sameDimensions": true,
+      "priorDimensions": [
+        1920,
+        1080
+      ],
+      "currentDimensions": [
+        1920,
+        1080
+      ],
+      "exact": true,
+      "maximumRgb8": 0,
+      "changedPixels": 0
+    },
+    {
+      "file": "hybrid-fallback-390x844-chromium.png",
+      "sameDimensions": true,
+      "priorDimensions": [
+        390,
+        844
+      ],
+      "currentDimensions": [
+        390,
+        844
+      ],
+      "exact": true,
+      "maximumRgb8": 0,
+      "changedPixels": 0
+    },
+    {
+      "file": "hybrid-fallback-768x1024-chromium.png",
+      "sameDimensions": true,
+      "priorDimensions": [
+        768,
+        1024
+      ],
+      "currentDimensions": [
+        768,
+        1024
+      ],
+      "exact": true,
+      "maximumRgb8": 0,
+      "changedPixels": 0
+    },
+    {
+      "file": "hybrid-spatial-active-1280x720-chromium.png",
+      "sameDimensions": true,
+      "priorDimensions": [
+        1280,
+        720
+      ],
+      "currentDimensions": [
+        1280,
+        720
+      ],
+      "exact": true,
+      "maximumRgb8": 0,
+      "changedPixels": 0
+    },
+    {
+      "file": "hybrid-spatial-active-1440x900-chromium.png",
+      "sameDimensions": true,
+      "priorDimensions": [
+        1440,
+        900
+      ],
+      "currentDimensions": [
+        1440,
+        900
+      ],
+      "exact": true,
+      "maximumRgb8": 0,
+      "changedPixels": 0
+    },
+    {
+      "file": "hybrid-spatial-active-1920x1080-chromium.png",
+      "sameDimensions": true,
+      "priorDimensions": [
+        1920,
+        1080
+      ],
+      "currentDimensions": [
+        1920,
+        1080
+      ],
+      "exact": true,
+      "maximumRgb8": 0,
+      "changedPixels": 0
+    },
+    {
+      "file": "hybrid-spatial-active-390x844-chromium.png",
+      "sameDimensions": true,
+      "priorDimensions": [
+        390,
+        844
+      ],
+      "currentDimensions": [
+        390,
+        844
+      ],
+      "exact": true,
+      "maximumRgb8": 0,
+      "changedPixels": 0
+    },
+    {
+      "file": "hybrid-spatial-active-768x1024-chromium.png",
+      "sameDimensions": true,
+      "priorDimensions": [
+        768,
+        1024
+      ],
+      "currentDimensions": [
+        768,
+        1024
+      ],
+      "exact": true,
+      "maximumRgb8": 0,
+      "changedPixels": 0
+    },
+    {
+      "file": "landing-1280x720-chromium.png",
+      "sameDimensions": true,
+      "priorDimensions": [
+        1280,
+        885
+      ],
+      "currentDimensions": [
+        1280,
+        885
+      ],
+      "exact": true,
+      "maximumRgb8": 0,
+      "changedPixels": 0
+    },
+    {
+      "file": "landing-1440x900-chromium.png",
+      "sameDimensions": true,
+      "priorDimensions": [
+        1440,
+        906
+      ],
+      "currentDimensions": [
+        1440,
+        906
+      ],
+      "exact": true,
+      "maximumRgb8": 0,
+      "changedPixels": 0
+    },
+    {
+      "file": "landing-1920x1080-chromium.png",
+      "sameDimensions": true,
+      "priorDimensions": [
+        1920,
+        1080
+      ],
+      "currentDimensions": [
+        1920,
+        1080
+      ],
+      "exact": true,
+      "maximumRgb8": 0,
+      "changedPixels": 0
+    },
+    {
+      "file": "landing-390x844-chromium.png",
+      "sameDimensions": true,
+      "priorDimensions": [
+        390,
+        1382
+      ],
+      "currentDimensions": [
+        390,
+        1382
+      ],
+      "exact": true,
+      "maximumRgb8": 0,
+      "changedPixels": 0
+    },
+    {
+      "file": "landing-768x1024-chromium.png",
+      "sameDimensions": true,
+      "priorDimensions": [
+        768,
+        1624
+      ],
+      "currentDimensions": [
+        768,
+        1624
+      ],
+      "exact": true,
+      "maximumRgb8": 0,
+      "changedPixels": 0
+    },
+    {
+      "file": "media-fallback-1440x900-chromium.png",
+      "sameDimensions": true,
+      "priorDimensions": [
+        1440,
+        900
+      ],
+      "currentDimensions": [
+        1440,
+        900
+      ],
+      "exact": true,
+      "maximumRgb8": 0,
+      "changedPixels": 0
+    },
+    {
+      "file": "multiplane-active-1280x720-chromium.png",
+      "sameDimensions": true,
+      "priorDimensions": [
+        1280,
+        1122
+      ],
+      "currentDimensions": [
+        1280,
+        1122
+      ],
+      "exact": true,
+      "maximumRgb8": 0,
+      "changedPixels": 0
+    },
+    {
+      "file": "multiplane-active-1440x900-chromium.png",
+      "sameDimensions": true,
+      "priorDimensions": [
+        1440,
+        1201
+      ],
+      "currentDimensions": [
+        1440,
+        1201
+      ],
+      "exact": true,
+      "maximumRgb8": 0,
+      "changedPixels": 0
+    },
+    {
+      "file": "multiplane-active-1920x1080-chromium.png",
+      "sameDimensions": true,
+      "priorDimensions": [
+        1920,
+        1257
+      ],
+      "currentDimensions": [
+        1920,
+        1257
+      ],
+      "exact": true,
+      "maximumRgb8": 0,
+      "changedPixels": 0
+    },
+    {
+      "file": "multiplane-active-390x844-chromium.png",
+      "sameDimensions": true,
+      "priorDimensions": [
+        390,
+        2328
+      ],
+      "currentDimensions": [
+        390,
+        2328
+      ],
+      "exact": true,
+      "maximumRgb8": 0,
+      "changedPixels": 0
+    },
+    {
+      "file": "multiplane-active-768x1024-chromium.png",
+      "sameDimensions": true,
+      "priorDimensions": [
+        768,
+        1530
+      ],
+      "currentDimensions": [
+        768,
+        1530
+      ],
+      "exact": true,
+      "maximumRgb8": 0,
+      "changedPixels": 0
+    },
+    {
+      "file": "multiplane-fallback-1440x900-chromium.png",
+      "sameDimensions": true,
+      "priorDimensions": [
+        1440,
+        1231
+      ],
+      "currentDimensions": [
+        1440,
+        1231
+      ],
+      "exact": true,
+      "maximumRgb8": 0,
+      "changedPixels": 0
+    },
+    {
+      "file": "reader-1280x720-chromium.png",
+      "sameDimensions": true,
+      "priorDimensions": [
+        1280,
+        720
+      ],
+      "currentDimensions": [
+        1280,
+        720
+      ],
+      "exact": true,
+      "maximumRgb8": 0,
+      "changedPixels": 0
+    },
+    {
+      "file": "reader-1440x900-chromium.png",
+      "sameDimensions": true,
+      "priorDimensions": [
+        1440,
+        900
+      ],
+      "currentDimensions": [
+        1440,
+        900
+      ],
+      "exact": true,
+      "maximumRgb8": 0,
+      "changedPixels": 0
+    },
+    {
+      "file": "reader-1920x1080-chromium.png",
+      "sameDimensions": true,
+      "priorDimensions": [
+        1920,
+        1080
+      ],
+      "currentDimensions": [
+        1920,
+        1080
+      ],
+      "exact": true,
+      "maximumRgb8": 0,
+      "changedPixels": 0
+    },
+    {
+      "file": "reader-390x844-chromium.png",
+      "sameDimensions": true,
+      "priorDimensions": [
+        390,
+        844
+      ],
+      "currentDimensions": [
+        390,
+        844
+      ],
+      "exact": true,
+      "maximumRgb8": 0,
+      "changedPixels": 0
+    },
+    {
+      "file": "reader-768x1024-chromium.png",
+      "sameDimensions": true,
+      "priorDimensions": [
+        768,
+        1024
+      ],
+      "currentDimensions": [
+        768,
+        1024
+      ],
+      "exact": true,
+      "maximumRgb8": 0,
+      "changedPixels": 0
+    },
+    {
+      "file": "video-active-1280x720-chromium.png",
+      "sameDimensions": true,
+      "priorDimensions": [
+        1280,
+        1076
+      ],
+      "currentDimensions": [
+        1280,
+        1076
+      ],
+      "exact": true,
+      "maximumRgb8": 0,
+      "changedPixels": 0
+    },
+    {
+      "file": "video-active-1440x900-chromium.png",
+      "sameDimensions": true,
+      "priorDimensions": [
+        1440,
+        1123
+      ],
+      "currentDimensions": [
+        1440,
+        1123
+      ],
+      "exact": true,
+      "maximumRgb8": 0,
+      "changedPixels": 0
+    },
+    {
+      "file": "video-active-1920x1080-chromium.png",
+      "sameDimensions": true,
+      "priorDimensions": [
+        1920,
+        1178
+      ],
+      "currentDimensions": [
+        1920,
+        1178
+      ],
+      "exact": true,
+      "maximumRgb8": 0,
+      "changedPixels": 0
+    },
+    {
+      "file": "video-active-390x844-chromium.png",
+      "sameDimensions": true,
+      "priorDimensions": [
+        390,
+        2546
+      ],
+      "currentDimensions": [
+        390,
+        2546
+      ],
+      "exact": true,
+      "maximumRgb8": 0,
+      "changedPixels": 0
+    },
+    {
+      "file": "video-active-768x1024-chromium.png",
+      "sameDimensions": true,
+      "priorDimensions": [
+        768,
+        1454
+      ],
+      "currentDimensions": [
+        768,
+        1454
+      ],
+      "exact": true,
+      "maximumRgb8": 0,
+      "changedPixels": 0
+    },
+    {
+      "file": "video-fallback-1440x900-chromium.png",
+      "sameDimensions": true,
+      "priorDimensions": [
+        1440,
+        1100
+      ],
+      "currentDimensions": [
+        1440,
+        1100
+      ],
+      "exact": true,
+      "maximumRgb8": 0,
+      "changedPixels": 0
+    },
+    {
+      "file": "video-inactive-1280x720-chromium.png",
+      "sameDimensions": true,
+      "priorDimensions": [
+        1280,
+        1053
+      ],
+      "currentDimensions": [
+        1280,
+        1053
+      ],
+      "exact": true,
+      "maximumRgb8": 0,
+      "changedPixels": 0
+    },
+    {
+      "file": "video-inactive-1440x900-chromium.png",
+      "sameDimensions": true,
+      "priorDimensions": [
+        1440,
+        1100
+      ],
+      "currentDimensions": [
+        1440,
+        1100
+      ],
+      "exact": true,
+      "maximumRgb8": 0,
+      "changedPixels": 0
+    },
+    {
+      "file": "video-inactive-1920x1080-chromium.png",
+      "sameDimensions": true,
+      "priorDimensions": [
+        1920,
+        1155
+      ],
+      "currentDimensions": [
+        1920,
+        1155
+      ],
+      "exact": true,
+      "maximumRgb8": 0,
+      "changedPixels": 0
+    },
+    {
+      "file": "video-inactive-390x844-chromium.png",
+      "sameDimensions": true,
+      "priorDimensions": [
+        390,
+        2552
+      ],
+      "currentDimensions": [
+        390,
+        2552
+      ],
+      "exact": true,
+      "maximumRgb8": 0,
+      "changedPixels": 0
+    },
+    {
+      "file": "video-inactive-768x1024-chromium.png",
+      "sameDimensions": true,
+      "priorDimensions": [
+        768,
+        1416
+      ],
+      "currentDimensions": [
+        768,
+        1416
+      ],
+      "exact": true,
+      "maximumRgb8": 0,
+      "changedPixels": 0
+    },
+    {
+      "file": "video-local-import-1440x900-chromium.png",
+      "sameDimensions": true,
+      "priorDimensions": [
+        1440,
+        1189
+      ],
+      "currentDimensions": [
+        1440,
+        1189
+      ],
+      "exact": true,
+      "maximumRgb8": 0,
+      "changedPixels": 0
+    }
+  ]
+}
