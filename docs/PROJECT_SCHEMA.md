@@ -28,3 +28,7 @@ Photograph scenes optionally store `camera` as strict `schemaVersion:1, space:"i
 ```
 
 See CAMERA_ENGINE for complete coordinate and capability rules. Camera Lab exports this standalone JSON; full project import/export remains future.
+
+## GENESIS 3.1 additive mixed-scene contract
+
+`multiplane` scene type with `spatial: {schemaVersion:1, recipe:"chair-planes-v1", backgroundAssetId, foregroundAssetId, fallbackAssetId}` and a validated world-3d camera program. The exact bundled background/foreground paths require asset type spatial-layer; exact original chair fallback is photograph. Recipe requires 4:3, matching camera duration, world pose bounded to authored x ±0.12m, y=0 z=5, identity orientation, 54mm lens/36mm sensor and neutral focus. No generalized or untrusted asset/recipe imports. Existing v1 photo scenes remain valid; earlier readers that do not know the additive scene type cannot render the new study. See HYBRID_TIMELINE.

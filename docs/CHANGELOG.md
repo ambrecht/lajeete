@@ -18,3 +18,8 @@
 - Actual independent camera path, matched static vs spatial side-by-side with explicit limitations, activation/dispose/context loss/resize/fallback.
 - Deterministic seek, ready diagnostics, reduced motion, responsive capture and offline single-file local demonstration tooling.
 - No depth/Gaussian/Spark/provider or spatial Cinema dispatch yet; existing film and assets unchanged.
+
+## 0.3.1 — GENESIS 3.1 mixed timeline development branch
+- Add strict bounded multiplane recipe refs/world camera validation and pure descriptor dispatch.
+- Separate 25s silent mixed study; explicit actual GPU opt-in, photo↔spatial dissolves/hard cuts, deterministic seek, scene-owned disposal and exact static fallback.
+- Original 82s movie, photographed assets, guide soundtrack and prior camera/spatial branches preserved.

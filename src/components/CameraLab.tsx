@@ -113,7 +113,7 @@ export default function CameraLab(){
       <div className={styles.export}><p>Camera program v1 · image-normalized center coordinates · seconds · crop edges constrained.</p><button onClick={download}>Download camera JSON ↓</button></div>
     </details>
     <section className={styles.future} aria-label="Other rendering experiments"><h2>Other rendering experiments</h2><div>
-      <Link href="/camera-lab/multiplane" className={styles.available}><span>Experimental / available</span><h3>B / Multiplane →</h3><p>Genuine WebGL2 two-plane parallax, manually prepared original frame, static fallback.</p></Link>
+      <Link href="/camera-lab/multiplane" className={styles.available}><span>Experimental / available</span><h3>B / Multiplane →</h3><p>Genuine WebGL2 two-plane parallax, manually prepared original frame, static fallback. Includes link to the mixed Cinema study.</p></Link>
       {[
         ["C / Depth projection","Planned","Explicit imported depth map; disocclusion limitations."],
         ["D / Gaussian splat","Planned","Supported licensed reconstructed scene; genuine 3D camera."],

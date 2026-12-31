@@ -1,17 +1,9 @@
 import {worldCameraSchema,type WorldPose} from "../domain/camera";
 
-export const spatialAssets={
-  original:"/demo/images/09-chair.jpg",
-  background:"/demo/spatial/chair-background-padded.png",
-  foreground:"/demo/spatial/chair-foreground.png",
-  mask:"/demo/spatial/chair-mask.png",
-} as const;
+import {chairRecipeV1} from "../domain/spatial-recipe";
+export const spatialAssets=chairRecipeV1.assets;
 export type SpatialLayerAssets=Pick<typeof spatialAssets,"background"|"foreground">|{background:string;foreground:string};
-export const spatialCalibration=Object.freeze({
-  sourceWidth:960,sourceHeight:720,backgroundWidth:1088,backgroundHeight:848,paddingPx:64,
-  calibrationFocalLengthMm:50,previewFocalLengthMm:54,sensorWidthMm:36,
-  cameraZ:5,backgroundZ:0,foregroundZ:1.8,maxTruckMeters:.12
-});
+export const spatialCalibration=chairRecipeV1.calibration;
 const c=spatialCalibration;
 /** Scene distances are authored illustrative meters, not recovered real geometry. */
 export const neutralWorldPose:WorldPose={position:[0,0,c.cameraZ],orientation:[0,0,0,1],focalLengthMm:c.previewFocalLengthMm,sensorWidthMm:c.sensorWidthMm,focusDistanceM:c.cameraZ};

@@ -3,6 +3,8 @@ import {useEffect,useRef,useState} from "react";
 import type {Asset,Project} from "../domain/project";
 import {sceneCameraPose,type Presentation,type Layer} from "../engine/timeline";
 import {imageTransform} from "../engine/camera";
+import {resolveLayer} from "../engine/scene-dispatch";
+import {SpatialSceneLayer,type SpatialDisposeEvent} from "./SpatialSceneLayer";
 import styles from "./cinema.module.css";
 
 function PhotoLayer({layer,asset,reducedMotion}:{layer:Layer;asset:Asset;reducedMotion:boolean}){
@@ -14,14 +16,17 @@ function PhotoLayer({layer,asset,reducedMotion}:{layer:Layer;asset:Asset;reduced
     <img ref={image} className={styles.photograph} src={asset.src} alt={asset.alt??asset.label}
       onError={()=>setFailed(true)} style={{transform:imageTransform(sceneCameraPose(layer,reducedMotion))}} draggable={false}/>;
 }
-export function PhotoStage({project,frame,reducedMotion=false}:{project:Project;frame:Presentation;reducedMotion?:boolean}){
+export function PhotoStage({project,frame,reducedMotion=false,spatialEnabled=false,onSpatialDisposed}:{project:Project;frame:Presentation;reducedMotion?:boolean;spatialEnabled?:boolean;onSpatialDisposed?:SpatialDisposeEvent}){
   return <div className={styles.stage} data-testid="stage" data-scene={frame.primary.scene.id} data-layer-count={frame.layers.length}
       style={{aspectRatio:project.aspectRatio.replace(":"," / ")}}>
     {frame.layers.map((entry,i)=>{
       const scene=entry.clip.scene;
-      const asset=scene.type==="photograph"?project.assets.find(a=>a.id===scene.assetId):undefined;
+      const descriptor=resolveLayer(project,entry);
       return <div key={scene.id} className={styles.layer} data-testid="visual-layer" data-scene={scene.id} style={{opacity:entry.opacity}} aria-hidden={i!==frame.layers.length-1}>
-        {scene.type==="photograph"&&asset?<PhotoLayer layer={entry} asset={asset} reducedMotion={reducedMotion}/>:scene.type==="title"?<div className={styles.titleFrame}>{scene.text}</div>:<div className={styles.black}/>}
+        {descriptor.kind==="photograph"?<PhotoLayer layer={entry} asset={descriptor.asset} reducedMotion={reducedMotion}/>:
+          descriptor.kind==="multiplane"?<SpatialSceneLayer sceneId={scene.id} fallback={descriptor.fallback} foreground={descriptor.foreground} background={descriptor.background} camera={descriptor.camera} localTime={descriptor.localTime} enabled={spatialEnabled} reducedMotion={reducedMotion} onDisposed={onSpatialDisposed}/>:
+          descriptor.kind==="title"?<div className={styles.titleFrame}>{descriptor.text}</div>:
+          descriptor.kind==="missing"?<div className={styles.empty} role="status">{descriptor.reason}</div>:<div className={styles.black}/>}
       </div>;
     })}
   </div>;

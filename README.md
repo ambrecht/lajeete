@@ -1,7 +1,7 @@
 # PHOTOGRAPHIA MORTALIS STUDIO
 ### The Spatial Photographic Cinema Engine
 
-Independent creative software for photographic cinema, spatial image reconstruction and interactive literature. GENESIS 3.0 adds a bounded, actual **WebGL2 multiplane experiment** to the deterministic Camera Lab and cinematic core. Not a full Studio or hybrid spatial Cinema yet. The original demonstration **The House of Memory** follows a person through deserted urban rooms in Berlin. Its photographs are synthetic, its narration is original provisional synthetic speech, and its sound is original non-musical environmental noise. No media or music from the reference film *La Jetée* is included.
+Independent creative software for photographic cinema, spatial image reconstruction and interactive literature. GENESIS 3.1 adds a separate **mixed Cinema study** integrating the bounded actual WebGL2 multiplane experiment. Not a full Studio or generalized spatial reconstruction. The original demonstration **The House of Memory** follows a person through deserted urban rooms in Berlin. Its photographs are synthetic, its narration is original provisional synthetic speech, and its sound is original non-musical environmental noise. No media or music from the reference film *La Jetée* is included.
 
 ## Run locally
 
@@ -18,6 +18,7 @@ pnpm dev
 - `/reader`: limited manual photo-roman preview, independent viewing time
 - `/camera-lab`: actual static vs image-plane 2D crop, eight presets, editable keyframes, program JSON export; spatial experiments clearly planned.
 - `/camera-lab/multiplane`: actual two-plane perspective parallax, manually prepared original frame, capability probe, resource release and static fallback.
+- `/cinema/spatial-study`: separate 25-second silent mixed film, explicit spatial opt-in, photo/spatial cuts and dissolves, exact scene-local rendering/fallback.
 - Studio, Archive: roadmap, not presented as implemented.
 
 ## Verify

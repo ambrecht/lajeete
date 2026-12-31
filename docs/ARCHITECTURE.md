@@ -33,3 +33,6 @@ Schema restricts assets to bundled /demo paths including extensions; prevents ex
 ## GENESIS 3 isolated renderer experiment
 
 New `renderers/contracts.ts` declares lifecycle/capabilities and diagnostics. Actual `renderers/multiplane.ts` uses pinned Three WebGL2 and two calibrated prepared textures. Pure `engine/spatial-demo.ts` declares program/geometry. Dynamic user-activated `/camera-lab/multiplane` uses separate Transport for independent experiments; photo project schema/Cinema stays unchanged. Manual layer preparation/provenance and offline artifact scripts are reproducible. See SPATIAL_RENDERER and ADR 0003. This is not yet a hybrid project timeline.
+
+## GENESIS 3.1 mixed timeline adapter
+Additive validated `multiplane` scene with versioned bounded chair recipe and exact prepared-layer/fallback asset refs. `engine/scene-dispatch.ts` resolves scene descriptors at timeline-local time without React/GPU dependency. PhotoStage conditional adapter mounts an actual dynamically loaded scene-owned renderer only for enabled spatial layers; fallback preserves the same time and transition opacity. Separate silent 25s study `/cinema/spatial-study`; original film/project/media unchanged. See HYBRID_TIMELINE.

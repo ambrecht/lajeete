@@ -44,6 +44,24 @@ for(const [width,height] of sizes){
     });
     await expect(page.getByTestId("spatial-renderer")).toHaveAttribute("data-camera-x","0.120");
     await page.screenshot({path:join(root,`multiplane-active-${width}x${height}-${browserName}.png`),fullPage:true});
+    await page.goto("/cinema/spatial-study");
+    const hybridSeek=async(value:number)=>page.getByRole("slider",{name:"Seek film timeline"}).evaluate((el,v)=>{
+      const setter=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,"value")!.set!;
+      setter.call(el,String(v));el.dispatchEvent(new Event("input",{bubbles:true}));el.dispatchEvent(new Event("change",{bubbles:true}));
+    },value);
+    await hybridSeek(4.75);
+    await expect(page.getByTestId("spatial-scene-layer")).toHaveAttribute("data-render-state","disabled");
+    await expect.poll(()=>page.getByTestId("spatial-scene-layer").locator("img").evaluate(el=>(el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+    await page.screenshot({path:join(root,`hybrid-fallback-${width}x${height}-${browserName}.png`),fullPage:true});
+    await page.getByRole("button",{name:"Enable spatial rendering"}).click();
+    await expect(page.getByTestId("spatial-scene-layer")).toHaveAttribute("data-render-state","ready",{timeout:15000});
+    await expect(page.getByTestId("spatial-scene-layer")).toHaveAttribute("data-camera-x","-0.120");
+    await page.screenshot({path:join(root,`hybrid-spatial-active-${width}x${height}-${browserName}.png`),fullPage:true});
+    await hybridSeek(9.5);
+    await expect(page.getByTestId("stage")).toHaveAttribute("data-layer-count","2");
+    await expect(page.getByTestId("visual-layer").nth(1)).toHaveCSS("opacity","0.5");
+    await expect(page.getByTestId("spatial-scene-layer")).toHaveAttribute("data-rendered-time","6.500");
+    await page.screenshot({path:join(root,`hybrid-dissolve-${width}x${height}-${browserName}.png`),fullPage:true});
 
   });
 }

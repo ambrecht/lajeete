@@ -127,7 +127,7 @@ export default function MultiplaneLab(){
   const authored=sampleWorldCamera(multiplaneProgram,time);
   const displayState=status==="ready"?"WEBGL2 / TWO PLANES":status==="loading"?"LOADING PREPARED LAYERS":status==="fallback"?"STATIC FALLBACK":"SPATIAL VIEW NOT ACTIVE";
   return <main className={styles.lab}>
-    <header className={styles.nav}><Link href="/camera-lab">PM / CAMERA LAB ↖</Link><span>EXPERIMENT B / GENESIS 3.0</span><Link href="/cinema">CINEMA →</Link></header>
+    <header className={styles.nav}><Link href="/camera-lab">PM / CAMERA LAB ↖</Link><span>EXPERIMENT B / GENESIS 3.0</span><Link href="/cinema/spatial-study">MIXED STUDY →</Link></header>
     <section className={styles.intro}>
       <div><p className={styles.label}>MULTIPLANE / TWO-PLANE PROJECTION</p><h1>The room between.</h1><p className={styles.lead}>One photograph, two manually prepared planes. A real WebGL2 camera moves laterally, revealing relative foreground and background motion.</p></div>
       <aside className={styles.note}><strong>AUTHORED SPACE / NOT RECONSTRUCTION</strong><p>The chair is a manually masked layer. The wall behind it uses synthetic local fill; shadows stay baked into the background. Distances are illustrative, not recovered physical geometry. Both panes use the same intentional 1.08× reference crop.</p></aside>

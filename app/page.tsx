@@ -6,11 +6,11 @@ export default function Home(){
     <header className={styles.header}><div className={styles.mark}>PM<span> / </span>01</div><div>SPATIAL PHOTOGRAPHIC CINEMA ENGINE</div></header>
     <div className={styles.hero}>
       <div className={styles.copy}>
-        <p className={styles.eyebrow}>GENESIS 3.0 / SPATIAL EXPERIMENT</p>
+        <p className={styles.eyebrow}>GENESIS 3.1 / MIXED TIMELINE STUDY</p>
         <h1>Photographia<br/>Mortalis</h1>
         <p className={styles.subtitle}>The photograph becomes a room of memory.</p>
         <p className={styles.description}>A cinematic instrument for still images, silence, sound and the passage of time. This first study presents an original photographic short.</p>
-        <div className={styles.actions}><Link className={styles.primary} href="/cinema">Enter cinema <span aria-hidden="true">→</span></Link><Link href="/reader">Photo-roman ↗</Link></div>
+        <div className={styles.actions}><Link className={styles.primary} href="/cinema">Enter cinema <span aria-hidden="true">→</span></Link><Link href="/reader">Photo-roman ↗</Link><Link href="/cinema/spatial-study">Mixed spatial study ↗</Link></div>
         <p className={styles.note}>Original synthetic imagery · provisional synthetic voice and sound · 82 seconds</p>
       </div>
       <Link className={styles.poster} href="/cinema" aria-label="Watch The House of Memory">

@@ -5,6 +5,7 @@ import type {Project} from "../domain/project";
 import {createTimeline,frameAt,clampTime} from "../engine/timeline";
 import {Transport} from "../engine/transport";
 import {PhotoStage} from "./PhotoStage";
+import type {DisposalDiagnostics} from "../renderers/contracts";
 import styles from "./cinema.module.css";
 
 const now=()=>performance.now()/1000;
@@ -21,6 +22,15 @@ export default function Cinema({project}:{project:Project}){
   const [notice,setNotice]=useState(""),[reduced,setReduced]=useState(false),[active,setActive]=useState(true);
   const hideTimer=useRef<ReturnType<typeof setTimeout>|null>(null);
   const frame=frameAt(timeline,time);
+  const hybrid=project.scenes.some(scene=>scene.type==="multiplane");
+  const [spatialEnabled,setSpatialEnabled]=useState(false);
+  const reportSpatialDisposal=useCallback((sceneId:string,diagnostics:DisposalDiagnostics)=>{
+    const node=root.current;if(node){
+      node.dataset.lastSpatialReleaseScene=sceneId;
+      node.dataset.lastSpatialReleaseTextures=String(diagnostics.textures);
+      node.dataset.lastSpatialReleaseGeometries=String(diagnostics.geometries);
+    }
+  },[]);
   const audioAsset=project.assets.find(a=>a.id===project.audio?.assetId);
 
   useEffect(()=>{
@@ -154,13 +164,13 @@ export default function Cinema({project}:{project:Project}){
     window.addEventListener("keydown",handle);return ()=>window.removeEventListener("keydown",handle);
   },[full,seek,switchPlay,transport]);
 
-  return <main ref={root} className={styles.cinema} data-playing={isPlaying} onPointerMove={reveal} data-controls={isPlaying&&!active?"hidden":"visible"}>
-    <header className={styles.header}><Link href="/">PM / 01 <span>↖</span></Link><div><span className={styles.headerMode}>CINEMA</span><strong>{project.title}</strong></div><Link href="/reader">PHOTO-ROMAN <span>→</span></Link></header>
+  return <main ref={root} className={styles.cinema} data-playing={isPlaying} data-spatial-enabled={hybrid?spatialEnabled:undefined} onPointerMove={reveal} data-controls={isPlaying&&!active?"hidden":"visible"}>
+    <header className={styles.header}><Link href="/">PM / 01 <span>↖</span></Link><div><span className={styles.headerMode}>{hybrid?"SPATIAL STUDY":"CINEMA"}</span><strong>{project.title}</strong></div>{hybrid?<Link href="/camera-lab/multiplane">CAMERA LAB <span>→</span></Link>:<Link href="/reader">PHOTO-ROMAN <span>→</span></Link>}</header>
     <section className={styles.screen} aria-label="Photographic film">
-      <PhotoStage project={project} frame={frame} reducedMotion={reduced}/>
+      <PhotoStage project={project} frame={frame} reducedMotion={reduced} spatialEnabled={hybrid&&spatialEnabled} onSpatialDisposed={hybrid?reportSpatialDisposal:undefined}/>
       {!isPlaying&&time===0&&<button className={styles.initialPlay} onClick={()=>void start()} aria-label="Start film" disabled={busy}><span aria-hidden="true">▶</span><span>{busy?"LOADING SOUND":"START FILM"}</span></button>}
       {captions&&frame.primary.scene.caption&&<div className={styles.caption} data-testid="caption">{frame.primary.scene.caption}</div>}
-      {time>=timeline.duration&&<div className={styles.endTitle}>THE HOUSE OF MEMORY <button onClick={()=>void start()}>Watch again ↻</button></div>}
+      {time>=timeline.duration&&<div className={styles.endTitle}>{hybrid?project.title.toUpperCase():"THE HOUSE OF MEMORY"} <button onClick={()=>void start()}>Watch again ↻</button></div>}
     </section>
     {audioAsset&&<audio ref={audio} src={audioAsset.src} preload="auto" muted={muted} aria-label="Original provisional voice and sound track"/>}
     <footer className={styles.controls}>
@@ -175,7 +185,7 @@ export default function Cinema({project}:{project:Project}){
         </div>
         <div className={styles.chapter}><span>{String(frame.primary.index+1).padStart(2,"0")} / {String(timeline.clips.length).padStart(2,"0")}</span><strong>{frame.primary.scene.title}</strong></div>
         <div className={styles.options}>
-          <button onClick={()=>setMuted(v=>!v)} aria-label="Mute sound" aria-pressed={muted}>SND {muted?"OFF":"ON"}</button>
+          {hybrid?<button onClick={()=>setSpatialEnabled(v=>!v)} aria-label="Enable spatial rendering" aria-pressed={spatialEnabled}>SPAT {spatialEnabled?"ON":"OFF"}</button>:<button onClick={()=>setMuted(v=>!v)} aria-label="Mute sound" aria-pressed={muted}>SND {muted?"OFF":"ON"}</button>}
           <button onClick={()=>setCaptions(v=>!v)} aria-label="Toggle captions" aria-pressed={captions}>CC</button>
           <button onClick={()=>setLoop(v=>!v)} aria-label="Toggle loop" aria-pressed={loop}>↻</button>
           <select aria-label="Playback speed" value={rate} onChange={e=>changeRate(Number(e.target.value))}><option value={.5}>0.5×</option><option value={1}>1×</option><option value={1.5}>1.5×</option></select>
@@ -183,7 +193,7 @@ export default function Cinema({project}:{project:Project}){
         </div>
       </div>
       {notice&&<p className={styles.notice} role="status">{notice}</p>}
-      <div className={styles.credit}>GENESIS 1.0 · ORIGINAL GENERATED PHOTOGRAPHS · PROVISIONAL SYNTHETIC GUIDE AUDIO</div>
+      <div className={styles.credit}>{hybrid?"GENESIS 3.1 · SILENT MIXED STUDY · AUTHORED TWO-PLANE PROJECTION / STATIC FALLBACK":"GENESIS 1.0 · ORIGINAL GENERATED PHOTOGRAPHS · PROVISIONAL SYNTHETIC GUIDE AUDIO"}</div>
     </footer>
   </main>;
 }
