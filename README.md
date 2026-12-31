@@ -1,7 +1,7 @@
 # PHOTOGRAPHIA MORTALIS STUDIO
 ### The Spatial Photographic Cinema Engine
 
-Independent creative software for photographic cinema, spatial image reconstruction and interactive literature. GENESIS 1.0 is a **local cinematic core**, not a full editor or spatial renderer. The original demonstration **The House of Memory** follows a person through deserted urban rooms in Berlin. Its photographs are synthetic, its narration is original provisional synthetic speech, and its sound is original non-musical environmental noise. No media or music from the reference film *La Jetée* is included.
+Independent creative software for photographic cinema, spatial image reconstruction and interactive literature. GENESIS 2.0 development adds a deterministic **2D Camera Lab** to the cinematic core, not a full editor or spatial renderer. The original demonstration **The House of Memory** follows a person through deserted urban rooms in Berlin. Its photographs are synthetic, its narration is original provisional synthetic speech, and its sound is original non-musical environmental noise. No media or music from the reference film *La Jetée* is included.
 
 ## Run locally
 
@@ -16,7 +16,8 @@ pnpm dev
 - `/`: project entry
 - `/cinema`: 82-second film, play/pause, seek, scene navigation, captions, sound mute, speed, repeat, fullscreen
 - `/reader`: limited manual photo-roman preview, independent viewing time
-- Studio, Camera Lab, Archive: roadmap, not presented as implemented.
+- `/camera-lab`: actual static vs image-plane 2D crop, eight presets, editable keyframes, program JSON export; spatial experiments clearly planned.
+- Studio, Archive: roadmap, not presented as implemented.
 
 ## Verify
 

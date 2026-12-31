@@ -7,3 +7,5 @@ For future milestones add integration through renderer lifecycle and GPU/context
 Screenshots generated only from real optimized routes. Mark missing views as planned, never fabricated captures.
 
 Capture screenshots from the actual optimized server: PM_SCREENSHOTS=1 pnpm test:e2e (optionally with PM_CHROMIUM_PATH). Captures landing, Cinema ready and another real scene, Reader, at all five sizes, plus missing-media fallback. Unimplemented views are not faked; the package records these limits.
+
+GENESIS 2 adds pure schema validation, bounded crop samples across all eight presets, exact time/easing/legacy compatibility, quaternion normalization/SLERP/FOV. Actual Camera Lab browser checks same decoded asset, deterministic seek, editable/exported program, playback/pause/duration, reduced motion, mobile overflow, planned capabilities, missing-image fallback and desktop controls. Camera Lab static and cropped states captured for each specified viewport. Do not conflate mathematics with rendered world camera evidence.

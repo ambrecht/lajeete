@@ -7,3 +7,5 @@
 - P1: Studio/Archive local editor, migration, undo/redo, safe ZIP and IndexedDB.
 - P2: optional AI jobs, prompts/rights metadata, authored chapters and interactive literature.
 - External production requirements: no actual paid or restricted provider calls; real cross-browser and physical iOS/Android; measure frame timing, resource retention, actual AV output; rights review prior to public opening.
+
+GENESIS 2 candidate supplies typed camera, image-plane presets, actual limited Lab. Remaining camera work: multi-keyframe timeline UI, world target conversion/capabilities, persistent program import/association, real 3D path evaluation only in supported spatial renderer. Next GENESIS 3 implement minimum lifecycle interface and manual multiplane with legally cleared original assets; test actual WebGL2 and fallback before Depth/Spark.

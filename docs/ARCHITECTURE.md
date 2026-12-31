@@ -25,3 +25,7 @@ The UI samples audio currentTime at requestAnimationFrame; if unavailable it sam
 ## Security
 
 Schema restricts assets to bundled /demo paths including extensions; prevents external/traversal paths and duplicate IDs. No untrusted project import exposed. No secrets or external network needed by runtime. Imported archive size validation, decompression safety and licence checks must precede public Studio import.
+
+## GENESIS 2 extension
+
+`domain/camera.ts` validates versioned image and mathematical world camera programs, `engine/camera.ts` implements pure easing/crop/keyframe/SLERP/FOV. Timeline's sceneCameraPose projects scene-local time. PhotoStage maps image pose to CSS only. Camera Lab holds local experimental keyframes and downloads JSON; it never mutates the immutable film. No WebGL/depth/spatial assets or provider dependency enters ordinary playback. See ADR 0002 and CAMERA_ENGINE.

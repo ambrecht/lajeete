@@ -1,0 +1,3 @@
+# ADR 0002 — Independent versioned camera program
+
+Accepted for GENESIS 2. A strict typed camera program separates 2D image normalized crop from world pose mathematics. Position/orientation/lens values alone are not evidence of spatial rendering. Image-plane presets are labelled digital crop and constrained to prevent exposed edges; renderer default still contains source. Existing v1 project remains additive/back-compatible, legacy smoothstep supported. New camera program must equal scene duration, legacy motion mutually exclusive. Pure interpolation and export enable deterministic future render adapters. Camera Lab is deliberately independent of Cinema and uses the same source asset side-by-side. No new dependency; avoid premature provider calls or 3D placeholders.

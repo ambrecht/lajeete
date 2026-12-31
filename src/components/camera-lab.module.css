@@ -1,0 +1,32 @@
+.lab{max-width:1700px;margin:auto;padding:22px clamp(15px,4vw,70px) 50px;display:grid;gap:26px}
+.nav{display:grid;grid-template-columns:1fr 2fr 1fr;border-bottom:1px solid var(--line);padding-bottom:17px;font:11px/1.5 var(--mono);letter-spacing:.08em;color:var(--muted);gap:8px}.nav>span{text-align:center}.nav>a:last-child{text-align:right}
+.intro{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:30px;align-items:end}
+.label,.note strong{font:11px/1.4 var(--mono);letter-spacing:.08em;color:var(--muted);margin:0}
+.intro h1{font:400 clamp(44px,6vw,82px)/.95 var(--serif);letter-spacing:-.05em;margin:12px 0}
+.lead{font:19px/1.4 var(--serif);max-width:580px;margin:12px 0 0;color:#ddd}
+.note{border-left:1px solid var(--line);padding-left:20px;max-width:410px}.note p{font:13px/1.55 Arial,sans-serif;color:var(--muted);margin:9px 0 0}
+.comparison{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.figure{min-width:0;margin:0}.figure figcaption{font:11px var(--mono);letter-spacing:.08em;color:#bbb;margin:0 0 9px}
+.frame{aspect-ratio:4/3;width:100%;position:relative;overflow:hidden;background:#000;border:1px solid var(--line)}
+.frame img{width:100%;height:100%;object-fit:contain;display:block;transform-origin:center}
+.fallback{display:grid;place-content:center;height:100%;text-align:center;gap:10px;font:13px/1.5 var(--mono);color:#bbb;padding:15px}
+.reduced{font:13px/1.4 Arial,sans-serif;color:#d4d4d4;margin:0}
+.controls{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.85fr);border:1px solid var(--line);gap:20px;padding:17px}
+.playrow,.measure,.selectors{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.playrow button,.export button{min-height:42px;padding:10px 12px;font:12px var(--mono)}
+.playrow span,.measure{font:11px var(--mono);color:#aaa}
+.scrubArea input,.keyframes input{accent-color:#e4e4e4;width:100%;margin:12px 0 8px;cursor:pointer}
+.measure strong{color:var(--paper);font-weight:400}.selectors label{display:grid;flex:1;min-width:90px;gap:7px;color:var(--muted);font:11px var(--mono)}.selectors select{width:100%;min-height:42px;padding:6px;border:1px solid var(--line);font:13px Arial,sans-serif}
+.inspector{border:1px solid var(--line);min-width:0}.inspector summary{cursor:pointer;padding:15px 17px;color:#ddd;font:11px var(--mono);letter-spacing:.08em;border-bottom:1px solid var(--line)}
+.keyframes{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding:17px}.keyframes fieldset{margin:0;border:1px solid var(--line);min-width:0;padding:16px}.keyframes legend{font:11px var(--mono);color:#aaa;padding:0 7px}.keyframes label{display:grid;gap:3px;margin:0 0 9px;font:13px Arial,sans-serif}.keyframes label span{display:flex;justify-content:space-between}.keyframes small{font:11px var(--mono);color:var(--muted)}.keyframes input{margin:0}
+.export{display:flex;gap:16px;justify-content:space-between;align-items:center;padding:0 17px 17px}.export p{font:11px/1.5 var(--mono);color:var(--muted);max-width:450px;margin:0}
+.future h2{font:400 27px var(--serif);margin:0 0 14px}.future>div{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.future article{padding:14px;border:1px solid var(--line)}.future article>span{font:10px var(--mono);color:var(--muted);text-transform:uppercase}.future h3{font:16px var(--serif);margin:11px 0}.future p{font:12px/1.5 Arial,sans-serif;color:var(--muted);margin:0}
+@media(max-width:850px){.intro,.controls{grid-template-columns:1fr}.note{border-left:0;border-top:1px solid var(--line);padding:14px 0 0}.future>div{grid-template-columns:1fr 1fr}}
+@media(max-width:540px){.lab{padding:17px 13px 35px;gap:21px}.nav{font-size:9px}.intro h1{font-size:47px}.comparison{grid-template-columns:1fr;gap:13px}.controls{padding:12px}.selectors{gap:7px}.selectors label{min-width:85px}.keyframes{grid-template-columns:1fr;padding:12px}.export{display:grid;padding:0 12px 12px}.future>div{grid-template-columns:1fr}.playrow{gap:7px}}
+/* Keep playback controls reachable above the fold on ordinary landscape workstations. */
+@media(min-width:851px) and (orientation:landscape){
+  .lab{gap:20px}
+  .intro h1{font-size:clamp(43px,4.7vw,72px);margin:10px 0}
+  .lead{font-size:17px}
+  .comparison{width:100%;max-width:calc(106.6667svh + 20px);margin-inline:auto}
+}

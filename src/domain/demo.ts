@@ -1,4 +1,5 @@
 import { parseProject } from "./project";
+import {legacyImageCamera} from "../engine/camera";
 
 import shots from "./demo-shots.json";
 export const demoProject = parseProject({
@@ -11,7 +12,7 @@ export const demoProject = parseProject({
     ...shots.map(([key,title,caption],i)=>({
       id:`scene-${String(i+1).padStart(2,"0")}`,type:"photograph",assetId:key,title,caption,duration:7,
       transition:[1,3,7,10].includes(i)?{type:"dissolve",duration:1}:{type:"cut",duration:0},
-      ...(i===2?{motion:{fromScale:1,toScale:1.07}}:{}),
+      ...(i===2?{camera:legacyImageCamera(1,1.07,7)}:{}),
     })),
     {id:"end",type:"black",title:"Silence",caption:"",duration:2,transition:{type:"cut",duration:0}},
   ],

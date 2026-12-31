@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { imageCameraSchema } from "./camera";
 
 const id = z.string().regex(/^[a-z0-9][a-z0-9-]{0,62}$/);
 const localAssetUrl = z.string().regex(/^\/demo\/(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9_-]+\.[A-Za-z0-9]+$/, "Only bundled demo assets are supported in GENESIS 1.0");
@@ -28,7 +29,7 @@ const sceneCommon = {
   caption: z.string().max(260).default(""),
 };
 const sceneSchema = z.discriminatedUnion("type", [
-  z.object({...sceneCommon, type: z.literal("photograph"), assetId:id, motion:motionSchema.optional()}).strict(),
+  z.object({...sceneCommon, type: z.literal("photograph"), assetId:id, motion:motionSchema.optional(), camera:imageCameraSchema.optional()}).strict(),
   z.object({...sceneCommon, type: z.literal("black")}).strict(),
   z.object({...sceneCommon, type: z.literal("title"), text:z.string().min(1).max(150)}).strict(),
 ]);
@@ -51,7 +52,11 @@ export const projectSchema = z.object({
   if(project.audio && assets.get(project.audio.assetId)?.type!=="audio") report("Invalid audio reference",["audio","assetId"]);
   project.scenes.forEach((scene,i)=>{
     const previous=project.scenes[i-1], next=project.scenes[i+1];
-    if(scene.type==="photograph" && assets.get(scene.assetId)?.type!=="photograph") report("Invalid photograph reference",["scenes",i,"assetId"]);
+    if(scene.type==="photograph"){
+      if(assets.get(scene.assetId)?.type!=="photograph") report("Invalid photograph reference",["scenes",i,"assetId"]);
+      if(scene.camera&&scene.motion) report("Specify camera or legacy motion, not both",["scenes",i,"camera"]);
+      if(scene.camera&&scene.camera.duration!==scene.duration) report("Camera duration must equal scene duration",["scenes",i,"camera","duration"]);
+    }
     const fade=scene.transition.duration;
     if(fade && (!next || fade>=scene.duration || fade>=next.duration)) report("Outgoing dissolve must fit both adjacent scenes",["scenes",i,"transition"]);
     if((previous?.transition.duration??0)+fade>=scene.duration) report("Overlapping incoming and outgoing dissolves are not supported",["scenes",i,"transition"]);

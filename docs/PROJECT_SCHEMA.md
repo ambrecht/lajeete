@@ -10,3 +10,21 @@ The canonical strict Zod schema in src/domain/project.ts defines the current for
 - Dissolve overlaps adjacent intervals; no triple overlaps. Cut duration exactly zero. Last scene cannot dissolve into absent scene.
 - The API is read-only bundled v1; migration/import of user files is intentionally unavailable. Extend through schema versions and explicit conversion, not mutation.
 - Future 3D coordinates: right-handed Y-up, -Z camera view, declared physical unit/meter scale. Not used yet.
+
+## Additive GENESIS 2 camera contract
+
+Photograph scenes optionally store `camera` as strict `schemaVersion:1, space:"image-2d", duration, keyframes`. Existing project schema version remains 1 because prior data remains valid unchanged. The optional legacy `motion` is mutually exclusive with camera; duration must match scene; world-3d programs are validated separately but explicitly rejected in ordinary photograph scenes. Keyframe sample example:
+
+```json
+{
+  "schemaVersion": 1,
+  "space": "image-2d",
+  "duration": 7,
+  "keyframes": [
+    {"time":0,"pose":{"centerX":0.5,"centerY":0.5,"scale":1},"easing":"smooth"},
+    {"time":7,"pose":{"centerX":0.5,"centerY":0.5,"scale":1.07},"easing":"linear"}
+  ]
+}
+```
+
+See CAMERA_ENGINE for complete coordinate and capability rules. Camera Lab exports this standalone JSON; full project import/export remains future.

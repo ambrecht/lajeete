@@ -1,7 +1,8 @@
 "use client";
 import {useEffect,useRef,useState} from "react";
 import type {Asset,Project} from "../domain/project";
-import {sceneScale,type Presentation,type Layer} from "../engine/timeline";
+import {sceneCameraPose,type Presentation,type Layer} from "../engine/timeline";
+import {imageTransform} from "../engine/camera";
 import styles from "./cinema.module.css";
 
 function PhotoLayer({layer,asset,reducedMotion}:{layer:Layer;asset:Asset;reducedMotion:boolean}){
@@ -11,7 +12,7 @@ function PhotoLayer({layer,asset,reducedMotion}:{layer:Layer;asset:Asset;reduced
   useEffect(()=>{const img=image.current;if(img?.complete&&img.naturalWidth===0)setFailed(true);},[asset.src]);
   return failed?<div className={styles.empty} role="status"><span>MEDIA UNAVAILABLE</span><p>{asset.alt??asset.label}</p></div>:
     <img ref={image} className={styles.photograph} src={asset.src} alt={asset.alt??asset.label}
-      onError={()=>setFailed(true)} style={{transform:`scale(${sceneScale(layer,reducedMotion)})`}} draggable={false}/>;
+      onError={()=>setFailed(true)} style={{transform:imageTransform(sceneCameraPose(layer,reducedMotion))}} draggable={false}/>;
 }
 export function PhotoStage({project,frame,reducedMotion=false}:{project:Project;frame:Presentation;reducedMotion?:boolean}){
   return <div className={styles.stage} data-testid="stage" data-scene={frame.primary.scene.id} data-layer-count={frame.layers.length}

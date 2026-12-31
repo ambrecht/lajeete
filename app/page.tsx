@@ -6,7 +6,7 @@ export default function Home(){
     <header className={styles.header}><div className={styles.mark}>PM<span> / </span>01</div><div>SPATIAL PHOTOGRAPHIC CINEMA ENGINE</div></header>
     <div className={styles.hero}>
       <div className={styles.copy}>
-        <p className={styles.eyebrow}>GENESIS 1.0 / CINEMATIC CORE</p>
+        <p className={styles.eyebrow}>GENESIS 2.0 / CAMERA ENGINE</p>
         <h1>Photographia<br/>Mortalis</h1>
         <p className={styles.subtitle}>The photograph becomes a room of memory.</p>
         <p className={styles.description}>A cinematic instrument for still images, silence, sound and the passage of time. This first study presents an original photographic short.</p>
@@ -22,7 +22,7 @@ export default function Home(){
       <Link href="/cinema"><span>01</span><strong>CINEMA</strong><small>Available / timeline playback</small></Link>
       <Link href="/reader"><span>02</span><strong>PHOTO-ROMAN</strong><small>Available / manual reading</small></Link>
       <div><span>03</span><strong>STUDIO</strong><small>Planned / GENESIS 4</small></div>
-      <div><span>04</span><strong>CAMERA LAB</strong><small>Planned / GENESIS 2–3</small></div>
+      <Link href="/camera-lab"><span>04</span><strong>CAMERA LAB</strong><small>Available / 2D experiment</small></Link>
       <div><span>05</span><strong>ARCHIVE</strong><small>Planned / GENESIS 4</small></div>
     </section>
     <footer className={styles.footer}><span>PHOTOGRAPHIA MORTALIS STUDIO</span><span>Original study / no material from the reference film</span></footer>

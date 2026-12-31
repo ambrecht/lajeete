@@ -23,6 +23,19 @@ for(const [width,height] of sizes){
     await page.goto("/reader");
     await expect.poll(()=>page.getByTestId("stage").locator("img").first().evaluate(el=>(el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
     await page.screenshot({path:join(root,`reader-${width}x${height}-${browserName}.png`),fullPage:true});
+    await page.goto("/camera-lab");
+    await expect.poll(()=>page.getByTestId("camera-static").locator("img").evaluate(el=>(el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+    await page.screenshot({path:join(root,`camera-lab-static-${width}x${height}-${browserName}.png`),fullPage:true});
+    await page.getByRole("combobox",{name:"Camera preset"}).selectOption("ken-burns");
+    await page.getByRole("slider",{name:"Camera timeline"}).evaluate(el=>{
+      const setter=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,"value")!.set!;
+      setter.call(el,"7");el.dispatchEvent(new Event("input",{bubbles:true}));el.dispatchEvent(new Event("change",{bubbles:true}));
+    });
+    await page.emulateMedia({reducedMotion:"no-preference"});
+    await expect(page.getByTestId("camera-scale")).toHaveText("1.160×");
+    await expect(page.getByTestId("camera-projected").locator("img")).toHaveAttribute("style",/scale\(1.16\)/);
+    await page.screenshot({path:join(root,`camera-lab-ken-burns-${width}x${height}-${browserName}.png`),fullPage:true});
+
   });
 }
 test("design review error state",async({page,browserName})=>{

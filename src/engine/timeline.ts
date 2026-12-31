@@ -1,4 +1,6 @@
 import type { Project, Scene } from "../domain/project";
+import type {ImagePose} from "../domain/camera";
+import {sampleImageCamera,staticImagePose} from "./camera";
 
 export interface TimelineClip { scene: Scene; index: number; start: number; end: number }
 export interface Timeline { clips: readonly TimelineClip[]; duration: number }
@@ -34,9 +36,13 @@ export function frameAt(timeline: Timeline,rawTime:number): Presentation {
   }
   return {time,primary:incoming,layers:[layer(incoming,time,1)]};
 }
-export function sceneScale(layer: Layer, reducedMotion=false): number {
+export function sceneCameraPose(layer:Layer,reducedMotion=false):ImagePose {
   const scene=layer.clip.scene;
-  if(scene.type!=="photograph"||!scene.motion||reducedMotion)return 1;
+  if(scene.type!=="photograph"||reducedMotion)return staticImagePose;
+  if(scene.camera)return sampleImageCamera(scene.camera,layer.localTime);
+  if(!scene.motion)return staticImagePose;
+  // Exact v1 compatibility: original smoothstep zoom, no schema migration of old input.
   const p=layer.progress;const eased=p*p*(3-2*p);
-  return scene.motion.fromScale+(scene.motion.toScale-scene.motion.fromScale)*eased;
+  return {...staticImagePose,scale:scene.motion.fromScale+(scene.motion.toScale-scene.motion.fromScale)*eased};
 }
+export function sceneScale(layer:Layer,reducedMotion=false):number{return sceneCameraPose(layer,reducedMotion).scale;}
