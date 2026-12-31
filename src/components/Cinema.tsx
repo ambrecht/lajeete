@@ -7,6 +7,7 @@ import {prepareAudioTrack} from "./prepare-audio-track";
 import {createTimeline,frameAt,clampTime} from "../engine/timeline";
 import {Transport} from "../engine/transport";
 import {PhotoStage} from "./PhotoStage";
+import {cinemaMotionVersion,cinemaPreparedChair} from "../domain/cinema-motion";
 import type {DisposalDiagnostics} from "../renderers/contracts";
 import styles from "./cinema.module.css";
 
@@ -25,6 +26,7 @@ export default function Cinema({project}:{project:Project}){
   const hideTimer=useRef<ReturnType<typeof setTimeout>|null>(null);
   const frame=frameAt(timeline,time);
   const hybrid=project.scenes.some(scene=>scene.type==="multiplane");
+  const photographicFilm=project.id==="pm-demo-001";
   const [spatialEnabled,setSpatialEnabled]=useState(false);
   const reportSpatialDisposal=useCallback((sceneId:string,diagnostics:DisposalDiagnostics)=>{
     const node=root.current;if(node){
@@ -200,10 +202,10 @@ export default function Cinema({project}:{project:Project}){
     window.addEventListener("keydown",handle);return ()=>window.removeEventListener("keydown",handle);
   },[full,seek,switchPlay,transport]);
 
-  return <main ref={root} className={styles.cinema} data-playing={isPlaying} data-spatial-enabled={hybrid?spatialEnabled:undefined} onPointerMove={reveal} data-controls={isPlaying&&!active?"hidden":"visible"}>
+  return <main ref={root} className={styles.cinema} data-playing={isPlaying} data-spatial-enabled={hybrid||photographicFilm?spatialEnabled:undefined} data-motion-version={photographicFilm?cinemaMotionVersion:undefined} onPointerMove={reveal} data-controls={isPlaying&&!active?"hidden":"visible"}>
     <header className={styles.header}><Link href="/">PM / 01 <span>↖</span></Link><div><span className={styles.headerMode}>{hybrid?"SPATIAL STUDY":"CINEMA"}</span><strong>{project.title}</strong></div>{hybrid?<Link href="/camera-lab/multiplane">CAMERA LAB <span>→</span></Link>:<Link href="/reader">PHOTO-ROMAN <span>→</span></Link>}</header>
     <section className={styles.screen} aria-label="Photographic film">
-      <PhotoStage project={project} frame={frame} reducedMotion={reduced} spatialEnabled={hybrid&&spatialEnabled} onSpatialDisposed={hybrid?reportSpatialDisposal:undefined}/>
+      <PhotoStage project={project} frame={frame} reducedMotion={reduced} spatialEnabled={(hybrid||photographicFilm)&&spatialEnabled} onSpatialDisposed={hybrid||photographicFilm?reportSpatialDisposal:undefined} preparedChair={photographicFilm?cinemaPreparedChair:undefined}/>
       {!isPlaying&&time===0&&<button className={styles.initialPlay} onClick={()=>void start()} aria-label="Start film" disabled={busy}><span aria-hidden="true">▶</span><span>{busy?"LOADING SOUND":"START FILM"}</span></button>}
       {captions&&frame.primary.scene.caption&&<div className={styles.caption} data-testid="caption">{frame.primary.scene.caption}</div>}
       {time>=timeline.duration&&<div className={styles.endTitle}>{hybrid?project.title.toUpperCase():"THE HOUSE OF MEMORY"} <button onClick={()=>void start()}>Watch again ↻</button></div>}
@@ -222,6 +224,7 @@ export default function Cinema({project}:{project:Project}){
         <div className={styles.chapter}><span>{String(frame.primary.index+1).padStart(2,"0")} / {String(timeline.clips.length).padStart(2,"0")}</span><strong>{frame.primary.scene.title}</strong></div>
         <div className={styles.options}>
           {hybrid?<button onClick={()=>setSpatialEnabled(v=>!v)} aria-label="Enable spatial rendering" aria-pressed={spatialEnabled}>SPAT {spatialEnabled?"ON":"OFF"}</button>:<button onClick={()=>setMuted(v=>!v)} aria-label="Mute sound" aria-pressed={muted}>SND {muted?"OFF":"ON"}</button>}
+          {photographicFilm&&<button title="Optional prepared two-plane chair shot; defaults to moving 2D photograph" onClick={()=>setSpatialEnabled(v=>!v)} aria-label="Enable prepared chair spatial shot" aria-pressed={spatialEnabled}>3D {spatialEnabled?"ON":"OFF"}</button>}
           {audioTracks.length>1&&<select aria-label="Narration track" value={selectedTrack} onChange={e=>{const asset=audioTracks.find(a=>a.id===e.target.value);if(asset)void selectTrack(asset);}}>{audioTracks.map(asset=><option key={asset.id} value={asset.id}>{asset.id==="noir-track"?"NOIR":asset.id==="guide-track"?"GUIDE":asset.label}</option>)}</select>}
           <button onClick={()=>setCaptions(v=>!v)} aria-label="Toggle captions" aria-pressed={captions}>CC</button>
           <button onClick={()=>setLoop(v=>!v)} aria-label="Toggle loop" aria-pressed={loop}>↻</button>

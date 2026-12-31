@@ -2,7 +2,7 @@ import {defineConfig,devices} from "@playwright/test";
 const executablePath=process.env.PM_CHROMIUM_PATH||undefined;
 export default defineConfig({
   testDir:"./tests",
-  testMatch:process.env.PM_SCREENSHOTS==="1"?"**/screenshots.spec.ts":["**/cinema.spec.ts","**/camera-lab.spec.ts","**/spatial-lab.spec.ts","**/hybrid-cinema.spec.ts","**/depth-lab.spec.ts","**/gaussian-lab.spec.ts","**/video-lab.spec.ts","**/ballroom-lab.spec.ts","**/studio.spec.ts","**/studio-spatial.spec.ts"],
+  testMatch:process.env.PM_SCREENSHOTS==="1"?"**/screenshots.spec.ts":["**/cinema.spec.ts","**/cinema-motion.spec.ts","**/camera-lab.spec.ts","**/spatial-lab.spec.ts","**/hybrid-cinema.spec.ts","**/depth-lab.spec.ts","**/gaussian-lab.spec.ts","**/video-lab.spec.ts","**/ballroom-lab.spec.ts","**/studio.spec.ts","**/studio-spatial.spec.ts"],
   timeout:30000,
   retries:0,
   workers:2,

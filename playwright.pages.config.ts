@@ -3,7 +3,7 @@ const executablePath=process.env.PM_CHROMIUM_PATH||undefined;
 const live=process.env.PM_PAGES_LIVE==="1";
 export default defineConfig({
   testDir:"./tests",
-  testMatch:["**/pages-static.spec.ts","**/video-lab.spec.ts","**/ballroom-lab.spec.ts","**/studio.spec.ts","**/cinema.spec.ts","**/studio-spatial.spec.ts"],
+  testMatch:["**/pages-static.spec.ts","**/video-lab.spec.ts","**/ballroom-lab.spec.ts","**/studio.spec.ts","**/cinema.spec.ts","**/cinema-motion.spec.ts","**/studio-spatial.spec.ts"],
   metadata:{pagesMount:true},
   timeout:30000,
   retries:0,

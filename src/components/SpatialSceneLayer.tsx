@@ -11,9 +11,9 @@ type Status="disabled"|"loading"|"ready"|"fallback";
 export type SpatialDisposeEvent=(sceneId:string,diagnostics:DisposalDiagnostics)=>void;
 
 /** A single scene-owned renderer. The timeline controls time and opacity; this adapter never owns a playback clock. */
-export function SpatialSceneLayer({sceneId,fallback,background,foreground,camera,localTime,enabled,reducedMotion,onDisposed}:{
+export function SpatialSceneLayer({sceneId,fallback,background,foreground,camera,localTime,enabled,reducedMotion,onDisposed,fallbackTransform,cinemaQuiet=false}:{
   sceneId:string;fallback:Asset;background:Asset;foreground:Asset;camera:WorldCamera;localTime:number;
-  enabled:boolean;reducedMotion:boolean;onDisposed?:SpatialDisposeEvent;
+  enabled:boolean;reducedMotion:boolean;onDisposed?:SpatialDisposeEvent;fallbackTransform?:string;cinemaQuiet?:boolean;
 }){
   const [status,setStatus]=useState<Status>(enabled?"loading":"disabled");
   const [reason,setReason]=useState(""),[imageFailed,setImageFailed]=useState(false);
@@ -92,9 +92,9 @@ export function SpatialSceneLayer({sceneId,fallback,background,foreground,camera
     data-render-count={actual?diagnostics?.renderCount:""} data-buffer-allocations={actual?diagnostics?.bufferAllocations:""} data-frame-reused={actual?diagnostics?.frameReused:""}>
     {enabled&&<canvas ref={canvas} className={actual?styles.active:styles.inactive} aria-label="Actual WebGL2 prepared two-plane scene"/>}
     {!actual&&(imageFailed?<div className={styles.empty} role="status">MEDIA UNAVAILABLE · original photograph missing</div>:
-      <img ref={image} className={styles.photo} src={demoAssetUrl(fallback.src)} alt={fallback.alt??fallback.label} style={{transform:`scale(${matchedReferenceScale})`}} onError={()=>setImageFailed(true)} draggable={false}/>)}
-    <div className={styles.badge} role="status">
-      {actual?"WEBGL2 / TWO PREPARED PLANES":renderState==="loading"?"STATIC FALLBACK · loading prepared planes":renderState==="disabled"?"STATIC FALLBACK · spatial off":`STATIC FALLBACK · ${reason}`}
+      <img ref={image} className={styles.photo} src={demoAssetUrl(fallback.src)} alt={fallback.alt??fallback.label} style={{transform:fallbackTransform??`scale(${matchedReferenceScale})`}} onError={()=>setImageFailed(true)} draggable={false}/>)}
+    <div className={cinemaQuiet&&actual?styles.quiet:styles.badge} role="status">
+      {actual?"WEBGL2 / TWO PREPARED PLANES":renderState==="loading"?`${cinemaQuiet?"2D MOTION":"STATIC"} FALLBACK · loading prepared planes`:renderState==="disabled"?`${cinemaQuiet?"2D MOTION":"STATIC"} FALLBACK · spatial off`:`${cinemaQuiet?"2D MOTION":"STATIC"} FALLBACK · ${reason}`}
     </div>
   </div>;
 }

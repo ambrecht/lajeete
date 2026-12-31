@@ -1,7 +1,7 @@
 # PHOTOGRAPHIA MORTALIS STUDIO
 ### The Spatial Photographic Cinema Engine
 
-Independent creative software for photographic cinema, spatial image reconstruction and interactive literature. GENESIS 3.5 adds an **actual native Video Camera E** alongside verified Spark Gaussian, bounded depth, raster and mixed Cinema studies. Not a full Studio or generalized spatial reconstruction. The original demonstration **The House of Memory** follows a person through deserted urban rooms in Berlin. Its photographs are synthetic, its default NOIR narration is original synthetic stock-voice speech with no music or ambience. The original GUIDE with non-musical environmental noise remains selectable. No media or music from the reference film *La Jetée* is included.
+Independent creative software for photographic cinema, spatial image reconstruction and interactive literature. GENESIS 3.5 adds an **actual native Video Camera E** alongside verified Spark Gaussian, bounded depth, raster and mixed Cinema studies. Not a full Studio or generalized spatial reconstruction. The original demonstration **The House of Memory** now features nine visibly moving photographic shots, three deliberate stills, and an optional actual prepared chair spatial shot. It follows a person through deserted urban rooms in Berlin. Its photographs are synthetic, its default NOIR narration is original synthetic stock-voice speech with no music or ambience. The original GUIDE with non-musical environmental noise remains selectable. No media or music from the reference film *La Jetée* is included.
 
 ## Run locally
 

@@ -179,3 +179,16 @@ reduced motion. Network audit starts before local photo selection and
 permits only bodyless same-origin mounted GET/HEAD static requests. Prior
 Cinema NOIR/GUIDE, native camera experiments and local authoring remain
 gated. Actual physical-device GPU performance is not established.
+
+### Main Cinema photographic motion v2
+A direct owner playback report led to a real before/after mounted-browser
+audit: eleven of twelve shots were previously static. Now nine deliberate
+bounded 2D moves (including the opening shot), three still holds and an
+optional actual prepared chair spatial shot are in the main Cinema URL.
+All original 82s scene durations, captions, photos, transitions, NOIR/Guide
+native audio, and earlier Studio/camera workflows are retained. The complete
+new visual regression suite runs in root, mounted and actual anonymous
+Pages configurations, including 1280px/390px pixel differences, native
+time advancement, exact repeated seek, crop coverage, reduced motion,
+prepared-chair opt-in and actual unsupported/missing-source moving fallback.
+See [CINEMA_MOTION.md](CINEMA_MOTION.md) and measured browser evidence.

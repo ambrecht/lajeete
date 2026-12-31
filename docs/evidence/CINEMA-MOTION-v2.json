@@ -1,0 +1,731 @@
+{
+  "baselineCommit": "13a50eab6d37074d954bd495599485f28eb9ca68",
+  "capture": "actual optimized mounted Chromium; stage screenshots with captions disabled; normalized browser crops; 128 sampled frames per version, 72 stage captures per version; no realtime FPS claim",
+  "samples": [
+    1.1,
+    3.5,
+    5.9
+  ],
+  "records": [
+    {
+      "version": "before",
+      "profile": "desktop",
+      "scene": "station",
+      "early": "transform:translate(0%, 0%) scale(1)",
+      "mid": "transform:translate(0%, 0%) scale(1)",
+      "late": "transform:translate(0%, 0%) scale(1)",
+      "stage": {
+        "x": 225.734375,
+        "y": 69,
+        "width": 828.53125,
+        "height": 621.40625
+      },
+      "earlyLateRgbMae": 0.0
+    },
+    {
+      "version": "before",
+      "profile": "desktop",
+      "scene": "corridor",
+      "early": "transform: translate(0%, 0%) scale(1);",
+      "mid": "transform: translate(0%, 0%) scale(1);",
+      "late": "transform: translate(0%, 0%) scale(1);",
+      "stage": {
+        "x": 225.734375,
+        "y": 69,
+        "width": 828.53125,
+        "height": 621.40625
+      },
+      "earlyLateRgbMae": 0.0
+    },
+    {
+      "version": "before",
+      "profile": "desktop",
+      "scene": "ballroom",
+      "early": "transform: translate(0%, 0%) scale(1.00464);",
+      "mid": "transform: translate(0%, 0%) scale(1.035);",
+      "late": "transform: translate(0%, 0%) scale(1.06536);",
+      "stage": {
+        "x": 225.734375,
+        "y": 69,
+        "width": 828.53125,
+        "height": 621.40625
+      },
+      "earlyLateRgbMae": 28.1672
+    },
+    {
+      "version": "before",
+      "profile": "desktop",
+      "scene": "room",
+      "early": "transform: translate(0%, 0%) scale(1);",
+      "mid": "transform: translate(0%, 0%) scale(1);",
+      "late": "transform: translate(0%, 0%) scale(1);",
+      "stage": {
+        "x": 225.734375,
+        "y": 69,
+        "width": 828.53125,
+        "height": 621.40625
+      },
+      "earlyLateRgbMae": 0.0
+    },
+    {
+      "version": "before",
+      "profile": "desktop",
+      "scene": "window",
+      "early": "transform: translate(0%, 0%) scale(1);",
+      "mid": "transform: translate(0%, 0%) scale(1);",
+      "late": "transform: translate(0%, 0%) scale(1);",
+      "stage": {
+        "x": 225.734375,
+        "y": 69,
+        "width": 828.53125,
+        "height": 621.40625
+      },
+      "earlyLateRgbMae": 0.0
+    },
+    {
+      "version": "before",
+      "profile": "desktop",
+      "scene": "portrait",
+      "early": "transform: translate(0%, 0%) scale(1);",
+      "mid": "transform: translate(0%, 0%) scale(1);",
+      "late": "transform: translate(0%, 0%) scale(1);",
+      "stage": {
+        "x": 225.734375,
+        "y": 69,
+        "width": 828.53125,
+        "height": 621.40625
+      },
+      "earlyLateRgbMae": 0.0
+    },
+    {
+      "version": "before",
+      "profile": "desktop",
+      "scene": "photo",
+      "early": "transform: translate(0%, 0%) scale(1);",
+      "mid": "transform: translate(0%, 0%) scale(1);",
+      "late": "transform: translate(0%, 0%) scale(1);",
+      "stage": {
+        "x": 225.734375,
+        "y": 69,
+        "width": 828.53125,
+        "height": 621.40625
+      },
+      "earlyLateRgbMae": 0.0
+    },
+    {
+      "version": "before",
+      "profile": "desktop",
+      "scene": "mirror",
+      "early": "transform: translate(0%, 0%) scale(1);",
+      "mid": "transform: translate(0%, 0%) scale(1);",
+      "late": "transform: translate(0%, 0%) scale(1);",
+      "stage": {
+        "x": 225.734375,
+        "y": 69,
+        "width": 828.53125,
+        "height": 621.40625
+      },
+      "earlyLateRgbMae": 0.0
+    },
+    {
+      "version": "before",
+      "profile": "desktop",
+      "scene": "chair",
+      "early": "transform: translate(0%, 0%) scale(1);",
+      "mid": "transform: translate(0%, 0%) scale(1);",
+      "late": "transform: translate(0%, 0%) scale(1);",
+      "stage": {
+        "x": 225.734375,
+        "y": 69,
+        "width": 828.53125,
+        "height": 621.40625
+      },
+      "earlyLateRgbMae": 0.0
+    },
+    {
+      "version": "before",
+      "profile": "desktop",
+      "scene": "door",
+      "early": "transform: translate(0%, 0%) scale(1);",
+      "mid": "transform: translate(0%, 0%) scale(1);",
+      "late": "transform: translate(0%, 0%) scale(1);",
+      "stage": {
+        "x": 225.734375,
+        "y": 69,
+        "width": 828.53125,
+        "height": 621.40625
+      },
+      "earlyLateRgbMae": 0.0
+    },
+    {
+      "version": "before",
+      "profile": "desktop",
+      "scene": "stairwell",
+      "early": "transform: translate(0%, 0%) scale(1);",
+      "mid": "transform: translate(0%, 0%) scale(1);",
+      "late": "transform: translate(0%, 0%) scale(1);",
+      "stage": {
+        "x": 225.734375,
+        "y": 69,
+        "width": 828.53125,
+        "height": 621.40625
+      },
+      "earlyLateRgbMae": 0.0
+    },
+    {
+      "version": "before",
+      "profile": "desktop",
+      "scene": "platform",
+      "early": "transform: translate(0%, 0%) scale(1);",
+      "mid": "transform: translate(0%, 0%) scale(1);",
+      "late": "transform: translate(0%, 0%) scale(1);",
+      "stage": {
+        "x": 225.734375,
+        "y": 69,
+        "width": 828.53125,
+        "height": 621.40625
+      },
+      "earlyLateRgbMae": 0.0
+    },
+    {
+      "version": "before",
+      "profile": "mobile",
+      "scene": "station",
+      "early": "transform:translate(0%, 0%) scale(1)",
+      "mid": "transform:translate(0%, 0%) scale(1)",
+      "late": "transform:translate(0%, 0%) scale(1)",
+      "stage": {
+        "x": 12,
+        "y": 220.34375,
+        "width": 366,
+        "height": 292.5
+      },
+      "earlyLateRgbMae": 0.0
+    },
+    {
+      "version": "before",
+      "profile": "mobile",
+      "scene": "corridor",
+      "early": "transform: translate(0%, 0%) scale(1);",
+      "mid": "transform: translate(0%, 0%) scale(1);",
+      "late": "transform: translate(0%, 0%) scale(1);",
+      "stage": {
+        "x": 12,
+        "y": 220.34375,
+        "width": 366,
+        "height": 292.5
+      },
+      "earlyLateRgbMae": 0.0145
+    },
+    {
+      "version": "before",
+      "profile": "mobile",
+      "scene": "ballroom",
+      "early": "transform: translate(0%, 0%) scale(1.00464);",
+      "mid": "transform: translate(0%, 0%) scale(1.035);",
+      "late": "transform: translate(0%, 0%) scale(1.06536);",
+      "stage": {
+        "x": 12,
+        "y": 220.34375,
+        "width": 366,
+        "height": 292.5
+      },
+      "earlyLateRgbMae": 30.4222
+    },
+    {
+      "version": "before",
+      "profile": "mobile",
+      "scene": "room",
+      "early": "transform: translate(0%, 0%) scale(1);",
+      "mid": "transform: translate(0%, 0%) scale(1);",
+      "late": "transform: translate(0%, 0%) scale(1);",
+      "stage": {
+        "x": 12,
+        "y": 220.34375,
+        "width": 366,
+        "height": 292.5
+      },
+      "earlyLateRgbMae": 0.0068
+    },
+    {
+      "version": "before",
+      "profile": "mobile",
+      "scene": "window",
+      "early": "transform: translate(0%, 0%) scale(1);",
+      "mid": "transform: translate(0%, 0%) scale(1);",
+      "late": "transform: translate(0%, 0%) scale(1);",
+      "stage": {
+        "x": 12,
+        "y": 220.34375,
+        "width": 366,
+        "height": 292.5
+      },
+      "earlyLateRgbMae": 0.0132
+    },
+    {
+      "version": "before",
+      "profile": "mobile",
+      "scene": "portrait",
+      "early": "transform: translate(0%, 0%) scale(1);",
+      "mid": "transform: translate(0%, 0%) scale(1);",
+      "late": "transform: translate(0%, 0%) scale(1);",
+      "stage": {
+        "x": 12,
+        "y": 220.34375,
+        "width": 366,
+        "height": 292.5
+      },
+      "earlyLateRgbMae": 0.008
+    },
+    {
+      "version": "before",
+      "profile": "mobile",
+      "scene": "photo",
+      "early": "transform: translate(0%, 0%) scale(1);",
+      "mid": "transform: translate(0%, 0%) scale(1);",
+      "late": "transform: translate(0%, 0%) scale(1);",
+      "stage": {
+        "x": 12,
+        "y": 220.34375,
+        "width": 366,
+        "height": 292.5
+      },
+      "earlyLateRgbMae": 0.0206
+    },
+    {
+      "version": "before",
+      "profile": "mobile",
+      "scene": "mirror",
+      "early": "transform: translate(0%, 0%) scale(1);",
+      "mid": "transform: translate(0%, 0%) scale(1);",
+      "late": "transform: translate(0%, 0%) scale(1);",
+      "stage": {
+        "x": 12,
+        "y": 220.34375,
+        "width": 366,
+        "height": 292.5
+      },
+      "earlyLateRgbMae": 0.0052
+    },
+    {
+      "version": "before",
+      "profile": "mobile",
+      "scene": "chair",
+      "early": "transform: translate(0%, 0%) scale(1);",
+      "mid": "transform: translate(0%, 0%) scale(1);",
+      "late": "transform: translate(0%, 0%) scale(1);",
+      "stage": {
+        "x": 12,
+        "y": 220.34375,
+        "width": 366,
+        "height": 292.5
+      },
+      "earlyLateRgbMae": 0.0055
+    },
+    {
+      "version": "before",
+      "profile": "mobile",
+      "scene": "door",
+      "early": "transform: translate(0%, 0%) scale(1);",
+      "mid": "transform: translate(0%, 0%) scale(1);",
+      "late": "transform: translate(0%, 0%) scale(1);",
+      "stage": {
+        "x": 12,
+        "y": 220.34375,
+        "width": 366,
+        "height": 292.5
+      },
+      "earlyLateRgbMae": 0.0061
+    },
+    {
+      "version": "before",
+      "profile": "mobile",
+      "scene": "stairwell",
+      "early": "transform: translate(0%, 0%) scale(1);",
+      "mid": "transform: translate(0%, 0%) scale(1);",
+      "late": "transform: translate(0%, 0%) scale(1);",
+      "stage": {
+        "x": 12,
+        "y": 220.34375,
+        "width": 366,
+        "height": 292.5
+      },
+      "earlyLateRgbMae": 0.0148
+    },
+    {
+      "version": "before",
+      "profile": "mobile",
+      "scene": "platform",
+      "early": "transform: translate(0%, 0%) scale(1);",
+      "mid": "transform: translate(0%, 0%) scale(1);",
+      "late": "transform: translate(0%, 0%) scale(1);",
+      "stage": {
+        "x": 12,
+        "y": 220.34375,
+        "width": 366,
+        "height": 292.5
+      },
+      "earlyLateRgbMae": 0.0118
+    },
+    {
+      "version": "after",
+      "profile": "desktop",
+      "scene": "station",
+      "early": "transform: translate(4.56664%, 0%) scale(1.17);",
+      "mid": "transform: translate(0%, 0%) scale(1.17);",
+      "late": "transform: translate(-4.56664%, 0%) scale(1.17);",
+      "stage": {
+        "x": 225.734375,
+        "y": 69,
+        "width": 828.53125,
+        "height": 621.40625
+      },
+      "earlyLateRgbMae": 41.1285
+    },
+    {
+      "version": "after",
+      "profile": "desktop",
+      "scene": "corridor",
+      "early": "transform: translate(-0.136343%, 0%) scale(1.02791);",
+      "mid": "transform: translate(-1.145%, 0%) scale(1.145);",
+      "late": "transform: translate(-2.35678%, 0%) scale(1.26209);",
+      "stage": {
+        "x": 225.734375,
+        "y": 69,
+        "width": 828.53125,
+        "height": 621.40625
+      },
+      "earlyLateRgbMae": 28.6608
+    },
+    {
+      "version": "after",
+      "profile": "desktop",
+      "scene": "ballroom",
+      "early": "transform: translate(5.77227%, 0%) scale(1.21);",
+      "mid": "transform: translate(0%, 0%) scale(1.21);",
+      "late": "transform: translate(-5.77227%, 0%) scale(1.21);",
+      "stage": {
+        "x": 225.734375,
+        "y": 69,
+        "width": 828.53125,
+        "height": 621.40625
+      },
+      "earlyLateRgbMae": 38.0817
+    },
+    {
+      "version": "after",
+      "profile": "desktop",
+      "scene": "room",
+      "early": "transform: translate(-4.64382%, -3.48287%) scale(1.24342);",
+      "mid": "transform: translate(-2.27%, -1.7025%) scale(1.135);",
+      "late": "transform: translate(-0.272334%, -0.204251%) scale(1.02658);",
+      "stage": {
+        "x": 225.734375,
+        "y": 69,
+        "width": 828.53125,
+        "height": 621.40625
+      },
+      "earlyLateRgbMae": 31.2308
+    },
+    {
+      "version": "after",
+      "profile": "desktop",
+      "scene": "window",
+      "early": "transform: translate(0%, 0%) scale(1);",
+      "mid": "transform: translate(0%, 0%) scale(1);",
+      "late": "transform: translate(0%, 0%) scale(1);",
+      "stage": {
+        "x": 225.734375,
+        "y": 69,
+        "width": 828.53125,
+        "height": 621.40625
+      },
+      "earlyLateRgbMae": 0.0
+    },
+    {
+      "version": "after",
+      "profile": "desktop",
+      "scene": "portrait",
+      "early": "transform: translate(0%, 0%) scale(1);",
+      "mid": "transform: translate(0%, 0%) scale(1);",
+      "late": "transform: translate(0%, 0%) scale(1);",
+      "stage": {
+        "x": 225.734375,
+        "y": 69,
+        "width": 828.53125,
+        "height": 621.40625
+      },
+      "earlyLateRgbMae": 0.0
+    },
+    {
+      "version": "after",
+      "profile": "desktop",
+      "scene": "photo",
+      "early": "transform: translate(0.145276%, -3.86687%) scale(1.09525);",
+      "mid": "transform: translate(1.195%, -8.365%) scale(1.195);",
+      "late": "transform: translate(2.41776%, -13.5553%) scale(1.29475);",
+      "stage": {
+        "x": 225.734375,
+        "y": 69,
+        "width": 828.53125,
+        "height": 621.40625
+      },
+      "earlyLateRgbMae": 32.9121
+    },
+    {
+      "version": "after",
+      "profile": "desktop",
+      "scene": "mirror",
+      "early": "transform: translate(-5.67686%, 0%) scale(1.19);",
+      "mid": "transform: translate(0%, 0%) scale(1.19);",
+      "late": "transform: translate(5.67686%, 0%) scale(1.19);",
+      "stage": {
+        "x": 225.734375,
+        "y": 69,
+        "width": 828.53125,
+        "height": 621.40625
+      },
+      "earlyLateRgbMae": 45.8266
+    },
+    {
+      "version": "after",
+      "profile": "desktop",
+      "scene": "chair",
+      "early": "transform: translate(5.03068%, 0%) scale(1.16);",
+      "mid": "transform: translate(0%, 0%) scale(1.16);",
+      "late": "transform: translate(-5.03068%, 0%) scale(1.16);",
+      "stage": {
+        "x": 225.734375,
+        "y": 69,
+        "width": 828.53125,
+        "height": 621.40625
+      },
+      "earlyLateRgbMae": 26.704
+    },
+    {
+      "version": "after",
+      "profile": "desktop",
+      "scene": "door",
+      "early": "transform: translate(-0.137318%, -0.0686588%) scale(1.03525);",
+      "mid": "transform: translate(-1.135%, -0.5675%) scale(1.135);",
+      "late": "transform: translate(-2.30571%, -1.15286%) scale(1.23475);",
+      "stage": {
+        "x": 225.734375,
+        "y": 69,
+        "width": 828.53125,
+        "height": 621.40625
+      },
+      "earlyLateRgbMae": 27.39
+    },
+    {
+      "version": "after",
+      "profile": "desktop",
+      "scene": "stairwell",
+      "early": "transform: translate(0%, -7.34653%) scale(1.21);",
+      "mid": "transform: translate(0%, 0%) scale(1.21);",
+      "late": "transform: translate(0%, 7.34653%) scale(1.21);",
+      "stage": {
+        "x": 225.734375,
+        "y": 69,
+        "width": 828.53125,
+        "height": 621.40625
+      },
+      "earlyLateRgbMae": 32.5251
+    },
+    {
+      "version": "after",
+      "profile": "desktop",
+      "scene": "platform",
+      "early": "transform: translate(0%, 0%) scale(1);",
+      "mid": "transform: translate(0%, 0%) scale(1);",
+      "late": "transform: translate(0%, 0%) scale(1);",
+      "stage": {
+        "x": 225.734375,
+        "y": 69,
+        "width": 828.53125,
+        "height": 621.40625
+      },
+      "earlyLateRgbMae": 0.0
+    },
+    {
+      "version": "after",
+      "profile": "mobile",
+      "scene": "station",
+      "early": "transform: translate(4.56664%, 0%) scale(1.17);",
+      "mid": "transform: translate(0%, 0%) scale(1.17);",
+      "late": "transform: translate(-4.56664%, 0%) scale(1.17);",
+      "stage": {
+        "x": 12,
+        "y": 196.34375,
+        "width": 366,
+        "height": 292.5
+      },
+      "earlyLateRgbMae": 39.6679
+    },
+    {
+      "version": "after",
+      "profile": "mobile",
+      "scene": "corridor",
+      "early": "transform: translate(-0.136343%, 0%) scale(1.02791);",
+      "mid": "transform: translate(-1.145%, 0%) scale(1.145);",
+      "late": "transform: translate(-2.35678%, 0%) scale(1.26209);",
+      "stage": {
+        "x": 12,
+        "y": 196.34375,
+        "width": 366,
+        "height": 292.5
+      },
+      "earlyLateRgbMae": 29.3412
+    },
+    {
+      "version": "after",
+      "profile": "mobile",
+      "scene": "ballroom",
+      "early": "transform: translate(5.77227%, 0%) scale(1.21);",
+      "mid": "transform: translate(0%, 0%) scale(1.21);",
+      "late": "transform: translate(-5.77227%, 0%) scale(1.21);",
+      "stage": {
+        "x": 12,
+        "y": 196.34375,
+        "width": 366,
+        "height": 292.5
+      },
+      "earlyLateRgbMae": 36.1827
+    },
+    {
+      "version": "after",
+      "profile": "mobile",
+      "scene": "room",
+      "early": "transform: translate(-4.64382%, -3.48287%) scale(1.24342);",
+      "mid": "transform: translate(-2.27%, -1.7025%) scale(1.135);",
+      "late": "transform: translate(-0.272334%, -0.204251%) scale(1.02658);",
+      "stage": {
+        "x": 12,
+        "y": 196.34375,
+        "width": 366,
+        "height": 292.5
+      },
+      "earlyLateRgbMae": 33.2039
+    },
+    {
+      "version": "after",
+      "profile": "mobile",
+      "scene": "window",
+      "early": "transform: translate(0%, 0%) scale(1);",
+      "mid": "transform: translate(0%, 0%) scale(1);",
+      "late": "transform: translate(0%, 0%) scale(1);",
+      "stage": {
+        "x": 12,
+        "y": 196.34375,
+        "width": 366,
+        "height": 292.5
+      },
+      "earlyLateRgbMae": 0.0089
+    },
+    {
+      "version": "after",
+      "profile": "mobile",
+      "scene": "portrait",
+      "early": "transform: translate(0%, 0%) scale(1);",
+      "mid": "transform: translate(0%, 0%) scale(1);",
+      "late": "transform: translate(0%, 0%) scale(1);",
+      "stage": {
+        "x": 12,
+        "y": 196.34375,
+        "width": 366,
+        "height": 292.5
+      },
+      "earlyLateRgbMae": 0.0042
+    },
+    {
+      "version": "after",
+      "profile": "mobile",
+      "scene": "photo",
+      "early": "transform: translate(0.145276%, -3.86687%) scale(1.09525);",
+      "mid": "transform: translate(1.195%, -8.365%) scale(1.195);",
+      "late": "transform: translate(2.41776%, -13.5553%) scale(1.29475);",
+      "stage": {
+        "x": 12,
+        "y": 196.34375,
+        "width": 366,
+        "height": 292.5
+      },
+      "earlyLateRgbMae": 31.44
+    },
+    {
+      "version": "after",
+      "profile": "mobile",
+      "scene": "mirror",
+      "early": "transform: translate(-5.67686%, 0%) scale(1.19);",
+      "mid": "transform: translate(0%, 0%) scale(1.19);",
+      "late": "transform: translate(5.67686%, 0%) scale(1.19);",
+      "stage": {
+        "x": 12,
+        "y": 196.34375,
+        "width": 366,
+        "height": 292.5
+      },
+      "earlyLateRgbMae": 44.5707
+    },
+    {
+      "version": "after",
+      "profile": "mobile",
+      "scene": "chair",
+      "early": "transform: translate(5.03068%, 0%) scale(1.16);",
+      "mid": "transform: translate(0%, 0%) scale(1.16);",
+      "late": "transform: translate(-5.03068%, 0%) scale(1.16);",
+      "stage": {
+        "x": 12,
+        "y": 196.34375,
+        "width": 366,
+        "height": 292.5
+      },
+      "earlyLateRgbMae": 25.6013
+    },
+    {
+      "version": "after",
+      "profile": "mobile",
+      "scene": "door",
+      "early": "transform: translate(-0.137318%, -0.0686588%) scale(1.03525);",
+      "mid": "transform: translate(-1.135%, -0.5675%) scale(1.135);",
+      "late": "transform: translate(-2.30571%, -1.15286%) scale(1.23475);",
+      "stage": {
+        "x": 12,
+        "y": 196.34375,
+        "width": 366,
+        "height": 292.5
+      },
+      "earlyLateRgbMae": 27.9994
+    },
+    {
+      "version": "after",
+      "profile": "mobile",
+      "scene": "stairwell",
+      "early": "transform: translate(0%, -7.34653%) scale(1.21);",
+      "mid": "transform: translate(0%, 0%) scale(1.21);",
+      "late": "transform: translate(0%, 7.34653%) scale(1.21);",
+      "stage": {
+        "x": 12,
+        "y": 196.34375,
+        "width": 366,
+        "height": 292.5
+      },
+      "earlyLateRgbMae": 32.8752
+    },
+    {
+      "version": "after",
+      "profile": "mobile",
+      "scene": "platform",
+      "early": "transform: translate(0%, 0%) scale(1);",
+      "mid": "transform: translate(0%, 0%) scale(1);",
+      "late": "transform: translate(0%, 0%) scale(1);",
+      "stage": {
+        "x": 12,
+        "y": 196.34375,
+        "width": 366,
+        "height": 292.5
+      },
+      "earlyLateRgbMae": 0.021
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 import {describe,expect,it} from "vitest";
 import {parseProject,type Project} from "../src/domain/project";
-import {demoProject} from "../src/domain/demo";
+import {demoProject,originalDemoProject} from "../src/domain/demo";
 import {clampTime,createTimeline,frameAt,sceneScale} from "../src/engine/timeline";
 
 const testProject=():Project=>parseProject({
@@ -31,5 +31,5 @@ describe("pure timeline",()=>{
   it("exact final frame is frozen black",()=>{expect(frameAt(t,10).primary.scene.id).toBe("c");expect(frameAt(t,10).layers[0].progress).toBe(1);});
   it("arbitrary seeking is independent of past frames",()=>{const expected=frameAt(t,3.75);for(let n=0;n<100;n++)frameAt(t,(n*13.7)%10);expect(frameAt(t,3.75)).toEqual(expected);});
   it("all sampled layers have valid local time and alpha",()=>{for(let i=0;i<1000;i++){const f=frameAt(t,i/100);expect(f.layers.length).toBeLessThanOrEqual(2);for(const l of f.layers){expect(l.opacity).toBeGreaterThanOrEqual(0);expect(l.opacity).toBeLessThanOrEqual(1);expect(l.localTime).toBeLessThanOrEqual(l.clip.scene.duration);}}});
-  it("motion is deterministic and reduced motion disables it",()=>{const t=createTimeline(demoProject);const c=t.clips[2];const middle=frameAt(t,c.start+3.5).layers[0];expect(sceneScale(middle)).toBeCloseTo(1.035);expect(sceneScale(middle,true)).toBe(1);});
+  it("original v1 motion is deterministic and reduced motion disables it",()=>{const t=createTimeline(originalDemoProject);const c=t.clips[2];const middle=frameAt(t,c.start+3.5).layers[0];expect(sceneScale(middle)).toBeCloseTo(1.035);expect(sceneScale(middle,true)).toBe(1);});
 });

@@ -2,7 +2,7 @@ import {describe,expect,it} from "vitest";
 import {imageCameraSchema,imagePoseSchema,parseCamera,worldCameraSchema,type ImagePose,type WorldPose} from "../src/domain/camera";
 import {constrainImagePose,createImagePreset,ease,horizontalFovRadians,imagePresets,imageProgramFromPoses,imageTransform,legacyImageCamera,normalizeQuaternion,sampleCamera,sampleImageCamera,sampleWorldCamera,slerp,staticImagePose} from "../src/engine/camera";
 import {parseProject} from "../src/domain/project";
-import {demoProject} from "../src/domain/demo";
+import {demoProject,originalDemoProject} from "../src/domain/demo";
 import {createTimeline,frameAt,sceneCameraPose} from "../src/engine/timeline";
 
 const pose=(scale:number,centerX=.5,centerY=.5):ImagePose=>({scale,centerX,centerY});
@@ -31,8 +31,8 @@ describe("pure image interpolation",()=>{
   it("exact intermediate keyframe and repeat seeks do not depend on history",()=>{const p=camera();p.keyframes.splice(1,0,{time:3,pose:pose(1.15),easing:"ease-out"});const validated=imageCameraSchema.parse(p);const expected=sampleCamera(validated,5.75);for(let n=0;n<100;n++)sampleCamera(validated,n/10);expect(sampleCamera(validated,5.75)).toEqual(expected);expect(sampleCamera(validated,3)).toEqual(pose(1.15));});
   it("all 8 presets remain within crop bounds throughout path",()=>{for(const preset of imagePresets){const p=createImagePreset(preset.id,7);for(let i=0;i<=100;i++)expect(()=>imagePoseSchema.parse(sampleImageCamera(p,i/100*7))).not.toThrow();}});
   it("static does not move; CSS adapter maps crop center correctly",()=>{expect(sampleImageCamera(createImagePreset("static",7),3)).toEqual(staticImagePose);expect(imageTransform(pose(1.25,.55,.44))).toBe("translate(-6.25%, 7.5%) scale(1.25)");});
-  it("legacy zoom exactly preserves the published smoothstep; reduced motion uses static pose",()=>{const t=createTimeline(demoProject);const clip=t.clips[2];const frame=frameAt(t,clip.start+1.75).layers[0];expect(sceneCameraPose(frame)).toEqual(sampleImageCamera(legacyImageCamera(1,1.07,7),1.75));expect(sceneCameraPose(frame,true)).toEqual(staticImagePose);});
-  it("ordinary scenes remain static",()=>{const t=createTimeline(demoProject);expect(sceneCameraPose(frameAt(t,3).layers[0])).toEqual(staticImagePose);});
+  it("legacy zoom exactly preserves the published smoothstep; reduced motion uses static pose",()=>{const t=createTimeline(originalDemoProject);const clip=t.clips[2];const frame=frameAt(t,clip.start+1.75).layers[0];expect(sceneCameraPose(frame)).toEqual(sampleImageCamera(legacyImageCamera(1,1.07,7),1.75));expect(sceneCameraPose(frame,true)).toEqual(staticImagePose);});
+  it("original v1 ordinary scenes remain static",()=>{const t=createTimeline(originalDemoProject);expect(sceneCameraPose(frameAt(t,3).layers[0])).toEqual(staticImagePose);});
 });
 describe("world pose mathematics (no renderer)",()=>{
   it("interpolates position, focal, focus and normalized orientation",()=>{const p=sampleWorldCamera(world(),5);expect(p.position).toEqual([4,1.6,5]);expect(p.focalLengthMm).toBe(65);expect(p.focusDistanceM).toBe(3);expect(Math.hypot(...p.orientation)).toBeCloseTo(1);expect(p.orientation[1]).toBeCloseTo(Math.SQRT1_2);expect(p.orientation[3]).toBeCloseTo(Math.SQRT1_2);});
