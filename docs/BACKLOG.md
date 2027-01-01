@@ -29,3 +29,5 @@ P0 shifted from generic spatial movement to photographic montage on the existing
 - P0: truthful live-vs-source inventory, 14-shot photographic montage, A/B/C comparison preserving native clock, timed multiple keyframes and hold curve lab, CI/Pages verification.
 - P1: owner physical acceptance, visual multi-keyframe authoring inside Studio, optional optical compositor (individual disable), licence-reviewed offline depth and imported real Gaussian workflows.
 - P2: actual independent successive photographs of consistent subjects, SuperSplat camera-path interop and rendered film export; no external media/provider, cost or privacy claims without separate evidence and authorisation.
+
+GENESIS 6 optical darkroom: presentation-only selectable tone/grain/edge falloff and deterministic dissolve curve on the A/B/C comparison. Next: consistent independently composed photo sequences and non-destructive portable multi-keyframe Studio editing; do not present reframed single stills as independently photographed viewpoints. Physical owner/device and performance acceptance remain open.

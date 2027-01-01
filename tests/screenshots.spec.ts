@@ -225,6 +225,17 @@ for(const [width,height] of [[1440,900],[390,844]] as const){
    await expect(page.getByTestId("stage")).toHaveAttribute("data-scene","m-ballroom-detail");
    await page.getByTestId("visual-layer").last().locator("img").evaluate(i=>(i as HTMLImageElement).decode());
    await page.screenshot({path:join(root,`montage-b-${width}x${height}-${browserName}.png`),fullPage:true});
+   for(const tone of ["original","noir","matte"]){
+     await page.getByRole("combobox",{name:"Photographic tone"}).selectOption(tone);
+     await page.screenshot({path:join(root,`darkroom-${tone}-${width}x${height}-${browserName}.png`),fullPage:true});
+   }
+   await page.locator("details summary").click();await page.getByLabel("Fine static grain").check();await page.getByLabel("Gentle edge falloff").check();await page.getByLabel("Soft dissolve curve").check();
+   await page.screenshot({path:join(root,`darkroom-panel-${width}x${height}-${browserName}.png`),fullPage:true});
+   await page.getByRole("button",{name:"Close",exact:true}).click();
+   await page.screenshot({path:join(root,`darkroom-print-${width}x${height}-${browserName}.png`),fullPage:true});
+   await page.getByRole("combobox",{name:"Photographic tone"}).selectOption("silver");
+   await page.locator("details summary").click();await page.getByRole("button",{name:"Original · all effects off"}).click();await page.getByRole("button",{name:"Close",exact:true}).click();
+
    await page.getByRole("button",{name:"A · Current"}).click();await page.getByTestId("visual-layer").last().locator("img").evaluate(i=>(i as HTMLImageElement).decode());
    await page.screenshot({path:join(root,`montage-a-${width}x${height}-${browserName}.png`),fullPage:true});
    await page.getByRole("button",{name:"C · Spatial cinema"}).click();await seek("Seek film timeline",56.5);

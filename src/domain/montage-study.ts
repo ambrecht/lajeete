@@ -69,7 +69,7 @@ const montageProject=parseProject({...base,id:"pm-montage-still",title:filmTitle
 const spatialProject=parseProject({...base,id:"pm-montage-spatial",title:filmTitle,assets,scenes:[...montageScenes.slice(0,-1),spatialChair]});
 const currentGrammar=Object.fromEntries(currentProject.scenes.map(s=>[s.id,s.type==="photograph"&&s.camera?"rostrum-reveal":"static-hold"])) as Record<string,Grammar>;
 export const montageStudies:readonly MontageStudy[]=[
-  {id:"current",label:"A · Current",shortLabel:"Current",description:"The previous digital camera edit, first 60 seconds. Seven regular image-plane movements; unchanged reference.",project:currentProject,grammar:currentGrammar},
+  {id:"current",label:"A · Current",shortLabel:"Current",description:"The previous digital camera edit, first 60 seconds. Seven regular image-plane movements; reference edit. Select Original to bypass the darkroom.",project:currentProject,grammar:currentGrammar},
   {id:"montage",label:"B · Photographic montage",shortLabel:"Montage",description:"Still pictures, cuts to photographic details, two individually timed rostrum moves and variable dissolves. Same photographs and narration.",project:montageProject,grammar:montageGrammar},
   {id:"spatial",label:"C · Spatial cinema",shortLabel:"Spatial",description:"The same montage with one rare real authored two-plane chair dolly, not neural reconstruction; static fallback.",project:spatialProject,grammar:{...montageGrammar,"m-chair-spatial":"spatial-micro-dolly"}},
 ];

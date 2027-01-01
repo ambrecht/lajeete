@@ -12,10 +12,13 @@ import {cinemaMotionVersion,cinemaPreparedChair,cinemaMotionDirection} from "../
 import {CINEMA_MOTION_STORAGE_KEY,initialCinemaMotionPreference,cinemaMotionEnabled,parseCinemaMotionPreference,type CinemaMotionPreference} from "../engine/cinema-motion-preference";
 import type {DisposalDiagnostics} from "../renderers/contracts";
 import styles from "./cinema.module.css";
+import {directorLook,type OpticalLook} from "../engine/optical";
+import {OpticalControls} from "./OpticalControls";
 
 const now=()=>performance.now()/1000;
 const timecode=(sec:number)=>`${String(Math.floor(sec/60)).padStart(2,"0")}:${String(Math.floor(sec%60)).padStart(2,"0")}`;
 export default function Cinema({project:initialProject,studies}:{project:Project;studies?:readonly MontageStudy[]}){
+  const [look,setLook]=useState<OpticalLook>(directorLook);
   const [studyId,setStudyId]=useState<MontageStudyId|undefined>(studies?.find(item=>item.project.id===initialProject.id)?.id);
   const study=studies?.find(item=>item.id===studyId);
   const project=study?.project??initialProject;
@@ -238,17 +241,17 @@ export default function Cinema({project:initialProject,studies}:{project:Project
   },[full,seek,switchPlay,transport]);
 
   return <main ref={root} className={styles.cinema} data-playing={isPlaying} data-spatial-enabled={hybrid||photographicFilm||study?actualSpatial:undefined} data-motion-version={motionControlled?study?"photographic-montage-v1":cinemaMotionVersion:undefined} data-motion-preference={motionControlled?motionPreference:undefined} data-motion-effective={motionControlled?String(motionActive):undefined} data-system-reduced={motionControlled?String(reduced):undefined} data-montage-study={study?.id} data-montage-grammar={study?.grammar[frame.primary.scene.id]} onPointerMove={reveal} data-controls={!study&&isPlaying&&!active?"hidden":"visible"}>
-    <header className={styles.header}><Link href="/">PM / 01 <span>↖</span></Link><div className={styles.headerTitle}><span className={styles.headerMode}>{study?"GENESIS 5.0 / DIRECTOR'S STUDY":hybrid?"SPATIAL STUDY":"CINEMA"}</span><strong>{project.title}</strong></div>{hybrid&&!study?<Link href="/camera-lab/multiplane">CAMERA LAB <span>→</span></Link>:<div className={styles.headerRight}>{study?<Link href="/cinema">ORIGINAL FILM <span>→</span></Link>:<><Link href="/reader">PHOTO-ROMAN <span>→</span></Link>{photographicFilm&&<Link href="/cinema/montage">MONTAGE STUDY <span>→</span></Link>}</>}{motionControlled&&<div className={styles.motionPanel}>
+    <header className={styles.header}><Link href="/">PM / 01 <span>↖</span></Link><div className={styles.headerTitle}><span className={styles.headerMode}>{study?"GENESIS 6.0 / DIRECTOR'S STUDY":hybrid?"SPATIAL STUDY":"CINEMA"}</span><strong>{project.title}</strong></div>{hybrid&&!study?<Link href="/camera-lab/multiplane">CAMERA LAB <span>→</span></Link>:<div className={styles.headerRight}>{study?<Link href="/cinema">ORIGINAL FILM <span>→</span></Link>:<><Link href="/reader">PHOTO-ROMAN <span>→</span></Link>{photographicFilm&&<Link href="/cinema/montage">MONTAGE STUDY <span>→</span></Link>}</>}{motionControlled&&<div className={styles.motionPanel}>
         <label><span>KAMERA / MOTION</span><select aria-label="Camera motion" title="Kamerabewegung / Camera motion" value={motionPreference} onChange={e=>changeMotionPreference(e.target.value)}><option value="auto">AUTO</option><option value="on">AN / ON</option><option value="off">AUS / OFF</option></select></label>
         <span className={styles.motionState} data-testid="cinema-motion-status" role="status">{motionStatus}</span>
       </div>}</div>}
       {study&&studies&&<div className={styles.comparison}>
         <div className={styles.studyTabs} role="group" aria-label="Compare film edits">{studies.map(item=><button key={item.id} type="button" aria-pressed={study.id===item.id} onClick={()=>changeStudy(item.id)}>{item.label}</button>)}</div>
-        <p className={styles.studyDescription}>{study.description} <span>Switch at the same moment · same sound.</span></p>
+        <div className={styles.studyTools}><p className={styles.studyDescription}>{study.description} <span>Switch at the same moment · same sound.</span></p><OpticalControls look={look} onChange={setLook}/></div>
       </div>}
     </header>
     <section className={styles.screen} aria-label="Photographic film">
-      <PhotoStage project={project} frame={frame} reducedMotion={reduceForPresentation} spatialEnabled={actualSpatial} onSpatialDisposed={hybrid||photographicFilm||study?reportSpatialDisposal:undefined} preparedChair={photographicFilm?cinemaPreparedChair:undefined} preserveFraming={Boolean(study)}/>
+      <PhotoStage project={project} frame={frame} reducedMotion={reduceForPresentation} spatialEnabled={actualSpatial} onSpatialDisposed={hybrid||photographicFilm||study?reportSpatialDisposal:undefined} preparedChair={photographicFilm?cinemaPreparedChair:undefined} preserveFraming={Boolean(study)} opticalLook={study?look:undefined}/>
       {!isPlaying&&time===0&&<button className={styles.initialPlay} onClick={()=>void start()} aria-label="Start film" disabled={busy}><span aria-hidden="true">▶</span><span>{busy?"LOADING SOUND":"START FILM"}</span></button>}
       {captions&&captionFrame.primary.scene.caption&&<div className={styles.caption} data-testid="caption">{captionFrame.primary.scene.caption}</div>}
       {time>=timeline.duration&&<div className={styles.endTitle}>{study||hybrid?project.title.toUpperCase():"THE HOUSE OF MEMORY"} <button onClick={()=>void start()}>Watch again ↻</button></div>}
@@ -280,7 +283,7 @@ export default function Cinema({project:initialProject,studies}:{project:Project
         </div>
       </div>
       {notice&&<p className={styles.notice} role="status">{notice}</p>}
-      <div className={styles.credit}>{study?"GENESIS 5.0 · SAME NARRATION / 60S · AUTHORED PHOTOGRAPHIC EDITS · NO MUSIC":hybrid?"GENESIS 3.1 · SILENT MIXED STUDY · AUTHORED TWO-PLANE PROJECTION / STATIC FALLBACK":selectedTrack==="noir-track"?"ORIGINAL GENERATED PHOTOGRAPHS · NOIR / SYNTHETIC STOCK VOICE · NO MUSIC":"ORIGINAL GENERATED PHOTOGRAPHS · GUIDE / SYNTHETIC VOICE + NON-MUSICAL AMBIENCE"}</div>
+      <div className={styles.credit}>{study?"GENESIS 6.0 · SAME NARRATION / 60S · AUTHORED PHOTOGRAPHIC EDITS · NO MUSIC":hybrid?"GENESIS 3.1 · SILENT MIXED STUDY · AUTHORED TWO-PLANE PROJECTION / STATIC FALLBACK":selectedTrack==="noir-track"?"ORIGINAL GENERATED PHOTOGRAPHS · NOIR / SYNTHETIC STOCK VOICE · NO MUSIC":"ORIGINAL GENERATED PHOTOGRAPHS · GUIDE / SYNTHETIC VOICE + NON-MUSICAL AMBIENCE"}</div>
     </footer>
   </main>;
 }

@@ -1,7 +1,7 @@
 # PHOTOGRAPHIA MORTALIS STUDIO
 ### The Photographic Montage & Cinema Engine
 
-Independent creative software for photographic cinema, spatial image experiments and interactive literature. GENESIS 5.0 adds three comparable 60-second cuts of the same original imagery and narration, photographic holds, authored multi-keyframe reveals, variable cut rhythm, and a synchronized director curve laboratory. See [MONTAGE_GRAMMAR](docs/MONTAGE_GRAMMAR.md). GENESIS 4.3 adds a time-scaled editing timeline and sectioned inspector, local scene-sound editing, photo and authored spatial Studio, native Video Camera E, Spark Gaussian, bounded depth and mixed Cinema studies. Not generalized spatial reconstruction. The original demonstration **The House of Memory** now features nine visibly moving photographic shots, three deliberate stills, and an optional actual prepared chair spatial shot. It follows a person through deserted urban rooms in Berlin. Its photographs are synthetic, its default NOIR narration is original synthetic stock-voice speech with no music or ambience. The original GUIDE with non-musical environmental noise remains selectable. No media or music from the reference film *La Jetée* is included.
+Independent creative software for photographic cinema, spatial image experiments and interactive literature. GENESIS 6.0 adds a non-destructive optical darkroom with four print tones, optional static grain, edge falloff and a softened dissolve curve, shared across the same three edits. See [OPTICAL_DARKROOM](docs/OPTICAL_DARKROOM.md). GENESIS 5.0 adds three comparable 60-second cuts of the same original imagery and narration, photographic holds, authored multi-keyframe reveals, variable cut rhythm, and a synchronized director curve laboratory. See [MONTAGE_GRAMMAR](docs/MONTAGE_GRAMMAR.md). GENESIS 4.3 adds a time-scaled editing timeline and sectioned inspector, local scene-sound editing, photo and authored spatial Studio, native Video Camera E, Spark Gaussian, bounded depth and mixed Cinema studies. Not generalized spatial reconstruction. The original demonstration **The House of Memory** now features nine visibly moving photographic shots, three deliberate stills, and an optional actual prepared chair spatial shot. It follows a person through deserted urban rooms in Berlin. Its photographs are synthetic, its default NOIR narration is original synthetic stock-voice speech with no music or ambience. The original GUIDE with non-musical environmental noise remains selectable. No media or music from the reference film *La Jetée* is included.
 
 ## Run locally
 
@@ -14,7 +14,7 @@ pnpm dev
 ```
 
 - `/`: project entry
-- `/cinema/montage`: 60-second A/B/C comparison; switch editions without restarting the shared native narration clock, deliberate stillness, timed rostrum motion and one authored spatial chair event.
+- `/cinema/montage`: 60-second A/B/C comparison; switch editions without restarting the shared native narration clock, deliberate stillness, timed rostrum motion and one authored spatial chair event; compare Silver, Noir, Matte and unfiltered Original at the same instant.
 - `/camera-lab/motion-curves`: synchronized reference and editable director curves with keyframe graph, duration, magnification, scrub and exact camera JSON export.
 - `/cinema`: original 82-second film, play/pause, seek, scene navigation, captions, sound mute, speed, repeat, fullscreen
 - `/reader`: limited manual photo-roman preview, independent viewing time

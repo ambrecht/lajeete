@@ -19,3 +19,6 @@ G4.3 timeline/inspector is UI-only; keep preview the sole clock, existing scene/
 ## GENESIS 5.0 resumed by owner (2027-01-01)
 
 Read [MONTAGE_GRAMMAR](docs/MONTAGE_GRAMMAR.md). Preserve original 82s Cinema, exact user media and local Studio project schema. Director comparisons share one transport, native narration and 60s excerpt. Static reframings of existing photographs are not new photographic viewpoints; C uses actual bounded prepared planes only, not inferred depth. Separate render engines remain available. No paid providers or external reference-film assets.
+
+## GENESIS 6 — Optical darkroom
+Read docs/OPTICAL_DARKROOM.md. Optics are presentation-only on the comparison route; preserve original bypass, independent static grain/vignette and the one timeline clock; do not mutate actual images or local Studio archives.

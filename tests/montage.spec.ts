@@ -9,10 +9,29 @@ async function seek(page:Page,seconds:number,name="Seek film timeline"){
 }
 const image=(page:Page)=>page.getByTestId("visual-layer").last().locator("img");
 async function pose(page:Page){await image(page).evaluate(el=>(el as HTMLImageElement).decode());return image(page).evaluate(el=>getComputedStyle(el).transform);}
+// Compare actual screenshot raster, tolerating only 1 RGB8 rounding level
+// on <.2% pixels after the browser creates/releases compositor layers.
+async function pixelDelta(page:Page,a:Buffer,b:Buffer){
+  return page.evaluate(async({a,b})=>{
+    const pixels=async(data:string)=>{
+      const bytes=Uint8Array.from(atob(data),c=>c.charCodeAt(0));
+      const img=await createImageBitmap(new Blob([bytes],{type:"image/png"}));
+      const canvas=document.createElement("canvas");canvas.width=img.width;canvas.height=img.height;
+      const ctx=canvas.getContext("2d")!;ctx.drawImage(img,0,0);img.close();
+      return {data:ctx.getImageData(0,0,canvas.width,canvas.height).data,width:canvas.width,height:canvas.height};
+    };
+    const x=await pixels(a),y=await pixels(b);
+    if(x.width!==y.width||x.height!==y.height)return {max:255,fraction:1};
+    let max=0,changed=0;
+    for(let i=0;i<x.data.length;i+=4){const d=Math.max(Math.abs(x.data[i]-y.data[i]),Math.abs(x.data[i+1]-y.data[i+1]),Math.abs(x.data[i+2]-y.data[i+2]));max=Math.max(max,d);if(d)changed++;}
+    return {max,fraction:changed/(x.width*x.height)};
+  },{a:a.toString("base64"),b:b.toString("base64")});
+}
+
 
 test("homepage prioritises the new comparison while preserving the original and Studio",async({page},info)=>{
   await page.goto(route(info,"/"));
-  await expect(page.getByText("GENESIS 5.0 / PHOTOGRAPHIC MONTAGE")).toBeVisible();
+  await expect(page.getByText("GENESIS 6.0 / PHOTOGRAPHIC DARKROOM")).toBeVisible();
   await page.getByRole("link",{name:"Compare film editions"}).click();
   await expect(page).toHaveURL(route(info));await expect(page.locator("main")).toHaveAttribute("data-montage-study","montage");
   await expect(page.getByRole("button",{name:"B · Photographic montage"})).toHaveAttribute("aria-pressed","true");
@@ -34,6 +53,9 @@ test("comparison preserves one actual playing audio element/time, captions and p
   await expect(page.getByTestId("caption")).toHaveText(caption!);
   await expect(page.locator("main")).toHaveAttribute("data-playing","true");
   await expect.poll(()=>audio.evaluate(a=>(a as HTMLAudioElement).currentTime)).toBeGreaterThan(before);
+  expect(await handle!.evaluate(a=>a.isConnected&&!(a as HTMLAudioElement).paused)).toBe(true);
+  await page.getByRole("combobox",{name:"Photographic tone"}).selectOption("noir");
+  await expect(page.getByTestId("stage")).toHaveAttribute("data-tone","noir");
   expect(await handle!.evaluate(a=>a.isConnected&&!(a as HTMLAudioElement).paused)).toBe(true);
   await page.getByRole("button",{name:"C · Spatial cinema"}).click();
   expect(await handle!.evaluate(a=>a.isConnected&&!(a as HTMLAudioElement).paused)).toBe(true);
@@ -114,4 +136,64 @@ test("director curve lab previews two timings, edits duration and magnification,
   await page.setViewportSize({width:390,height:844});expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
   await page.emulateMedia({reducedMotion:"reduce"});await expect(chosen.locator("strong")).toHaveText("1.000×");
   await page.getByRole("checkbox",{name:/Show camera motion/}).check();await expect(chosen.locator("strong")).toHaveText("1.250×");
+});
+
+test("optical darkroom changes actual photograph pixels independently and bypass restores the original raster",async({page},info)=>{
+  await page.goto(route(info)+"?motion=on");
+  await page.getByRole("button",{name:"Toggle captions"}).click();await seek(page,14);
+  const stage=page.getByTestId("stage"),tone=page.getByRole("combobox",{name:"Photographic tone"});
+  await expect(stage).toHaveAttribute("data-tone","silver");
+  const transform=await pose(page),silver=await stage.screenshot();
+  await tone.selectOption("original");await expect(image(page)).toHaveCSS("filter","none");
+  const original=await stage.screenshot();
+  expect((await pixelDelta(page,original,silver)).fraction).toBeGreaterThan(.1);
+  for(const name of ["noir","matte"]){
+    await tone.selectOption(name);
+    await expect(stage).toHaveAttribute("data-tone",name);
+    expect((await pixelDelta(page,original,await stage.screenshot())).fraction).toBeGreaterThan(.1);
+    expect(await pose(page)).toBe(transform);
+  }
+  await tone.selectOption("original");
+  const panel=page.locator("details").filter({hasText:"OPTICS"});
+  await panel.locator("summary").click();
+  await page.getByLabel("Fine static grain").check();
+  await page.getByRole("button",{name:"Close",exact:true}).click();
+  await expect(stage).toHaveAttribute("data-grain","true");
+  const grain=await stage.screenshot();expect((await pixelDelta(page,original,grain)).fraction).toBeGreaterThan(.1);
+  await seek(page,16);const steady=await pixelDelta(page,grain,await stage.screenshot());expect(steady.max).toBeLessThanOrEqual(1);expect(steady.fraction).toBeLessThan(.002);
+  await seek(page,14);
+  await panel.locator("summary").click();
+  await page.getByLabel("Fine static grain").uncheck();await page.getByLabel("Gentle edge falloff").check();
+  await page.keyboard.press("Escape");await expect(panel).not.toHaveAttribute("open",/.*/);
+  await expect(stage).toHaveAttribute("data-vignette","true");expect((await pixelDelta(page,original,await stage.screenshot())).fraction).toBeGreaterThan(.1);
+  await panel.locator("summary").click();
+  await page.getByRole("button",{name:"Original · all effects off"}).click();
+  await page.getByRole("button",{name:"Close",exact:true}).click();
+  await expect(image(page)).toHaveCSS("filter","none");
+  const restored=await pixelDelta(page,original,await stage.screenshot());expect(restored.max).toBeLessThanOrEqual(1);expect(restored.fraction).toBeLessThan(.002);
+  await page.getByRole("button",{name:"C · Spatial cinema"}).click();
+  await expect(stage).toHaveAttribute("data-tone","original");
+  await page.goto(route(info,"/cinema"));
+  await expect(page.getByRole("combobox",{name:"Photographic tone"})).toHaveCount(0);
+  await expect(page.getByTestId("stage")).not.toHaveAttribute("data-tone",/./);
+});
+
+test("dissolve curve changes actual overlap only, independent from motion and caption time",async({page},info)=>{
+  await page.goto(route(info));await seek(page,13.25);
+  const stage=page.getByTestId("stage"),incoming=page.getByTestId("visual-layer").last();
+  await expect(incoming).toHaveCSS("opacity","0.25");
+  const original=await page.getByTestId("caption").textContent();
+  await page.locator("details summary").click();
+  await page.getByLabel("Soft dissolve curve").check();
+  await page.getByRole("button",{name:"Close",exact:true}).click();
+  await expect(incoming).toHaveCSS("opacity","0.15625");
+  await expect(page.getByTestId("caption")).toHaveText(original!);
+  await expect(page.getByRole("slider",{name:"Seek film timeline"})).toHaveValue("13.25");
+  await seek(page,14);await expect(stage).toHaveAttribute("data-layer-count","1");await expect(incoming).toHaveCSS("opacity","1");
+  await seek(page,13.25);await expect(incoming).toHaveCSS("opacity","0.15625");
+  await page.getByRole("combobox",{name:"Camera motion"}).selectOption("off");await expect(incoming).toHaveCSS("opacity","0.15625");
+  await page.setViewportSize({width:320,height:720});
+  await page.locator("details summary").click();await expect(page.getByLabel("Soft dissolve curve")).toBeInViewport();
+  await expect(page.getByRole("button",{name:"Close",exact:true})).toBeInViewport();
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
 });

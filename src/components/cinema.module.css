@@ -67,3 +67,34 @@
 .controls .editTrack button:focus-visible{outline:2px solid #fff;outline-offset:1px;z-index:1}
 @media(max-width:710px){.studyTabs button{padding:7px 4px;font-size:10px;min-height:44px}.studyDescription{font-size:10px}.editInfo{font-size:8px;gap:4px}.editInfo strong{font-size:13px}.comparison{padding-top:7px;gap:6px}.editTrack{height:18px}}
 @media(max-height:500px) and (orientation:landscape){.comparison{margin-top:0;padding-top:3px;gap:3px}.studyTabs button{min-height:27px;padding:4px 6px}.studyDescription{font-size:9px}.studyDescription span,.editInfo{display:none}.editTrack{height:10px}.editStrip{margin-bottom:2px}}
+
+/* GENESIS 6: optical treatment remains within the picture. The default silver
+   print is subtle; Original + all switches off is a genuine unfiltered bypass.
+   Filters target actual raster output, not captions, diagnostic badges or UI. */
+.stage[data-tone="silver"] .layer :is(img,canvas){filter:grayscale(1) contrast(1.09) brightness(.98)}
+.stage[data-tone="noir"] .layer :is(img,canvas){filter:grayscale(1) contrast(1.26) brightness(.91)}
+.stage[data-tone="matte"] .layer :is(img,canvas){filter:grayscale(1) contrast(.86) brightness(1.03)}
+.stage[data-grain="true"]::after,.stage[data-vignette="true"]::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:2}
+.stage[data-grain="true"]::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' seed='27' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");background-size:160px 160px;mix-blend-mode:soft-light;opacity:.27}
+.stage[data-vignette="true"]::before{background:radial-gradient(ellipse at center,transparent 45%,rgba(0,0,0,.14) 78%,rgba(0,0,0,.32) 100%)}
+.studyTools{display:flex;align-items:center;justify-content:center;gap:12px;min-width:0}
+.studyTools .studyDescription{margin:0;flex:1}
+.lookBar{display:flex;align-items:center;justify-content:center;gap:6px;flex-shrink:0;letter-spacing:0;font:10px/1.3 var(--mono);color:#dad7d1}
+.lookSelect{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.lookSelect select,.opticalDetails summary{color:#e8e5df;background:#151515;border:1px solid #555;padding:6px 7px;min-height:32px;font:10px var(--mono)}
+.opticalDetails{position:relative;text-align:left;z-index:5}
+.opticalDetails summary{cursor:pointer;white-space:nowrap;display:flex;align-items:center;gap:7px;list-style:none}
+.opticalDetails summary::-webkit-details-marker{display:none}
+.opticalDetails summary span{color:#aaa}
+.opticalDetails[open] summary{border-color:#e8e5df}
+.opticalPanel{position:absolute;right:0;top:calc(100% + 6px);width:min(300px,85vw);display:grid;gap:8px;padding:14px;background:#111;border:1px solid #888;box-shadow:0 10px 24px #000b;text-align:left;color:#ddd;letter-spacing:0}
+.opticalPanel strong{font:400 18px var(--serif);color:#eee}
+.opticalPanel p{color:#aaa;font:12px/1.4 Arial,sans-serif;margin:0 0 2px}
+.opticalPanel label{display:flex;align-items:center;gap:8px;min-height:30px;font:11px/1.4 var(--mono);cursor:pointer}
+.opticalPanel input{accent-color:#e8e5df}
+.opticalPanel button{border:1px solid #555;min-height:32px;background:#1a1a1a;font:11px var(--mono)}
+.opticalPanel button:disabled{opacity:.5}
+.lookBar :focus-visible{outline:2px solid #eee;outline-offset:2px}
+@media(max-width:950px){.studyTools{flex-direction:column;gap:5px}.studyTools .studyDescription{text-align:center}.opticalPanel{right:0}}
+@media(max-width:710px){.lookSelect select,.opticalDetails summary{min-height:35px}.opticalPanel{right:0}}
+@media(max-height:500px) and (orientation:landscape){.studyTools{flex-direction:row;gap:6px}.lookSelect select,.opticalDetails summary{min-height:26px;padding:3px 4px}.opticalPanel{max-height:calc(100svh - 110px);overflow:auto}}
