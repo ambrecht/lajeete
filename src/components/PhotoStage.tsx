@@ -9,16 +9,16 @@ import {resolveLayer} from "../engine/scene-dispatch";
 import {SpatialSceneLayer,type SpatialDisposeEvent} from "./SpatialSceneLayer";
 import styles from "./cinema.module.css";
 
-function PhotoLayer({layer,asset,reducedMotion}:{layer:Layer;asset:Asset;reducedMotion:boolean}){
+function PhotoLayer({layer,asset,reducedMotion,preserveFraming}:{layer:Layer;asset:Asset;reducedMotion:boolean;preserveFraming:boolean}){
   const [failed,setFailed]=useState(false);
   const image=useRef<HTMLImageElement>(null);
   // SSR may initiate a failed image request before React hydration attaches onError.
   useEffect(()=>{const img=image.current;if(img?.complete&&img.naturalWidth===0)setFailed(true);},[asset.src]);
   return failed?<div className={styles.empty} role="status"><span>MEDIA UNAVAILABLE</span><p>{asset.alt??asset.label}</p></div>:
     <img ref={image} className={styles.photograph} src={demoAssetUrl(asset.src)} alt={asset.alt??asset.label}
-      onError={()=>setFailed(true)} style={{transform:imageTransform(sceneCameraPose(layer,reducedMotion))}} draggable={false}/>;
+      onError={()=>setFailed(true)} style={{transform:imageTransform(sceneCameraPose(layer,reducedMotion,preserveFraming))}} draggable={false}/>;
 }
-export function PhotoStage({project,frame,reducedMotion=false,spatialEnabled=false,onSpatialDisposed,preparedChair}:{project:Project;frame:Presentation;reducedMotion?:boolean;spatialEnabled?:boolean;onSpatialDisposed?:SpatialDisposeEvent;preparedChair?:typeof cinemaPreparedChair}){
+export function PhotoStage({project,frame,reducedMotion=false,spatialEnabled=false,onSpatialDisposed,preparedChair,preserveFraming=false}:{project:Project;frame:Presentation;reducedMotion?:boolean;spatialEnabled?:boolean;onSpatialDisposed?:SpatialDisposeEvent;preparedChair?:typeof cinemaPreparedChair;preserveFraming?:boolean}){
   return <div className={styles.stage} data-testid="stage" data-scene={frame.primary.scene.id} data-layer-count={frame.layers.length}
       style={{aspectRatio:project.aspectRatio.replace(":"," / ")}}>
     {frame.layers.map((entry,i)=>{
@@ -27,7 +27,7 @@ export function PhotoStage({project,frame,reducedMotion=false,spatialEnabled=fal
       return <div key={scene.id} className={styles.layer} data-testid="visual-layer" data-scene={scene.id} style={{opacity:entry.opacity}} aria-hidden={i!==frame.layers.length-1}>
         {descriptor.kind==="photograph"?(preparedChair?.sceneId===scene.id&&spatialEnabled&&!reducedMotion?
           <SpatialSceneLayer sceneId={scene.id} fallback={descriptor.asset} foreground={preparedChair.foreground} background={preparedChair.background} camera={preparedChair.camera} localTime={entry.localTime} enabled={true} reducedMotion={false} onDisposed={onSpatialDisposed} fallbackTransform={imageTransform(sceneCameraPose(entry,false))} cinemaQuiet/>:
-          <PhotoLayer layer={entry} asset={descriptor.asset} reducedMotion={reducedMotion}/>):
+          <PhotoLayer layer={entry} asset={descriptor.asset} reducedMotion={reducedMotion} preserveFraming={preserveFraming}/>):
           descriptor.kind==="multiplane"?<SpatialSceneLayer sceneId={scene.id} fallback={descriptor.fallback} foreground={descriptor.foreground} background={descriptor.background} camera={descriptor.camera} localTime={descriptor.localTime} enabled={spatialEnabled} reducedMotion={reducedMotion} onDisposed={onSpatialDisposed}/>:
           descriptor.kind==="title"?<div className={styles.titleFrame}>{descriptor.text}</div>:
           descriptor.kind==="missing"?<div className={styles.empty} role="status">{descriptor.reason}</div>:<div className={styles.black}/>}

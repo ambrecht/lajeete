@@ -4,27 +4,27 @@ import styles from "./page.module.css";
 
 export default function Home(){
   return <main className={styles.main}>
-    <header className={styles.header}><div className={styles.mark}>PM<span> / </span>01</div><div>SPATIAL PHOTOGRAPHIC CINEMA ENGINE</div></header>
+    <header className={styles.header}><div className={styles.mark}>PM<span> / </span>01</div><div>PHOTOGRAPHIC MONTAGE & CINEMA STUDIO</div></header>
     <div className={styles.hero}>
       <div className={styles.copy}>
-        <p className={styles.eyebrow}>GENESIS 3.1 / MIXED TIMELINE STUDY</p>
+        <p className={styles.eyebrow}>GENESIS 5.0 / PHOTOGRAPHIC MONTAGE</p>
         <h1>Photographia<br/>Mortalis</h1>
-        <p className={styles.subtitle}>The photograph becomes a room of memory.</p>
-        <p className={styles.description}>A cinematic instrument for still images, silence, sound and the passage of time. This first study presents an original photographic short.</p>
-        <div className={styles.actions}><Link className={styles.primary} href="/cinema">Enter cinema <span aria-hidden="true">→</span></Link><Link href="/reader">Photo-roman ↗</Link><Link href="/cinema/spatial-study">Mixed spatial study ↗</Link></div>
-        <p className={styles.note}>Original synthetic imagery · NOIR synthetic narration / original GUIDE alternate · 82 seconds</p>
+        <p className={styles.subtitle}>Time lives between photographs.</p>
+        <p className={styles.description}>A cinematic instrument for photography, silence and memory. Compare three 60-second edits of the same original material: the digital camera, photographic montage and a rare spatial movement.</p>
+        <div className={styles.actions}><Link className={styles.primary} href="/cinema/montage">Compare film editions <span aria-hidden="true">→</span></Link><Link href="/cinema">Enter cinema</Link><Link href="/studio">Open Studio ↗</Link><Link href="/camera-lab/motion-curves">Director curves ↗</Link></div>
+        <p className={styles.note}>Original photographic studies · NOIR narration · one shared 60-second soundtrack excerpt</p>
       </div>
-      <Link className={styles.poster} href="/cinema" aria-label="Watch The House of Memory">
+      <Link className={styles.poster} href="/cinema/montage" aria-label="Watch the three-edit Montage Study">
         <img src={demoAssetUrl("/demo/images/03-ballroom.jpg")} alt="Original generated still, abandoned ballroom"/>
-        <div className={styles.posterCaption}><span>FILM 001</span><strong>The House of Memory</strong><span>4:3 / B&amp;W</span></div>
+        <div className={styles.posterCaption}><span>STUDY 005</span><strong>The House of Memory</strong><span>60s / A B C</span></div>
       </Link>
     </div>
     <section className={styles.sections} aria-label="Project modules">
-      <Link href="/cinema"><span>01</span><strong>CINEMA</strong><small>Available / timeline playback</small></Link>
-      <Link href="/reader"><span>02</span><strong>PHOTO-ROMAN</strong><small>Available / manual reading</small></Link>
-      <Link href="/studio"><span>03</span><strong>STUDIO</strong><small>Available / local authoring</small></Link>
-      <Link href="/camera-lab"><span>04</span><strong>CAMERA LAB</strong><small>Available / 2D + multiplane</small></Link>
-      <div><span>05</span><strong>ARCHIVE</strong><small>Planned / GENESIS 4</small></div>
+      <Link href="/cinema/montage"><span>01</span><strong>MONTAGE</strong><small>Three edits / one clock</small></Link>
+      <Link href="/cinema"><span>02</span><strong>CINEMA</strong><small>Original 82-second film</small></Link>
+      <Link href="/studio"><span>03</span><strong>STUDIO</strong><small>Local photo &amp; sound authoring</small></Link>
+      <Link href="/camera-lab"><span>04</span><strong>CAMERA LAB</strong><small>2D / depth / Spark / video</small></Link>
+      <Link href="/reader"><span>05</span><strong>PHOTO-ROMAN</strong><small>Manual photographic reading</small></Link>
     </section>
     <footer className={styles.footer}><span>PHOTOGRAPHIA MORTALIS STUDIO</span><span>Original study / no material from the reference film</span></footer>
   </main>;

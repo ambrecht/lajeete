@@ -36,9 +36,10 @@ export function frameAt(timeline: Timeline,rawTime:number): Presentation {
   }
   return {time,primary:incoming,layers:[layer(incoming,time,1)]};
 }
-export function sceneCameraPose(layer:Layer,reducedMotion=false):ImagePose {
+export function sceneCameraPose(layer:Layer,reducedMotion=false,preserveFraming=false):ImagePose {
   const scene=layer.clip.scene;
-  if(scene.type!=="photograph"||reducedMotion)return staticImagePose;
+  if(scene.type!=="photograph")return staticImagePose;
+  if(reducedMotion)return preserveFraming&&scene.camera?sampleImageCamera(scene.camera,0):staticImagePose;
   if(scene.camera)return sampleImageCamera(scene.camera,layer.localTime);
   if(!scene.motion)return staticImagePose;
   // Exact v1 compatibility: original smoothstep zoom, no schema migration of old input.

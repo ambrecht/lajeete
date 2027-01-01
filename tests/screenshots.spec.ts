@@ -214,3 +214,25 @@ test("design review actual compatible local video import",async({page,browserNam
   await page.locator('input[type="file"]').setInputFiles("public/demo/video/ballroom-prepared-camera.mp4");await expect(page.getByRole("status").filter({hasText:"Local video validated by browser"})).toBeVisible({timeout:15000});await page.getByRole("button",{name:"Activate native video"}).click();await expect(page.getByTestId("native-video-pane")).toHaveAttribute("data-render-state","ready",{timeout:20000});
   await page.screenshot({path:join(root,`video-local-import-1440x900-${browserName}.png`),fullPage:true});
 });
+
+for(const [width,height] of [[1440,900],[390,844]] as const){
+ test(`GENESIS 5.0 montage and curve study ${width}x${height}`,async({page,browserName})=>{
+   test.skip(process.env.PM_SCREENSHOTS!=="1","Run PM_SCREENSHOTS=1");
+   test.setTimeout(60000);await mkdir(root,{recursive:true});await page.setViewportSize({width,height});
+   await page.goto("/cinema/montage?motion=on");
+   const seek=async(name:string,value:number)=>page.getByRole("slider",{name}).evaluate((e,v)=>{Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,"value")!.set!.call(e,String(v));e.dispatchEvent(new Event("input",{bubbles:true}));e.dispatchEvent(new Event("change",{bubbles:true}));},value);
+   await seek("Seek film timeline",18.6);
+   await expect(page.getByTestId("stage")).toHaveAttribute("data-scene","m-ballroom-detail");
+   await page.getByTestId("visual-layer").last().locator("img").evaluate(i=>(i as HTMLImageElement).decode());
+   await page.screenshot({path:join(root,`montage-b-${width}x${height}-${browserName}.png`),fullPage:true});
+   await page.getByRole("button",{name:"A · Current"}).click();await page.getByTestId("visual-layer").last().locator("img").evaluate(i=>(i as HTMLImageElement).decode());
+   await page.screenshot({path:join(root,`montage-a-${width}x${height}-${browserName}.png`),fullPage:true});
+   await page.getByRole("button",{name:"C · Spatial cinema"}).click();await seek("Seek film timeline",56.5);
+   const pane=page.getByTestId("spatial-scene-layer");await expect(pane).toHaveAttribute("data-render-state","ready",{timeout:20000});
+   await expect(pane).toHaveAttribute("data-rendered-time","3.500");
+   await page.screenshot({path:join(root,`montage-c-${width}x${height}-${browserName}.png`),fullPage:true});
+   await page.goto("/camera-lab/motion-curves");await seek("Director timeline",8);
+   await page.getByTestId("curve-selected").locator("img").evaluate(i=>(i as HTMLImageElement).decode());
+   await page.screenshot({path:join(root,`director-curves-${width}x${height}-${browserName}.png`),fullPage:true});
+ });
+}
