@@ -7,7 +7,8 @@ import {prepareAudioTrack} from "./prepare-audio-track";
 import {createTimeline,frameAt,clampTime} from "../engine/timeline";
 import {Transport} from "../engine/transport";
 import {PhotoStage} from "./PhotoStage";
-import {cinemaMotionVersion,cinemaPreparedChair} from "../domain/cinema-motion";
+import {cinemaMotionVersion,cinemaPreparedChair,cinemaMotionDirection} from "../domain/cinema-motion";
+import {CINEMA_MOTION_STORAGE_KEY,initialCinemaMotionPreference,cinemaMotionEnabled,parseCinemaMotionPreference,type CinemaMotionPreference} from "../engine/cinema-motion-preference";
 import type {DisposalDiagnostics} from "../renderers/contracts";
 import styles from "./cinema.module.css";
 
@@ -27,6 +28,12 @@ export default function Cinema({project}:{project:Project}){
   const frame=frameAt(timeline,time);
   const hybrid=project.scenes.some(scene=>scene.type==="multiplane");
   const photographicFilm=project.id==="pm-demo-001";
+  const [motionPreference,setMotionPreference]=useState<CinemaMotionPreference>("auto");
+  const [motionReady,setMotionReady]=useState(false);
+  const motionActive=motionReady&&cinemaMotionEnabled(motionPreference,reduced);
+  const reduceForPresentation=photographicFilm?!motionActive:reduced;
+  const motionDirection=frame.primary.scene.type==="photograph"?cinemaMotionDirection[frame.primary.scene.assetId]??"STILL SHOT":"STILL";
+  const motionStatus=!motionReady?"AUTO · LOADING":motionActive?`${motionPreference==="on"?"AN / ON":"AUTO · ON"} · ${motionDirection}`:motionPreference==="off"?"AUS / OFF · STILL": "AUTO · SYSTEM STILL";
   const [spatialEnabled,setSpatialEnabled]=useState(false);
   const reportSpatialDisposal=useCallback((sceneId:string,diagnostics:DisposalDiagnostics)=>{
     const node=root.current;if(node){
@@ -46,6 +53,22 @@ export default function Cinema({project}:{project:Project}){
     update();query.addEventListener("change",update);
     return ()=>query.removeEventListener("change",update);
   },[]);
+  useEffect(()=>{
+    if(!photographicFilm)return;
+    let saved:string|null=null;
+    try{saved=localStorage.getItem(CINEMA_MOTION_STORAGE_KEY);}catch{/* preference remains usable in memory */}
+    const query=new URLSearchParams(window.location.search).get("motion");
+    setMotionPreference(initialCinemaMotionPreference(query,saved));setMotionReady(true);
+  },[photographicFilm]);
+  const changeMotionPreference=(raw:string)=>{
+    const value=parseCinemaMotionPreference(raw);if(!value)return;
+    setMotionPreference(value);
+    try{localStorage.setItem(CINEMA_MOTION_STORAGE_KEY,value);}catch{/* explicit in-memory choice still works */}
+    // A manually selected value supersedes a one-visit URL option. Preserve
+    // unrelated query parameters and the existing Next history state.
+    try{const url=new URL(window.location.href);if(url.searchParams.has("motion")){url.searchParams.delete("motion");window.history.replaceState(window.history.state,"",url);}}catch{/* no reload needed */}
+    reveal();
+  };
   useEffect(()=>{
     const element=audio.current;
     if(element&&project.audio)element.volume=project.audio.volume;
@@ -202,10 +225,13 @@ export default function Cinema({project}:{project:Project}){
     window.addEventListener("keydown",handle);return ()=>window.removeEventListener("keydown",handle);
   },[full,seek,switchPlay,transport]);
 
-  return <main ref={root} className={styles.cinema} data-playing={isPlaying} data-spatial-enabled={hybrid||photographicFilm?spatialEnabled:undefined} data-motion-version={photographicFilm?cinemaMotionVersion:undefined} onPointerMove={reveal} data-controls={isPlaying&&!active?"hidden":"visible"}>
-    <header className={styles.header}><Link href="/">PM / 01 <span>↖</span></Link><div><span className={styles.headerMode}>{hybrid?"SPATIAL STUDY":"CINEMA"}</span><strong>{project.title}</strong></div>{hybrid?<Link href="/camera-lab/multiplane">CAMERA LAB <span>→</span></Link>:<Link href="/reader">PHOTO-ROMAN <span>→</span></Link>}</header>
+  return <main ref={root} className={styles.cinema} data-playing={isPlaying} data-spatial-enabled={hybrid||photographicFilm?spatialEnabled:undefined} data-motion-version={photographicFilm?cinemaMotionVersion:undefined} data-motion-preference={photographicFilm?motionPreference:undefined} data-motion-effective={photographicFilm?String(motionActive):undefined} data-system-reduced={photographicFilm?String(reduced):undefined} onPointerMove={reveal} data-controls={isPlaying&&!active?"hidden":"visible"}>
+    <header className={styles.header}><Link href="/">PM / 01 <span>↖</span></Link><div className={styles.headerTitle}><span className={styles.headerMode}>{hybrid?"SPATIAL STUDY":"CINEMA"}</span><strong>{project.title}</strong></div>{hybrid?<Link href="/camera-lab/multiplane">CAMERA LAB <span>→</span></Link>:<div className={styles.headerRight}><Link href="/reader">PHOTO-ROMAN <span>→</span></Link>{photographicFilm&&<div className={styles.motionPanel}>
+        <label><span>KAMERA / MOTION</span><select aria-label="Camera motion" title="Kamerabewegung / Camera motion" value={motionPreference} onChange={e=>changeMotionPreference(e.target.value)}><option value="auto">AUTO</option><option value="on">AN / ON</option><option value="off">AUS / OFF</option></select></label>
+        <span className={styles.motionState} data-testid="cinema-motion-status" role="status">{motionStatus}</span>
+      </div>}</div>}</header>
     <section className={styles.screen} aria-label="Photographic film">
-      <PhotoStage project={project} frame={frame} reducedMotion={reduced} spatialEnabled={(hybrid||photographicFilm)&&spatialEnabled} onSpatialDisposed={hybrid||photographicFilm?reportSpatialDisposal:undefined} preparedChair={photographicFilm?cinemaPreparedChair:undefined}/>
+      <PhotoStage project={project} frame={frame} reducedMotion={reduceForPresentation} spatialEnabled={(hybrid||photographicFilm)&&spatialEnabled} onSpatialDisposed={hybrid||photographicFilm?reportSpatialDisposal:undefined} preparedChair={photographicFilm?cinemaPreparedChair:undefined}/>
       {!isPlaying&&time===0&&<button className={styles.initialPlay} onClick={()=>void start()} aria-label="Start film" disabled={busy}><span aria-hidden="true">▶</span><span>{busy?"LOADING SOUND":"START FILM"}</span></button>}
       {captions&&frame.primary.scene.caption&&<div className={styles.caption} data-testid="caption">{frame.primary.scene.caption}</div>}
       {time>=timeline.duration&&<div className={styles.endTitle}>{hybrid?project.title.toUpperCase():"THE HOUSE OF MEMORY"} <button onClick={()=>void start()}>Watch again ↻</button></div>}

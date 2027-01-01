@@ -192,3 +192,15 @@ Pages configurations, including 1280px/390px pixel differences, native
 time advancement, exact repeated seek, crop coverage, reduced motion,
 prepared-chair opt-in and actual unsupported/missing-source moving fallback.
 See [CINEMA_MOTION.md](CINEMA_MOTION.md) and measured browser evidence.
+
+### Owner-visible Auto / On / Off motion control
+Following the second real-device report, the main Cinema exposes an
+always-visible camera motion preference, AUTO (system), AN / ON (explicit),
+AUS / OFF (still). Actual exact prior source under reduced motion matched
+the reported still-picture behavior with continuing native audio clock.
+The documented explicit `/lajeete/cinema/?motion=on` route is tested on
+mounted and actual anonymous Pages with a reduced-motion browser and
+prior saved OFF, plus real mid-play switching, unchanged native source
+and timeline, local preference persistence, all nine actual moves
+and three still holds. AUTO remains the accessible default. No user
+environment setting is changed, and physical-device cause is unconfirmed.

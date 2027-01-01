@@ -68,3 +68,52 @@ test("missing prepared foreground is isolated and retains actual moving original
  await expect.poll(()=>pane.locator("img").evaluate(i=>(i as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
  const first=await pane.locator("img").getAttribute("style");await seek(page,58.9);expect(await pane.locator("img").getAttribute("style")).not.toBe(first);
 });
+
+test("owner reduced-motion symptom reproduced in AUTO, explicit AN restores visible native playback without reset, AUS stops only motion",async({page},info)=>{
+ await page.emulateMedia({reducedMotion:"reduce"});await page.setViewportSize({width:1280,height:800});await page.goto(route(info));
+ const main=page.locator("main"),audio=page.locator("audio"),select=page.getByRole("combobox",{name:"Camera motion"}),state=page.getByTestId("cinema-motion-status"),stage=page.getByTestId("stage");
+ await expect(select).toHaveValue("auto");await expect(state).toHaveText("AUTO · SYSTEM STILL");await expect(main).toHaveAttribute("data-system-reduced","true");await expect(main).toHaveAttribute("data-motion-effective","false");
+ await page.getByRole("button",{name:"Toggle captions"}).click();await page.getByRole("button",{name:"Start film",exact:true}).click();
+ await expect.poll(()=>audio.evaluate(a=>(a as HTMLAudioElement).currentTime)).toBeGreaterThan(.25);await identity(page);const still=await stage.screenshot();
+ await expect.poll(()=>audio.evaluate(a=>(a as HTMLAudioElement).currentTime)).toBeGreaterThan(.8);await identity(page);expect(await pixels(page,still,await stage.screenshot())).toBeLessThan(1);
+ const handle=await audio.elementHandle(),before=await audio.evaluate(a=>(a as HTMLAudioElement).currentTime);
+ await select.selectOption("on");await expect(main).toHaveAttribute("data-motion-effective","true");await expect(state).toContainText("AN / ON");await expect(state).toContainText("LATERAL");
+ await expect(main).toHaveAttribute("data-playing","true");expect(await handle!.evaluate(a=>a.isConnected&&!((a as HTMLAudioElement).paused))).toBe(true);
+ await expect(audio).toHaveAttribute("data-track","noir-track");expect(await audio.evaluate(a=>(a as HTMLAudioElement).currentTime)).toBeGreaterThanOrEqual(before-.05);
+ const first=await stage.screenshot(),transform=await image(page).evaluate(el=>getComputedStyle(el).transform);const from=await audio.evaluate(a=>(a as HTMLAudioElement).currentTime);
+ await expect.poll(()=>audio.evaluate(a=>(a as HTMLAudioElement).currentTime)).toBeGreaterThan(from+1.1);
+ expect(await image(page).evaluate(el=>getComputedStyle(el).transform)).not.toBe(transform);expect(await pixels(page,first,await stage.screenshot())).toBeGreaterThan(3);
+ const at=await audio.evaluate(a=>(a as HTMLAudioElement).currentTime);await select.selectOption("off");await expect(main).toHaveAttribute("data-motion-effective","false");await expect(state).toHaveText("AUS / OFF · STILL");await identity(page);
+ await expect(main).toHaveAttribute("data-playing","true");await expect.poll(()=>audio.evaluate(a=>(a as HTMLAudioElement).currentTime)).toBeGreaterThan(at+.1);expect(await handle!.evaluate(a=>a.isConnected&&!((a as HTMLAudioElement).paused))).toBe(true);
+ await page.getByRole("button",{name:"Pause film"}).click();await seek(page,13.5);await expect(page.getByTestId("visual-layer").nth(1)).toHaveCSS("opacity","0.5");await expect.poll(()=>audio.evaluate(a=>(a as HTMLAudioElement).currentTime)).toBeCloseTo(13.5,1);
+ await select.selectOption("auto");await expect(state).toHaveText("AUTO · SYSTEM STILL");
+});
+test("explicit ?motion=on works under reduced OS on 390px, all nine actual photographic moves restored",async({page},info)=>{
+ test.setTimeout(80000);await page.emulateMedia({reducedMotion:"reduce"});await page.setViewportSize({width:390,height:844});
+ await page.addInitScript(()=>{if(!sessionStorage.getItem("motion-fixture-seeded")){localStorage.setItem("pm.cinema.motion-preference.v1","off");sessionStorage.setItem("motion-fixture-seeded","1");}});
+ await page.goto(route(info)+"?motion=on");const select=page.getByRole("combobox",{name:"Camera motion"}),main=page.locator("main"),stage=page.getByTestId("stage");
+ await expect(select).toHaveValue("on");await expect(main).toHaveAttribute("data-system-reduced","true");await expect(main).toHaveAttribute("data-motion-effective","true");
+ expect(await page.evaluate(()=>localStorage.getItem("pm.cinema.motion-preference.v1"))).toBe("off");
+ await page.getByRole("button",{name:"Toggle captions"}).click();
+ for(let i=0;i<starts.length;i++){
+  await seek(page,starts[i]+1.1);await image(page).evaluate(el=>(el as HTMLImageElement).decode());const a=await stage.screenshot(),t=await image(page).evaluate(el=>getComputedStyle(el).transform);
+  await seek(page,starts[i]+5.9);const b=await stage.screenshot(),v=await image(page).evaluate(el=>getComputedStyle(el).transform);
+  if(moves.has(i)){expect(t).not.toBe(v);expect(await pixels(page,a,b)).toBeGreaterThan(6);}else{await identity(page);expect(t).toBe(v);expect(await pixels(page,a,b)).toBeLessThan(1);}
+ }
+ await expect(select).toBeInViewport();expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+ // A manually selected value supersedes one-visit URL option without reload.
+ await select.selectOption("off");await expect(main).toHaveAttribute("data-motion-effective","false");await expect.poll(()=>new URL(page.url()).searchParams.has("motion")).toBe(false);
+ await page.reload();await expect(select).toHaveValue("off");await expect(main).toHaveAttribute("data-motion-effective","false");
+ await select.selectOption("on");await page.reload();await expect(select).toHaveValue("on");await expect(main).toHaveAttribute("data-motion-effective","true");
+});
+test("normal AUTO remains moving and bilingual control persists visibly while other playback controls fade",async({page},info)=>{
+ await page.goto(route(info));const main=page.locator("main"),audio=page.locator("audio"),select=page.getByRole("combobox",{name:"Camera motion"}),state=page.getByTestId("cinema-motion-status");
+ await expect(select).toHaveValue("auto");await expect(main).toHaveAttribute("data-motion-effective","true");await expect(state).toContainText("AUTO · ON");
+ await page.getByRole("button",{name:"Start film",exact:true}).click();await page.locator("body").click({position:{x:1,y:220}});
+ await expect(main).toHaveAttribute("data-controls","hidden",{timeout:10000});
+ await expect(select).toBeInViewport();await expect.poll(()=>select.evaluate(el=>Number(getComputedStyle(el.closest("header")!).opacity))).toBe(1);
+ await expect.poll(()=>audio.evaluate(a=>(a as HTMLAudioElement).currentTime)).toBeGreaterThan(2);expect(await image(page).evaluate(el=>new DOMMatrixReadOnly(getComputedStyle(el).transform).isIdentity)).toBe(false);
+ await page.emulateMedia({reducedMotion:"reduce"});await expect(state).toHaveText("AUTO · SYSTEM STILL");await identity(page);await expect(main).toHaveAttribute("data-playing","true");
+ await page.emulateMedia({reducedMotion:"no-preference"});await expect(main).toHaveAttribute("data-motion-effective","true");
+ await select.selectOption("off");await identity(page);await expect(main).toHaveAttribute("data-playing","true");
+});

@@ -69,3 +69,49 @@ movement, not a realtime FPS or device performance measurement. Capture
 script: build with `PM_STATIC_PAGES=1`, serve `node tools/serve-pages-export.mjs`,
 then `PM_CHROMIUM_PATH=/path/to/chromium node tools/capture-cinema-motion.mjs output-directory`.
 No physical device or GPU FPS claim.
+
+## Motion accessibility and explicit user control
+Second owner report: Cinema remained still during normal Windows playback
+despite the new motion plan. Anonymous public release marker was HTTP 200
+with exact `7c8939811f30f8aaf13d198cf90d2e382096b2c1`. A separate direct
+local Chromium Internet navigation failed (ERR_EMPTY_RESPONSE); this was
+not used as evidence of a public runtime failure. The exact mounted
+optimized release reproduced both profiles with real native NOIR playback:
+normal preference 0.287→2.217s, opening transform tx43.15→22.83px; system
+reduced preference 0.287→2.233s, identical identity matrix both times.
+This demonstrates one plausible explanation without asserting actual
+owner Windows preference or stale browser-cache state.
+
+The main Cinema now has a small, always-visible **KAMERA / MOTION**
+selector in its header, outside the photograph and independent from the
+transient playback controls. AUTO respects the browser accessibility
+preference; its status explicitly says SYSTEM STILL if that disables
+motion. **AN / ON** is an explicit choice to enable the authored motion
+even when the OS asks for reduced motion; **AUS / OFF** intentionally
+keeps photographs still. Actual direction/status identifies still holds
+and authored photographic path; it does not invent geometry. A separate
+explicit 3D option still applies only to the prepared chair. Motion
+preference affects the main Cinema alone, not the separate mixed film or
+local Studio projects. No forced accessibility override.
+
+The direct public route `/lajeete/cinema/?motion=on` is an explicit
+one-visit opt-in and overrides any saved preference for that visit. Valid
+`auto`, `on`, `off` values only. A manual selection updates the separate
+local preference key `pm.cinema.motion-preference.v1` and removes the
+query without page navigation or reload. If storage is unavailable, the
+choice still works in memory. Defaults and invalid query values remain
+safe. Initial UI uses static pose until client preference loads so Auto
+does not flash a moving frame on a reduced-motion device.
+
+Actual fresh mounted Chromium with reduced browser preference: AUTO
+keeps the native clock playing while image pixels remain still, changing
+AN during playback restores motion without replacing the native audio
+element/NOIR source, resetting scene, or breaking timeline; AUS restores
+exact DOMMatrix identity while the same audio keeps playing. Explicit
+query in 390px mobile browser with saved OFF restores all nine actual
+pixel-distinct shots and keeps three deliberately still images. Manual
+selection persists across reload; normal AUTO responds to OS changes;
+the control remains visible while other playback controls fade. All
+prior default-motion, pixel, reduced-motion, native audio, exact author
+storage and camera tests remain required. Browser emulation is not a
+physical Windows/iOS/Android acceptance claim.

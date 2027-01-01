@@ -29,3 +29,19 @@ describe("Photographic camera plan v2",()=>{
   expect(p.duration).toBe(7);expect(sampleWorldCamera(p,0).position).toEqual([-.12,0,5]);expect(sampleWorldCamera(p,3.5).position).toEqual([0,0,5]);expect(sampleWorldCamera(p,7).position).toEqual([.12,0,5]);
  });
 });
+
+import {cinemaMotionEnabled,initialCinemaMotionPreference,parseCinemaMotionPreference} from "../src/engine/cinema-motion-preference";
+describe("explicit motion choice",()=>{
+ it("defaults to Auto, honors system reduction, and On/Off require explicit choices",()=>{
+  expect(initialCinemaMotionPreference(null,null)).toBe("auto");
+  expect(cinemaMotionEnabled("auto",false)).toBe(true);expect(cinemaMotionEnabled("auto",true)).toBe(false);
+  for(const system of [true,false]){expect(cinemaMotionEnabled("on",system)).toBe(true);expect(cinemaMotionEnabled("off",system)).toBe(false);}
+ });
+ it("valid explicit URL choice overrides saved preference; invalid values do not",()=>{
+  expect(initialCinemaMotionPreference("on","off")).toBe("on");
+  expect(initialCinemaMotionPreference("auto","on")).toBe("auto");
+  expect(initialCinemaMotionPreference("bogus","off")).toBe("off");
+  expect(initialCinemaMotionPreference(null,"bogus")).toBe("auto");
+  expect(parseCinemaMotionPreference("ON")).toBeNull();
+ });
+});

@@ -26,6 +26,11 @@ export const cinemaMotion:Readonly<Record<string,ImageCamera>>=Object.freeze({
  stairwell:motion(pose(1.21,.5,.57),pose(1.21,.5,.43)), // vertical crop travel
  // Final platform is deliberately static.
 });
+/** Short direction diagnostics only; never text analysis or animation by label. */
+export const cinemaMotionDirection:Readonly<Record<string,string>>=Object.freeze({
+ station:"LATERAL →",corridor:"PUSH IN",ballroom:"LATERAL →",room:"PULL OUT",
+ photo:"PUSH / ↓",mirror:"LATERAL ←",chair:"LATERAL →",door:"PUSH IN",stairwell:"ASCEND ↑",
+});
 const chair=chairRecipeV1;
 const camera=worldCameraSchema.parse({schemaVersion:1,space:"world-3d",duration:7,keyframes:[
  {time:0,pose:{...neutralWorldPose,position:[-.12,0,chair.calibration.cameraZ]},easing:"smooth"},
