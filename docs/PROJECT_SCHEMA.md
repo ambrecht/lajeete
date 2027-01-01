@@ -32,3 +32,5 @@ See CAMERA_ENGINE for complete coordinate and capability rules. Camera Lab expor
 ## GENESIS 3.1 additive mixed-scene contract
 
 `multiplane` scene type with `spatial: {schemaVersion:1, recipe:"chair-planes-v1", backgroundAssetId, foregroundAssetId, fallbackAssetId}` and a validated world-3d camera program. The exact bundled background/foreground paths require asset type spatial-layer; exact original chair fallback is photograph. Recipe requires 4:3, matching camera duration, world pose bounded to authored x ±0.12m, y=0 z=5, identity orientation, 54mm lens/36mm sensor and neutral focus. No generalized or untrusted asset/recipe imports. Existing v1 photo scenes remain valid; earlier readers that do not know the additive scene type cannot render the new study. See HYBRID_TIMELINE.
+
+Studio local project metadata is intentionally a separate versioned schema. V1 photograph editing, V2 optional authored two-plane recipe, V3 optional scene sound recipe and bounded original audio pool. Strict migration from V1/V2 in memory, no automatic write; atomic exact ArrayBuffer envelope v2 and stored ZIP container v1 unchanged. See [STUDIO_SCENE_AUDIO](STUDIO_SCENE_AUDIO.md).

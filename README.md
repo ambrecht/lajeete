@@ -1,7 +1,7 @@
 # PHOTOGRAPHIA MORTALIS STUDIO
 ### The Spatial Photographic Cinema Engine
 
-Independent creative software for photographic cinema, spatial image reconstruction and interactive literature. GENESIS 3.5 adds an **actual native Video Camera E** alongside verified Spark Gaussian, bounded depth, raster and mixed Cinema studies. Not a full Studio or generalized spatial reconstruction. The original demonstration **The House of Memory** now features nine visibly moving photographic shots, three deliberate stills, and an optional actual prepared chair spatial shot. It follows a person through deserted urban rooms in Berlin. Its photographs are synthetic, its default NOIR narration is original synthetic stock-voice speech with no music or ambience. The original GUIDE with non-musical environmental noise remains selectable. No media or music from the reference film *La Jetée* is included.
+Independent creative software for photographic cinema, spatial image reconstruction and interactive literature. GENESIS 4.3 adds a time-scaled editing timeline and sectioned inspector, local scene-sound editing, photo and authored spatial Studio, native Video Camera E, Spark Gaussian, bounded depth and mixed Cinema studies. Not generalized spatial reconstruction. The original demonstration **The House of Memory** now features nine visibly moving photographic shots, three deliberate stills, and an optional actual prepared chair spatial shot. It follows a person through deserted urban rooms in Berlin. Its photographs are synthetic, its default NOIR narration is original synthetic stock-voice speech with no music or ambience. The original GUIDE with non-musical environmental noise remains selectable. No media or music from the reference film *La Jetée* is included.
 
 ## Run locally
 
@@ -22,7 +22,7 @@ pnpm dev
 - `/camera-lab/gaussian`: actual Spark Gaussian renderer; same original ballroom vs matched static/2D crop, authored five-plane PLY, compatible local PLY import, bounded camera and explicit fallback. See [GAUSSIAN_SPLATS](docs/GAUSSIAN_SPLATS.md).
 - `/camera-lab/video`: actual native prepared ballroom MP4/WebM E, local compatible video import with metadata validation, single media clock, seek and fallback; not a generative-video model. See [VIDEO_CAMERA](docs/VIDEO_CAMERA.md).
 - `/cinema/spatial-study`: separate 25-second silent mixed film, explicit spatial opt-in, photo/spatial cuts and dissolves, exact scene-local rendering/fallback.
-- Studio, Archive: roadmap, not presented as implemented.
+- `/studio`: local photographic authoring, camera keyframes, authored spatial scenes, scene sound, explicit local save and portable project ZIP. Multiple-project Archive and rendered movie export remain roadmap.
 
 ## Verify
 
@@ -46,8 +46,16 @@ See [SPATIAL_PERFORMANCE](docs/SPATIAL_PERFORMANCE.md) for reproducible, workloa
 
 ### Studio — local author round-trip
 
-Open `/studio`: import JPEG/PNG/WebP originals and one project-wide MP3/WAV/Ogg track, edit scene order/duration/two-keyframe 2D camera and cuts/dissolves, preview, explicitly save in versioned IndexedDB, export/import complete portable ZIP with original bytes. No network upload, no login. Local browser storage is not a backup or per-path privacy boundary; export ZIP regularly. Spatial authoring and rendered movie export remain pending. See [Studio contract](docs/STUDIO_LOCAL.md).
+Open `/studio`: import JPEG/PNG/WebP originals and one project-wide MP3/WAV/Ogg track, edit scene order/duration/two-keyframe 2D camera and cuts/dissolves, preview, explicitly save in versioned IndexedDB, export/import complete portable ZIP with original bytes. No network upload, no login. Local browser storage is not a backup or per-path privacy boundary; export ZIP regularly. Rendered movie export remains pending. See [Studio contract](docs/STUDIO_LOCAL.md).
 
 ### Studio authored spatial editing
 
 In Studio choose **Authored two planes** for your selected local photo, adjust foreground rectangle/depth and two bounded lateral world-camera keys, explicitly activate the actual WebGL2 preview. The same timeline and portable project ZIP now preserve the versioned recipe without altering original media; old v1 projects migrate to v2 in memory. Black gaps honestly show missing content. No AI or recovered geometry, no upload. See [authored spatial contract](docs/STUDIO_SPATIAL.md).
+
+### Studio scene sound
+
+Import original local audio, assign one clip per scene, edit source-in/start offset/duration/gain and retain an optional global track. Sound follows the existing dissolve-aware timeline with a single native Web Audio clock; old global-only projects retain native media playback. V3 project metadata migrates v1/v2 without mutating original bytes; same atomic local storage and portable ZIP. [Scene sound contract](docs/STUDIO_SCENE_AUDIO.md).
+
+### Studio time-scaled timeline
+
+Use the photo and sound lanes, click/drag the shared time ruler or keyboard seek, and focus individual Scene/Camera/Sound inspector sections. Undo/redo applies to in-memory metadata edits; Save and portable V3 ZIP remain explicit and preserve original files. [Timeline contract](docs/STUDIO_TIMELINE.md).

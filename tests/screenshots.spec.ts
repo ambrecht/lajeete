@@ -6,9 +6,12 @@ import {join} from "node:path";
 const root=join(process.cwd(),"artifacts/design-review/screenshots");
 const sizes=[[1920,1080],[1440,900],[1280,720],[768,1024],[390,844]] as const;
 test.describe.configure({mode:"serial"});
+async function visibleCanvasRatio(page:import("@playwright/test").Page,id:string){const png=await page.getByTestId(id).locator("canvas").screenshot();return page.evaluate(async data=>{const img=new Image();img.src=data;await img.decode();const c=document.createElement("canvas");c.width=img.width;c.height=img.height;const g=c.getContext("2d")!;g.drawImage(img,0,0);const bytes=g.getImageData(0,0,c.width,c.height).data;let lit=0;for(let i=0;i<bytes.length;i+=4)if(bytes[i]>10)lit++;return lit/(bytes.length/4);},"data:image/png;base64,"+png.toString("base64"));}
+
 for(const [width,height] of sizes){
   test(`design review ${width}x${height}`,async({page,browserName})=>{
     test.skip(process.env.PM_SCREENSHOTS!=="1","Run PM_SCREENSHOTS=1 for actual screenshot evidence");
+    test.setTimeout(60000);
     await mkdir(root,{recursive:true});
     await page.setViewportSize({width,height});
     await page.emulateMedia({reducedMotion:"reduce"});
@@ -99,6 +102,10 @@ for(const [width,height] of sizes){
     await page.getByRole("combobox",{name:"Gaussian preview quality"}).selectOption("economy");
     await expect.poll(async()=>Number(await page.getByTestId("gaussian-renderer").getAttribute("data-buffer-width"))).toBeLessThan(gaussianWidth);
     await expect(page.getByTestId("gaussian-renderer")).toHaveAttribute("data-splat-count","27648");
+    await expect(page.getByTestId("gaussian-renderer")).toHaveAttribute("data-rendered-time","5.250");
+    // Buffer resize can temporarily clear the actual compositor even when
+    // diagnostics still show the last pose. Never archive a black ready frame.
+    await expect.poll(()=>visibleCanvasRatio(page,"gaussian-renderer"),{timeout:15000}).toBeGreaterThan(.5);
     await page.screenshot({path:join(root,`gaussian-economy-${width}x${height}-${browserName}.png`),fullPage:true});
     await page.goto("/camera-lab/video");
     await expect.poll(()=>page.getByTestId("video-static").locator("img").evaluate(el=>(el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
@@ -146,6 +153,16 @@ for(const [width,height] of sizes){
     await page.getByRole("button",{name:"Activate spatial preview"}).click();await expect(page.getByTestId("studio-raster")).toHaveAttribute("data-spatial-state","ready",{timeout:20000});await expect(page.getByTestId("studio-raster")).toHaveAttribute("data-spatial-draw-calls","2");
     await page.screenshot({path:join(root,`studio-spatial-active-${width}x${height}-${browserName}.png`),fullPage:true});
     if(width===1440){await page.getByLabel("End world camera X").scrollIntoViewIfNeeded();await page.getByRole("complementary",{name:"Scene inspector"}).screenshot({path:join(root,`studio-spatial-inspector-${width}x${height}-${browserName}.png`)});}
+    await page.getByLabel("Import scene audio").setInputFiles({name:"Ballroom spoken excerpt.wav",mimeType:"audio/wav",buffer:readFileSync("tests/fixtures/scene-spoken-ballroom.wav")});await expect(page.getByRole("status").filter({hasText:"Audio imported locally"})).toBeVisible();
+    await page.getByTestId("studio-scene").first().click();await page.getByLabel("Scene sound",{exact:true}).selectOption({label:"Original synthetic guide.mp3"});await page.getByLabel("Scene sound source in").fill(".75");
+    await page.getByTestId("studio-scene").nth(1).click();await page.getByLabel("Scene sound",{exact:true}).selectOption({label:"Ballroom spoken excerpt.wav"});await page.getByLabel("Scene sound duration").fill("3");await page.getByLabel("Scene sound source in").fill(".4");
+    await expect(page.getByTestId("scene-sound-lane")).toHaveCount(2);await page.getByRole("button",{name:"Save project"}).click();await expect(page.getByRole("status").filter({hasText:"Saved locally: original media"})).toBeVisible({timeout:30000});
+    await page.screenshot({path:join(root,`studio-scene-sound-${width}x${height}-${browserName}.png`),fullPage:true});
+    if(width===1440){await page.getByLabel("Scene sound source in").scrollIntoViewIfNeeded();await page.getByRole("complementary",{name:"Scene inspector"}).screenshot({path:join(root,`studio-scene-sound-inspector-${width}x${height}-${browserName}.png`)});}
+    await page.getByRole("button",{name:"Sound",exact:true}).click();await expect(page.getByLabel("Scene rendering")).not.toBeVisible();await page.getByRole("slider",{name:"Studio time ruler"}).focus();await page.keyboard.press("Home");for(let j=0;j<15;j++)await page.keyboard.press("ArrowRight");await expect(page.getByTestId("studio-playhead")).toHaveAttribute("data-time","3.750");await page.evaluate(()=>window.scrollTo(0,0));await page.screenshot({path:join(root,`studio-timeline-focused-sound-${width}x${height}-${browserName}.png`),fullPage:true});
+    if(width===1440){await page.getByRole("region",{name:"Scene timeline"}).screenshot({path:join(root,`studio-timeline-lanes-${width}x${height}-${browserName}.png`)});}
+
+
 
 
 

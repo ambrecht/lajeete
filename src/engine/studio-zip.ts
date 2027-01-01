@@ -1,11 +1,11 @@
 import {z} from "zod";
-import {studioLimits,studioMediaPath,studioProjectSchema,studioProjectSchemaV1,parseStudioProject,type StudioSnapshot} from "../domain/studio";
+import {studioLimits,studioMediaPath,studioProjectSchema,studioProjectSchemaV1,studioProjectSchemaV2,parseStudioProject,type StudioSnapshot} from "../domain/studio";
 import {verifyStudioSnapshot} from "./studio-media";
 /** Strict standard ZIP STORED profile. No compression, ZIP64, extra fields,
  * encrypted entries, data descriptors, noncanonical names or external paths.
  * Parser reads bounded local bytes; CRC and SHA both validated before import. */
 const encoder=new TextEncoder(),decoder=new TextDecoder("utf-8",{fatal:true});
-const manifestName="project.json",MAX_ENTRIES=studioLimits.photos+2;
+const manifestName="project.json",MAX_ENTRIES=studioLimits.photos+studioLimits.audios+1;
 export const maximumStudioZipBytes=studioLimits.totalBytes+studioLimits.manifestBytes+1024*1024;
 const crcTable=Uint32Array.from({length:256},(_,i)=>{let v=i;for(let j=0;j<8;j++)v=v&1?0xedb88320^(v>>>1):v>>>1;return v>>>0;});
 export function crc32(a:Uint8Array){let c=0xffffffff;for(const b of a)c=crcTable[(c^b)&255]^(c>>>8);return (c^0xffffffff)>>>0;}
@@ -50,7 +50,7 @@ export async function decodeStoredZip(zip:Blob):Promise<Map<string,Uint8Array<Ar
  if(c!==end||expectedLocal!==centralOffset)throw Error("Unexpected ZIP trailing data.");
  return entries;
 }
-const archiveSchema=z.object({format:z.literal("photographia-mortalis-studio-archive-v1"),project:z.union([studioProjectSchema,studioProjectSchemaV1])}).strict();
+const archiveSchema=z.object({format:z.literal("photographia-mortalis-studio-archive-v1"),project:z.union([studioProjectSchema,studioProjectSchemaV2,studioProjectSchemaV1])}).strict();
 export async function exportStudioZip(snapshot:StudioSnapshot):Promise<Blob>{
  const s=await verifyStudioSnapshot(snapshot),entries:ZipEntry[]=[{name:manifestName,bytes:encoder.encode(JSON.stringify({format:"photographia-mortalis-studio-archive-v1",project:s.project},null,2)+"\n")}];
  for(const a of s.project.assets){const e=s.media.find(e=>e.assetId===a.id)!;entries.push({name:studioMediaPath(a),bytes:new Uint8Array(await e.blob.arrayBuffer())});}

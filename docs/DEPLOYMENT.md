@@ -204,3 +204,37 @@ prior saved OFF, plus real mid-play switching, unchanged native source
 and timeline, local preference persistence, all nine actual moves
 and three still holds. AUTO remains the accessible default. No user
 environment setting is changed, and physical-device cause is unconfirmed.
+
+### GENESIS 4.2 scene sound in Studio
+The exact verified `5cad9bcb` scene-audio lineage is merged after the live
+Cinema motion correction, preserving all nine photographed moves, three
+stills, optional prepared chair, NOIR default + GUIDE alternate and earlier
+Studio spatial archive contracts. Local author audio uses native Web Audio
+with genuine decoded BufferSource/GainNode scheduling; V3 recipes and
+migration, mixed scene overlaps/offset/gain, pause/seek cancellation, exact
+v3 source archive ZIP save/reload/fresh import offline, real native
+nonzero decoded PCM and failure/quota preservation are required by the
+same three scenario tests in root, mounted and actual anonymous Pages.
+Network audit starts before local photo/audio selection and permits only
+bodyless same-origin mounted GET/HEAD resources. No author media uploaded.
+GitHub ordinary CI requires Firefox native clock progression before tests
+using an isolated real PulseAudio virtual output; Pages jobs also start and
+clean up a private real audio device. No mock clock, fake hardware or
+physical audio timing guarantee. Existing Cinema continues using its
+native HTMLAudio transport and unchanged original assets.
+
+
+### GENESIS 4.3 editing timeline
+The exact verified `48f2565f` source includes the corrected G4.2 lineage and
+is released coherently on top of the verified Cinema explicit motion
+preference, retaining all prior original photos/audio and nine-shot plan.
+Mounted and anonymous Pages include the actual time-scaled editor test:
+image/audio lanes and true overlap, click/drag/keyboard scrub, synchronized
+native sound clock/silent tail, scene/camera/sound inspector focus,
+undo/redo and divergent-edit validation, exact original source SHA,
+V3 ZIP roundtrip independent fresh mobile context, long-timeline internal
+scroll and short-timeline fit. Network audit starts before local imports
+and permits only same-origin bodyless mounted GET/HEAD resources.
+No uploads, no storage schema rewrite outside explicit legitimate Save.
+Both existing anonymous motion-on URL and all prior camera/Studio/NOIR
+regression checks remain required.

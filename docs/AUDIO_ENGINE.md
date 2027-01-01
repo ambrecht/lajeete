@@ -30,3 +30,5 @@ photo/scene geometry, original transitions and 82s duration remain unchanged.
 A selected-source load failure preserves the film in explicit silent
 fallback, and selecting the other track can restore native playback.
 The opt-in silent hybrid film remains silent. No upload or external service.
+
+GENESIS 4.2 adds independent bounded Studio scene clips and optional global track, one native Web Audio clock with actual scheduled BufferSource/GainNode, seek intersection and cancellation, immutable local sources, strict V3 recipes and migration. Existing Cinema and legacy global-only Studio use native HTMLAudio unchanged. See [STUDIO_SCENE_AUDIO](STUDIO_SCENE_AUDIO.md) for admission, memory budget, test and timing limitations.
