@@ -22,7 +22,7 @@ export default function Home(){
     <section className={styles.sections} aria-label="Project modules">
       <Link href="/cinema/montage"><span>01</span><strong>MONTAGE</strong><small>Three edits / one clock</small></Link>
       <Link href="/cinema"><span>02</span><strong>CINEMA</strong><small>Original 82-second film</small></Link>
-      <Link href="/studio"><span>03</span><strong>STUDIO</strong><small>Local photo &amp; sound authoring</small></Link>
+      <Link href="/studio"><span>03</span><strong>STUDIO</strong><small>Available / local authoring · photo + sound</small></Link>
       <Link href="/camera-lab"><span>04</span><strong>CAMERA LAB</strong><small>2D / depth / Spark / video</small></Link>
       <Link href="/reader"><span>05</span><strong>PHOTO-ROMAN</strong><small>Manual photographic reading</small></Link>
     </section>
