@@ -59,3 +59,7 @@ Import original local audio, assign one clip per scene, edit source-in/start off
 ### Studio time-scaled timeline
 
 Use the photo and sound lanes, click/drag the shared time ruler or keyboard seek, and focus individual Scene/Camera/Sound inspector sections. Undo/redo applies to in-memory metadata edits; Save and portable V3 ZIP remain explicit and preserve original files. [Timeline contract](docs/STUDIO_TIMELINE.md).
+
+## Paused work handover
+
+Owner paused development; read [WORK_HANDOVER](docs/WORK_HANDOVER.md) before resuming, and wait for new explicit authorization.
