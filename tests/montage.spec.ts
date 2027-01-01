@@ -31,7 +31,7 @@ async function pixelDelta(page:Page,a:Buffer,b:Buffer){
 
 test("homepage prioritises the new comparison while preserving the original and Studio",async({page},info)=>{
   await page.goto(route(info,"/"));
-  await expect(page.getByText("GENESIS 6.0 / PHOTOGRAPHIC DARKROOM")).toBeVisible();
+  await expect(page.getByText("GENESIS 7.0 / PHOTOGRAPHIC CONTINUITY")).toBeVisible();
   await page.getByRole("link",{name:"Compare film editions"}).click();
   await expect(page).toHaveURL(route(info));await expect(page.locator("main")).toHaveAttribute("data-montage-study","montage");
   await expect(page.getByRole("button",{name:"B · Photographic montage"})).toHaveAttribute("aria-pressed","true");

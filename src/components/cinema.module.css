@@ -98,3 +98,14 @@
 @media(max-width:950px){.studyTools{flex-direction:column;gap:5px}.studyTools .studyDescription{text-align:center}.opticalPanel{right:0}}
 @media(max-width:710px){.lookSelect select,.opticalDetails summary{min-height:35px}.opticalPanel{right:0}}
 @media(max-height:500px) and (orientation:landscape){.studyTools{flex-direction:row;gap:6px}.lookSelect select,.opticalDetails summary{min-height:26px;padding:3px 4px}.opticalPanel{max-height:calc(100svh - 110px);overflow:auto}}
+
+/* GENESIS 7 contact sheet reveals which exposures actually change. */
+.contactStrip{height:56px;gap:4px}
+.controls .contactStrip button{position:relative;overflow:hidden;border:1px solid #444;background:#121212;display:grid;place-items:center}
+.contactStrip img{height:100%;width:100%;min-width:0;object-fit:contain;opacity:.72;pointer-events:none}
+.contactStrip button[data-active="true"] img{opacity:1}
+.contactStrip span{position:absolute;bottom:2px;left:4px;background:#000c;color:#eee;font:9px var(--mono);padding:2px 3px}
+.controls .contactStrip button[data-active="true"]{outline:2px solid #e8e5df;outline-offset:-2px;background:#292929}
+.silentLabel{font:10px var(--mono);color:#aaa;white-space:nowrap}
+@media(max-width:710px){.contactStrip{height:41px;gap:3px}.contactStrip span{font-size:8px;left:2px}}
+@media(max-height:500px) and (orientation:landscape){.contactStrip{height:27px}.contactStrip span{display:none}}

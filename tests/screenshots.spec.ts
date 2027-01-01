@@ -247,3 +247,19 @@ for(const [width,height] of [[1440,900],[390,844]] as const){
    await page.screenshot({path:join(root,`director-curves-${width}x${height}-${browserName}.png`),fullPage:true});
  });
 }
+
+for(const [width,height] of [[1440,900],[390,844]] as const){
+ test(`GENESIS 7 photographic continuity — ${width}x${height}`,async({page,browserName})=>{
+   test.skip(process.env.PM_SCREENSHOTS!=="1","Run PM_SCREENSHOTS=1");
+   test.setTimeout(60000);await mkdir(root,{recursive:true});await page.setViewportSize({width,height});
+   await page.goto("/cinema/continuity?motion=on");
+   const seek=async(value:number)=>page.getByRole("slider",{name:"Seek film timeline"}).evaluate((e,v)=>{Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,"value")!.set!.call(e,String(v));e.dispatchEvent(new Event("input",{bubbles:true}));e.dispatchEvent(new Event("change",{bubbles:true}));},value);
+   for(const [name,time] of [["wide",1],["axis",8],["floor",13],["threshold",18],["return",24]] as const){
+     await seek(time);await page.getByTestId("visual-layer").last().locator("img").evaluate(i=>(i as HTMLImageElement).decode());
+     await page.screenshot({path:join(root,`continuity-b-${name}-${width}x${height}-${browserName}.png`),fullPage:true});
+   }
+   await seek(10.5);await page.getByRole("button",{name:"A · Single negative"}).click();
+   await page.getByTestId("visual-layer").last().locator("img").evaluate(i=>(i as HTMLImageElement).decode());
+   await page.screenshot({path:join(root,`continuity-a-reference-${width}x${height}-${browserName}.png`),fullPage:true});
+ });
+}

@@ -6,8 +6,8 @@ import {neutralWorldPose} from "../engine/spatial-demo";
 import {directorCamera,directorPose,holdMoveHold,stillFraming} from "../engine/montage";
 import {createTimeline} from "../engine/timeline";
 
-export type MontageStudyId="current"|"montage"|"spatial";
-export type Grammar="static-hold"|"rostrum-reveal"|"delayed-push"|"detail-discovery"|"photographic-approach"|"memory-dissolve"|"perspective-cut"|"rhythmic-montage"|"match-dissolve"|"spatial-micro-dolly";
+export type MontageStudyId="current"|"montage"|"spatial"|"crop-reference"|"separate-views";
+export type Grammar="static-hold"|"rostrum-reveal"|"delayed-push"|"detail-discovery"|"photographic-approach"|"memory-dissolve"|"perspective-cut"|"rhythmic-montage"|"match-dissolve"|"spatial-micro-dolly"|"independent-view";
 export type MontageStudy={id:MontageStudyId;label:string;shortLabel:string;description:string;project:Project;grammar:Readonly<Record<string,Grammar>>};
 const cut={type:"cut",duration:0} as const;
 const dissolve=(duration:number)=>({type:"dissolve",duration} as const);

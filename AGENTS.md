@@ -22,3 +22,6 @@ Read [MONTAGE_GRAMMAR](docs/MONTAGE_GRAMMAR.md). Preserve original 82s Cinema, e
 
 ## GENESIS 6 — Optical darkroom
 Read docs/OPTICAL_DARKROOM.md. Optics are presentation-only on the comparison route; preserve original bypass, independent static grain/vignette and the one timeline clock; do not mutate actual images or local Studio archives.
+
+## GENESIS 7 — Photographic continuity
+Read docs/PHOTOGRAPHIC_CONTINUITY.md and the asset provenance. A/B share exact time/edit boundaries and look; distinguish independently generated views from photographs of a real room or recovered 3D geometry. Preserve existing film, Studio and public Pages.

@@ -1,0 +1,48 @@
+{
+  "study": "GENESIS 7 · The Empty Ballroom",
+  "date": "2027-01-01",
+  "method": "Independent reference-conditioned image generations; visual continuity is artistic, not geometrically measured. No captured reference film media, no neural scene reconstruction. JPEG delivery derivatives only, unchanged source framing.",
+  "anchor": {
+    "file": "/demo/images/03-ballroom.jpg",
+    "sha256": "f0917d8de611a8e8b6156b63bfcee6286efd92829582680592d4c492003b3693",
+    "provenance": "prior approved original generated photograph"
+  },
+  "assets": [
+    {
+      "file": "/demo/continuity/02-window-axis.jpg",
+      "sha256": "01606706b2f8bb8ebd372fdc024739a422dcc8a8e7e9c4c83576e4d73caca409",
+      "sourcePngSha256": "1c4147a82bb9cbfdc67ac643685c7bc19177e309f53dafde5c066e73b48db5ce",
+      "sourceDimensions": [
+        1448,
+        1086
+      ],
+      "bytes": 425020,
+      "provenance": "ai-generated",
+      "brief": "new camera placement several metres forward and lower, along window axis"
+    },
+    {
+      "file": "/demo/continuity/03-floor-light.jpg",
+      "sha256": "33dd26afc06b064dc4924812aa0d465a3d5d587f398d91e6219c7fb7d963f28c",
+      "sourcePngSha256": "5460a4d220f2fd4864a548799f4940cbc82287f1acc33aaa8ffa7c5bda70e756",
+      "sourceDimensions": [
+        1448,
+        1086
+      ],
+      "bytes": 347928,
+      "provenance": "ai-generated",
+      "brief": "low detail angle along herringbone parquet and window light"
+    },
+    {
+      "file": "/demo/continuity/04-threshold.jpg",
+      "sha256": "8da0073e41e76a51b37776f9e5a65e5986738deb17c4576140f50d913076f160",
+      "sourcePngSha256": "ff97845d9f8cd1e3e7356cf29cd479cbea73c8a3ac834f8760408a3ee13cc98f",
+      "sourceDimensions": [
+        1448,
+        1086
+      ],
+      "bytes": 361684,
+      "provenance": "ai-generated",
+      "brief": "new oblique position near the far doorway"
+    }
+  ]
+}

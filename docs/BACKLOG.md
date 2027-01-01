@@ -31,3 +31,5 @@ P0 shifted from generic spatial movement to photographic montage on the existing
 - P2: actual independent successive photographs of consistent subjects, SuperSplat camera-path interop and rendered film export; no external media/provider, cost or privacy claims without separate evidence and authorisation.
 
 GENESIS 6 optical darkroom: presentation-only selectable tone/grain/edge falloff and deterministic dissolve curve on the A/B/C comparison. Next: consistent independently composed photo sequences and non-destructive portable multi-keyframe Studio editing; do not present reframed single stills as independently photographed viewpoints. Physical owner/device and performance acceptance remain open.
+
+GENESIS 7: an actual authored comparative contact-sheet film with four synthetic independent viewpoints; next bounded priority is local Studio multi-keyframe visual authoring and portable camera import with schema-compatible validation. Real photographed continuity and real geometry remain separate acceptance gates.

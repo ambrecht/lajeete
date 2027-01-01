@@ -17,7 +17,7 @@ import {OpticalControls} from "./OpticalControls";
 
 const now=()=>performance.now()/1000;
 const timecode=(sec:number)=>`${String(Math.floor(sec/60)).padStart(2,"0")}:${String(Math.floor(sec%60)).padStart(2,"0")}`;
-export default function Cinema({project:initialProject,studies}:{project:Project;studies?:readonly MontageStudy[]}){
+export default function Cinema({project:initialProject,studies,continuityStudy=false}:{project:Project;studies?:readonly MontageStudy[];continuityStudy?:boolean}){
   const [look,setLook]=useState<OpticalLook>(directorLook);
   const [studyId,setStudyId]=useState<MontageStudyId|undefined>(studies?.find(item=>item.project.id===initialProject.id)?.id);
   const study=studies?.find(item=>item.id===studyId);
@@ -46,7 +46,7 @@ export default function Cinema({project:initialProject,studies}:{project:Project
   const motionActive=motionReady&&cinemaMotionEnabled(motionPreference,reduced);
   const reduceForPresentation=motionControlled?!motionActive:reduced;
   const motionDirection=study?study.grammar[frame.primary.scene.id]?.replaceAll("-"," ").toUpperCase()??"STILL":frame.primary.scene.type==="photograph"?cinemaMotionDirection[frame.primary.scene.assetId]??"STILL SHOT":"STILL";
-  const motionStatus=!motionReady?"AUTO · LOADING":motionActive?`${motionPreference==="on"?"AN / ON":"AUTO · ON"} · ${motionDirection}`:motionPreference==="off"?"AUS / OFF · STILL": "AUTO · SYSTEM STILL";
+  const motionStatus=continuityStudy&&study?.id==="separate-views"?"STATIC VIEWS · EDITED CUTS":!motionReady?"AUTO · LOADING":motionActive?`${motionPreference==="on"?"AN / ON":"AUTO · ON"} · ${motionDirection}`:motionPreference==="off"?"AUS / OFF · STILL": "AUTO · SYSTEM STILL";
   const [spatialEnabled,setSpatialEnabled]=useState(false);
   const actualSpatial=study?study.id==="spatial"&&motionActive:(hybrid||photographicFilm)&&spatialEnabled;
   const reportSpatialDisposal=useCallback((sceneId:string,diagnostics:DisposalDiagnostics)=>{
@@ -240,14 +240,14 @@ export default function Cinema({project:initialProject,studies}:{project:Project
     window.addEventListener("keydown",handle);return ()=>window.removeEventListener("keydown",handle);
   },[full,seek,switchPlay,transport]);
 
-  return <main ref={root} className={styles.cinema} data-playing={isPlaying} data-spatial-enabled={hybrid||photographicFilm||study?actualSpatial:undefined} data-motion-version={motionControlled?study?"photographic-montage-v1":cinemaMotionVersion:undefined} data-motion-preference={motionControlled?motionPreference:undefined} data-motion-effective={motionControlled?String(motionActive):undefined} data-system-reduced={motionControlled?String(reduced):undefined} data-montage-study={study?.id} data-montage-grammar={study?.grammar[frame.primary.scene.id]} onPointerMove={reveal} data-controls={!study&&isPlaying&&!active?"hidden":"visible"}>
-    <header className={styles.header}><Link href="/">PM / 01 <span>↖</span></Link><div className={styles.headerTitle}><span className={styles.headerMode}>{study?"GENESIS 6.0 / DIRECTOR'S STUDY":hybrid?"SPATIAL STUDY":"CINEMA"}</span><strong>{project.title}</strong></div>{hybrid&&!study?<Link href="/camera-lab/multiplane">CAMERA LAB <span>→</span></Link>:<div className={styles.headerRight}>{study?<Link href="/cinema">ORIGINAL FILM <span>→</span></Link>:<><Link href="/reader">PHOTO-ROMAN <span>→</span></Link>{photographicFilm&&<Link href="/cinema/montage">MONTAGE STUDY <span>→</span></Link>}</>}{motionControlled&&<div className={styles.motionPanel}>
+  return <main ref={root} className={styles.cinema} data-playing={isPlaying} data-spatial-enabled={hybrid||photographicFilm||study?actualSpatial:undefined} data-motion-version={motionControlled?study?(continuityStudy?"photographic-continuity-v1":"photographic-montage-v1"):cinemaMotionVersion:undefined} data-motion-preference={motionControlled?motionPreference:undefined} data-motion-effective={motionControlled?String(motionActive):undefined} data-system-reduced={motionControlled?String(reduced):undefined} data-continuity-study={continuityStudy||undefined} data-montage-study={study?.id} data-montage-grammar={study?.grammar[frame.primary.scene.id]} onPointerMove={reveal} data-controls={!study&&isPlaying&&!active?"hidden":"visible"}>
+    <header className={styles.header}><Link href="/">PM / 01 <span>↖</span></Link><div className={styles.headerTitle}><span className={styles.headerMode}>{study?(continuityStudy?"GENESIS 7.0 / CONTINUITY":"GENESIS 6.0 / DIRECTOR'S STUDY"):hybrid?"SPATIAL STUDY":"CINEMA"}</span><strong>{project.title}</strong></div>{hybrid&&!study?<Link href="/camera-lab/multiplane">CAMERA LAB <span>→</span></Link>:<div className={styles.headerRight}>{study?<Link href={continuityStudy?"/cinema/montage":"/cinema"}>{continuityStudy?"60S MONTAGE":"ORIGINAL FILM"} <span>→</span></Link>:<><Link href="/reader">PHOTO-ROMAN <span>→</span></Link>{photographicFilm&&<Link href="/cinema/montage">MONTAGE STUDY <span>→</span></Link>}</>}{motionControlled&&<div className={styles.motionPanel}>
         <label><span>KAMERA / MOTION</span><select aria-label="Camera motion" title="Kamerabewegung / Camera motion" value={motionPreference} onChange={e=>changeMotionPreference(e.target.value)}><option value="auto">AUTO</option><option value="on">AN / ON</option><option value="off">AUS / OFF</option></select></label>
         <span className={styles.motionState} data-testid="cinema-motion-status" role="status">{motionStatus}</span>
       </div>}</div>}
       {study&&studies&&<div className={styles.comparison}>
-        <div className={styles.studyTabs} role="group" aria-label="Compare film edits">{studies.map(item=><button key={item.id} type="button" aria-pressed={study.id===item.id} onClick={()=>changeStudy(item.id)}>{item.label}</button>)}</div>
-        <div className={styles.studyTools}><p className={styles.studyDescription}>{study.description} <span>Switch at the same moment · same sound.</span></p><OpticalControls look={look} onChange={setLook}/></div>
+        <div className={styles.studyTabs} style={continuityStudy?{gridTemplateColumns:"repeat(2,minmax(0,1fr))"}:undefined} role="group" aria-label="Compare film edits">{studies.map(item=><button key={item.id} type="button" aria-pressed={study.id===item.id} onClick={()=>changeStudy(item.id)}>{item.label}</button>)}</div>
+        <div className={styles.studyTools}><p className={styles.studyDescription}>{study.description} <span>{continuityStudy?" Switch at the same moment · silent study.":"Switch at the same moment · same sound."}</span></p><OpticalControls look={look} onChange={setLook} continuity={continuityStudy}/></div>
       </div>}
     </header>
     <section className={styles.screen} aria-label="Photographic film">
@@ -260,7 +260,7 @@ export default function Cinema({project:initialProject,studies}:{project:Project
     <footer className={styles.controls}>
       {study&&<div className={styles.editStrip}>
         <div className={styles.editInfo}><span>{study.label} / {String(frame.primary.index+1).padStart(2,"0")} · {timeline.clips.length} SHOTS</span><strong>{frame.primary.scene.title}</strong><span> {motionDirection}</span></div>
-        <div className={styles.editTrack} aria-label="Photographic shot sequence">{timeline.clips.map(clip=><button key={clip.scene.id} type="button" style={{flexGrow:clip.scene.duration-clip.scene.transition.duration}} aria-label={`Go to ${clip.scene.title}`} title={`${clip.scene.title} · ${clip.start.toFixed(1)}s · ${study.grammar[clip.scene.id]??"still"}`} data-active={frame.primary.index===clip.index} data-grammar={study.grammar[clip.scene.id]} aria-current={frame.primary.index===clip.index?"true":undefined} onClick={()=>seek(clip.start+(timeline.clips[clip.index-1]?.scene.transition.duration??0))} />)}</div>
+        <div className={continuityStudy?`${styles.editTrack} ${styles.contactStrip}`:styles.editTrack} aria-label="Photographic shot sequence">{timeline.clips.map(clip=>{const scene=clip.scene;const still=continuityStudy&&scene.type==="photograph"?project.assets.find(a=>a.id===scene.assetId):undefined;return <button key={scene.id} type="button" style={{flexGrow:scene.duration-scene.transition.duration}} aria-label={`Go to ${scene.title}`} title={`${scene.title} · ${clip.start.toFixed(1)}s · ${study.grammar[scene.id]??"still"}`} data-active={frame.primary.index===clip.index} data-grammar={study.grammar[scene.id]} aria-current={frame.primary.index===clip.index?"true":undefined} onClick={()=>seek(clip.start+(timeline.clips[clip.index-1]?.scene.transition.duration??0))}>{still&&<><img src={demoAssetUrl(still.src)} alt="" draggable={false}/><span>{String(clip.index+1).padStart(2,"0")}</span></>}</button>;})}</div>
       </div>}
       <input className={styles.scrubber} type="range" min="0" max={timeline.duration} step=".01" value={time} onChange={e=>seek(Number(e.target.value))} aria-label="Seek film timeline"/>
       <div className={styles.controlRow}>
@@ -273,17 +273,17 @@ export default function Cinema({project:initialProject,studies}:{project:Project
         </div>
         <div className={styles.chapter}><span>{String(frame.primary.index+1).padStart(2,"0")} / {String(timeline.clips.length).padStart(2,"0")}</span><strong>{frame.primary.scene.title}</strong></div>
         <div className={styles.options}>
-          {hybrid&&!study?<button onClick={()=>setSpatialEnabled(v=>!v)} aria-label="Enable spatial rendering" aria-pressed={spatialEnabled}>SPAT {spatialEnabled?"ON":"OFF"}</button>:<button onClick={()=>setMuted(v=>!v)} aria-label="Mute sound" aria-pressed={muted}>SND {muted?"OFF":"ON"}</button>}
+          {continuityStudy?<span className={styles.silentLabel}>SILENT STUDY</span>:hybrid&&!study?<button onClick={()=>setSpatialEnabled(v=>!v)} aria-label="Enable spatial rendering" aria-pressed={spatialEnabled}>SPAT {spatialEnabled?"ON":"OFF"}</button>:<button onClick={()=>setMuted(v=>!v)} aria-label="Mute sound" aria-pressed={muted}>SND {muted?"OFF":"ON"}</button>}
           {photographicFilm&&<button title="Optional prepared two-plane chair shot; defaults to moving 2D photograph" onClick={()=>setSpatialEnabled(v=>!v)} aria-label="Enable prepared chair spatial shot" aria-pressed={spatialEnabled}>3D {spatialEnabled?"ON":"OFF"}</button>}
           {audioTracks.length>1&&<select aria-label="Narration track" value={selectedTrack} onChange={e=>{const asset=audioTracks.find(a=>a.id===e.target.value);if(asset)void selectTrack(asset);}}>{audioTracks.map(asset=><option key={asset.id} value={asset.id}>{asset.id==="noir-track"?"NOIR":asset.id==="guide-track"?"GUIDE":asset.label}</option>)}</select>}
-          <button onClick={()=>setCaptions(v=>!v)} aria-label="Toggle captions" aria-pressed={captions}>CC</button>
+          {!continuityStudy&&<button onClick={()=>setCaptions(v=>!v)} aria-label="Toggle captions" aria-pressed={captions}>CC</button>}
           <button onClick={()=>setLoop(v=>!v)} aria-label="Toggle loop" aria-pressed={loop}>↻</button>
           <select aria-label="Playback speed" value={rate} onChange={e=>changeRate(Number(e.target.value))}><option value={.5}>0.5×</option><option value={1}>1×</option><option value={1.5}>1.5×</option></select>
           <button onClick={()=>void full()} aria-label="Fullscreen">⛶</button>
         </div>
       </div>
       {notice&&<p className={styles.notice} role="status">{notice}</p>}
-      <div className={styles.credit}>{study?"GENESIS 6.0 · SAME NARRATION / 60S · AUTHORED PHOTOGRAPHIC EDITS · NO MUSIC":hybrid?"GENESIS 3.1 · SILENT MIXED STUDY · AUTHORED TWO-PLANE PROJECTION / STATIC FALLBACK":selectedTrack==="noir-track"?"ORIGINAL GENERATED PHOTOGRAPHS · NOIR / SYNTHETIC STOCK VOICE · NO MUSIC":"ORIGINAL GENERATED PHOTOGRAPHS · GUIDE / SYNTHETIC VOICE + NON-MUSICAL AMBIENCE"}</div>
+      <div className={styles.credit}>{study?(continuityStudy?"GENESIS 7.0 · ORIGINAL SYNTHETIC VIEWS · NOT A 3D RECONSTRUCTION · 30S / SILENT":"GENESIS 6.0 · SAME NARRATION / 60S · AUTHORED PHOTOGRAPHIC EDITS · NO MUSIC"):hybrid?"GENESIS 3.1 · SILENT MIXED STUDY · AUTHORED TWO-PLANE PROJECTION / STATIC FALLBACK":selectedTrack==="noir-track"?"ORIGINAL GENERATED PHOTOGRAPHS · NOIR / SYNTHETIC STOCK VOICE · NO MUSIC":"ORIGINAL GENERATED PHOTOGRAPHS · GUIDE / SYNTHETIC VOICE + NON-MUSICAL AMBIENCE"}</div>
     </footer>
   </main>;
 }

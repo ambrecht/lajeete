@@ -7,16 +7,16 @@ export default function Home(){
     <header className={styles.header}><div className={styles.mark}>PM<span> / </span>01</div><div>PHOTOGRAPHIC MONTAGE & CINEMA STUDIO</div></header>
     <div className={styles.hero}>
       <div className={styles.copy}>
-        <p className={styles.eyebrow}>GENESIS 6.0 / PHOTOGRAPHIC DARKROOM</p>
+        <p className={styles.eyebrow}>GENESIS 7.0 / PHOTOGRAPHIC CONTINUITY</p>
         <h1>Photographia<br/>Mortalis</h1>
         <p className={styles.subtitle}>Time lives between photographs.</p>
-        <p className={styles.description}>A cinematic instrument for photography, silence and memory. Compare three 60-second edits of the same original material: the digital camera, photographic montage and a rare spatial movement. Develop the same negative in silver, noir or matte, without changing the source.</p>
-        <div className={styles.actions}><Link className={styles.primary} href="/cinema/montage">Compare film editions <span aria-hidden="true">→</span></Link><Link href="/cinema">Enter cinema</Link><Link href="/studio">Open Studio ↗</Link><Link href="/camera-lab/motion-curves">Director curves ↗</Link></div>
-        <p className={styles.note}>Original photographic studies · NOIR narration · one shared 60-second soundtrack excerpt</p>
+        <p className={styles.description}>A cinematic instrument for photography, silence and memory. Enter the empty ballroom: compare moving a single negative with cutting between four distinct synthetic photographs of the same imagined place. Explore the original film, optical darkroom and local studio.</p>
+        <div className={styles.actions}><Link className={styles.primary} href="/cinema/continuity">Watch photographic continuity <span aria-hidden="true">→</span></Link><Link href="/cinema/montage">Compare film editions</Link><Link href="/cinema">Enter cinema</Link><Link href="/studio">Open Studio ↗</Link><Link href="/camera-lab/motion-curves">Director curves ↗</Link></div>
+        <p className={styles.note}>Study 007 · five settings · four synthetic views · thirty seconds of silence</p>
       </div>
-      <Link className={styles.poster} href="/cinema/montage" aria-label="Watch the three-edit Montage Study">
-        <img src={demoAssetUrl("/demo/images/03-ballroom.jpg")} alt="Original generated still, abandoned ballroom"/>
-        <div className={styles.posterCaption}><span>STUDY 006</span><strong>The House of Memory</strong><span>60s / A B C</span></div>
+      <Link className={styles.poster} href="/cinema/continuity" aria-label="Watch The Empty Ballroom">
+        <img src={demoAssetUrl("/demo/continuity/02-window-axis.jpg")} alt="New synthetic low camera angle in the abandoned ballroom"/>
+        <div className={styles.posterCaption}><span>STUDY 007</span><strong>The Empty Ballroom</strong><span>30s / A B</span></div>
       </Link>
     </div>
     <section className={styles.sections} aria-label="Project modules">
