@@ -102,7 +102,7 @@
 /* GENESIS 7 contact sheet reveals which exposures actually change. */
 .contactStrip{height:56px;gap:4px}
 .controls .contactStrip button{position:relative;overflow:hidden;border:1px solid #444;background:#121212;display:grid;place-items:center}
-.contactStrip img{height:100%;width:100%;min-width:0;object-fit:contain;opacity:.72;pointer-events:none}
+.contactStrip img{position:absolute;inset:0;height:100%;width:100%;min-width:0;min-height:0;object-fit:contain;object-position:center;opacity:.72;pointer-events:none}
 .contactStrip button[data-active="true"] img{opacity:1}
 .contactStrip span{position:absolute;bottom:2px;left:4px;background:#000c;color:#eee;font:9px var(--mono);padding:2px 3px}
 .controls .contactStrip button[data-active="true"]{outline:2px solid #e8e5df;outline-offset:-2px;background:#292929}

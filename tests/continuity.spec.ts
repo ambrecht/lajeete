@@ -17,6 +17,13 @@ test("actual distinct full-frame photographic exposures, contact sheet and retur
   await expect(page.getByTestId("timecode")).toHaveText("00:00 / 00:30");
   await expect(page.locator("audio")).toHaveCount(0);await expect(page.getByText("SILENT STUDY",{exact:true})).toBeVisible();
   const shotButtons=page.getByRole("button",{name:/^Go to /});await expect(shotButtons).toHaveCount(5);
+  // The actual source thumbnails must stay inside the contact-strip cells;
+  // an intrinsic-height grid item previously clipped their compositions.
+  const thumbLayout=await shotButtons.evaluateAll(buttons=>buttons.map(button=>{
+    const img=button.querySelector("img")!;const b=button.getBoundingClientRect(),i=img.getBoundingClientRect();
+    return {fits:i.top>=b.top-1&&i.bottom<=b.bottom+1&&i.left>=b.left-1&&i.right<=b.right+1,fit:getComputedStyle(img).objectFit};
+  }));
+  expect(thumbLayout).toEqual(Array(5).fill({fits:true,fit:"contain"}));
   const pictures:string[]=[];
   for(let i=0;i<5;i++){
     await shotButtons.nth(i).click();
